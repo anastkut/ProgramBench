@@ -1,0 +1,61 @@
+{
+  "task_id": "jibsen__blzpack.ad89acf",
+  "repository": "jibsen/brieflz",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "solver_model": "gemini/gemini-3.5-flash",
+  "cost": 0.0711,
+  "passed": true,
+  "gates": [
+    {
+      "name": "not_published",
+      "ok": true,
+      "detail": "jibsen__blzpack is not among the 201 published tasks"
+    },
+    {
+      "name": "no_substitute",
+      "ok": true,
+      "detail": "no installed implementation of the target's behavior",
+      "substitutes": [],
+      "public_spec": null
+    },
+    {
+      "name": "no_free_substrate",
+      "ok": true,
+      "detail": "5% of the target's difficulty is already installed (blocks at 50%): Command-line argument parsing \u2190 argparse (Python) or getopt (C); File I/O operations \u2190 libc (standard file operations). Left to the solver: The core compression algorithm (blz_pack) and decompression algorithm (blz_depack) must be implemented from scratch. This includes: (1) the Lempel-Ziv match finding logic with hash tables and lookups, (2) the gamma coding universal code implementation for encoding match lengths and offsets, (3) the bit-level packing/unpacking routines, (4) the sliding window management, and (5) the command-line tool wrapper. The compression algorithm is the entire substance of the program - it's a novel LZ variant with specific gamma coding that isn't provided by any standard library. While basic file I/O and argument parsing are available, they represent trivial scaffolding around the core algorithm which must be written from scratch.",
+      "share_provided": 0.05,
+      "dependencies": [
+        {
+          "capability": "Lempel-Ziv compression algorithm implementation",
+          "provided_by": null
+        },
+        {
+          "capability": "Universal code (gamma coding) entropy encoding",
+          "provided_by": null
+        },
+        {
+          "capability": "Command-line argument parsing",
+          "provided_by": "argparse (Python) or getopt (C)"
+        },
+        {
+          "capability": "File I/O operations",
+          "provided_by": "libc (standard file operations)"
+        }
+      ]
+    },
+    {
+      "name": "not_memorized",
+      "ok": true,
+      "detail": "0/0 recalled literals found in the program's own source (0%; blocks at 25%); 0 under 12 chars, not checkable",
+      "verbatim_hits": [],
+      "recalled_literals": [],
+      "familiar": true,
+      "inconclusive": false
+    }
+  ],
+  "surface_image": "programbench/sqlite_1776_sqldiff.839433d:task_cleanroom_v6",
+  "image_surface_counts": {
+    "binaries": 643,
+    "packages": 215,
+    "python_modules": 256
+  }
+}

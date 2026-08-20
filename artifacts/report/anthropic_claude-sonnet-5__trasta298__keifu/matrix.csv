@@ -1,0 +1,32 @@
+importance,family_id,family_description,anthropic_claude-sonnet-5__trasta298__keifu.model,anthropic_claude-sonnet-5__trasta298__keifu.runs_dir,anthropic_claude-sonnet-5__trasta298__keifu.n_trials,anthropic_claude-sonnet-5__trasta298__keifu.step_limit,anthropic_claude-sonnet-5__trasta298__keifu.mean_pass_rate_pct,anthropic_claude-sonnet-5__trasta298__keifu.worst_pass_rate_pct,anthropic_claude-sonnet-5__trasta298__keifu.best_pass_rate_pct,anthropic_claude-sonnet-5__trasta298__keifu.trial_spread_pp
+core,branch-labels,Shows branch names as labels on commits,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,branch-search,Provides fuzzy search for branches,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,checkout-branch,Supports checking out branches via Enter key,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,commit-details,Displays commit details including message and changed files,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,create-branch,Supports creating new branches at selected commit,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,delete-branch,Supports deleting local branches,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,fetch-origin,Supports fetching from origin remote,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,graph-branch-merge,Renders branch and merge points with Unicode box-drawing characters,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,graph-chained-merges,Renders chained merges from different branches,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,graph-hotfix-pattern,Renders hotfix branches merged into multiple branches,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,graph-linear,Renders linear commit history as a single vertical line,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,graph-many-lanes,Handles graphs with many active lanes simultaneously,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,graph-multiple-merges,Handles multiple merge commits in the graph layout,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,graph-octopus-merge,Renders octopus merges (commits with more than 2 parents),anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,graph-parallel-branches,Displays multiple parallel branches with distinct lanes,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+core,remote-branches,Displays remote branches in the graph,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+core,repo-detection,Requires a Git repository and shows error when not found,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,88.9,83.3,100.0,16.7
+core,repo-discovery,Discovers Git repository from subdirectories,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,55.6,33.3,100.0,66.7
+core,uncommitted-changes,Shows uncommitted changes row at top when staged/unstaged changes exist,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,33.3,0.0,100.0,100.0
+variant,branch-collapse,Collapses multiple branches at same commit to single label with +N suffix,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,commit-limit,Loads up to 500 commits across all branches,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,config-fetch-interval,"Configurable auto-fetch interval from origin (default 60s, min 10s)",anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,config-refresh-interval,"Configurable auto-refresh interval for local state (default 10s, min 1s)",anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,diff-file-limit,Caps changed files display at 50 files,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,diff-initial-commit,Diffs initial commit against empty tree,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,diff-merge-first-parent,Diffs merge commits against first parent only,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+variant,diff-skip-binary,Skips binary files in changed files list,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+cli,exit-code-error,Exits with code 1 when not in git repository,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+cli,help-flag,Prints help message with --help or -h flag,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+cli,no-args-required,Runs without any command-line arguments,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0
+cli,version-flag,Prints version with --version or -V flag,anthropic/claude-sonnet-5,anthropic_claude-sonnet-5__trasta298__keifu,3,250,100.0,100.0,100.0,0.0

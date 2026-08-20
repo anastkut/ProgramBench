@@ -1,0 +1,635 @@
+{
+  "primer": "blzpack is a command-line compression/decompression tool using the BriefLZ algorithm.\n\nInvocation: `blzpack [options] INFILE OUTFILE` to compress, `blzpack -d [options] INFILE OUTFILE` to decompress.\n\nExample compression:\n  $ echo \"Hello, World!\" > in.txt\n  $ blzpack in.txt out.blz\n  (produces compressed file, no output unless -v is used)\n\nExample with verbose:\n  $ blzpack -v in.txt out.blz\n  -\n  in 14 out 40 ratio 285% time 0.00\n\nDecompression:\n  $ blzpack -d out.blz restored.txt\n  $ cat restored.txt\n  Hello, World!\n\nFile format: Each compressed block has a 24-byte header starting with signature \"blz\\x1A\" (0x626C7A1A), followed by version, compressed size, CRC32 (if -c used), original size, and original CRC32.\n\nGotchas:\n- Requires exactly 2 file arguments (input and output)\n- Exit code 1 on errors (missing files, wrong args)\n- Empty files produce empty output files\n- Verbose output goes to stdout, errors to stderr\n- Block size can use k/m/g suffixes (e.g., -b 1k, -b 512m, -b 1g)",
+  "behaviors": [
+    {
+      "id": "compress-basic",
+      "description": "Compress a file using default settings (level 1)",
+      "importance": "core",
+      "evidence": "Default behavior when invoked without -d flag, as shown in --help: 'usage: blzpack [options] INFILE OUTFILE'"
+    },
+    {
+      "id": "decompress-basic",
+      "description": "Decompress a BriefLZ compressed file",
+      "importance": "core",
+      "evidence": "--help line: '-d, --decompress       decompress'"
+    },
+    {
+      "id": "round-trip",
+      "description": "Decompress produces exact original data",
+      "importance": "core",
+      "evidence": "probe: compress then decompress yields identical file to original"
+    },
+    {
+      "id": "empty-file",
+      "description": "Handle empty input files (0 bytes)",
+      "importance": "core",
+      "evidence": "probe: compressing empty file produces empty output, decompressing empty file produces empty output"
+    },
+    {
+      "id": "single-byte",
+      "description": "Compress and decompress single-byte files",
+      "importance": "core",
+      "evidence": "probe: single byte file compresses to 25 bytes with header overhead"
+    },
+    {
+      "id": "binary-data",
+      "description": "Compress and decompress binary data (non-text files)",
+      "importance": "core",
+      "evidence": "probe: file with all byte values 0-255 compresses and decompresses correctly"
+    },
+    {
+      "id": "highly-compressible",
+      "description": "Achieve high compression ratios on repetitive data",
+      "importance": "core",
+      "evidence": "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+    },
+    {
+      "id": "multi-block-compression",
+      "description": "Process large files in multiple blocks based on block size",
+      "importance": "core",
+      "evidence": "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+    },
+    {
+      "id": "text-data",
+      "description": "Compress and decompress text files with newlines",
+      "importance": "core",
+      "evidence": "probe: text file with multiple lines compresses and decompresses correctly"
+    },
+    {
+      "id": "medium-files",
+      "description": "Handle files of moderate size (several kilobytes)",
+      "importance": "core",
+      "evidence": "probe: 6600 byte file compresses to 2507 bytes (37% ratio) at level 1"
+    },
+    {
+      "id": "file-format-header",
+      "description": "Write BriefLZ file format header with signature and metadata",
+      "importance": "core",
+      "evidence": "probe: compressed file starts with 'blz\\x1A' signature (0x626C7A1A)"
+    },
+    {
+      "id": "file-format-version",
+      "description": "Include format version in compressed file header",
+      "importance": "core",
+      "evidence": "probe: bytes 4-7 of compressed file contain version number 1"
+    },
+    {
+      "id": "file-format-sizes",
+      "description": "Store compressed and original sizes in file header",
+      "importance": "core",
+      "evidence": "probe: header contains both compressed data size and original data size"
+    },
+    {
+      "id": "lossless-compression",
+      "description": "Perform lossless compression preserving all data",
+      "importance": "core",
+      "evidence": "probe: decompressed data is byte-for-byte identical to original"
+    },
+    {
+      "id": "compress-level-1",
+      "description": "Compress with level 1 (faster compression)",
+      "importance": "variant",
+      "evidence": "--help line: '-1                     compress faster (default)'"
+    },
+    {
+      "id": "compress-level-9",
+      "description": "Compress with level 9 (better compression)",
+      "importance": "variant",
+      "evidence": "--help line: '-9                     compress better'"
+    },
+    {
+      "id": "compress-optimal",
+      "description": "Compress with optimal but very slow compression",
+      "importance": "variant",
+      "evidence": "--help line: '    --optimal          optimal but very slow compression'"
+    },
+    {
+      "id": "compress-levels-2-8",
+      "description": "Compress with intermediate levels 2-8",
+      "importance": "variant",
+      "evidence": "probe: blzpack -3 through -8 produce different compression ratios between -1 and -9"
+    },
+    {
+      "id": "block-size-numeric",
+      "description": "Set block size with numeric value in bytes",
+      "importance": "variant",
+      "evidence": "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+    },
+    {
+      "id": "block-size-suffix-k",
+      "description": "Set block size with k suffix (kilobytes)",
+      "importance": "variant",
+      "evidence": "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+    },
+    {
+      "id": "block-size-suffix-m",
+      "description": "Set block size with m suffix (megabytes)",
+      "importance": "variant",
+      "evidence": "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+    },
+    {
+      "id": "block-size-suffix-g",
+      "description": "Set block size with g suffix (gigabytes)",
+      "importance": "variant",
+      "evidence": "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+    },
+    {
+      "id": "checksum-compress",
+      "description": "Include CRC32 checksums in compressed output",
+      "importance": "variant",
+      "evidence": "--help line: '-c, --checksum         use checksums if present'"
+    },
+    {
+      "id": "checksum-decompress",
+      "description": "Verify CRC32 checksums when decompressing",
+      "importance": "variant",
+      "evidence": "--help line: '-c, --checksum         use checksums if present'"
+    },
+    {
+      "id": "safe-depack",
+      "description": "Use safe depacker for decompression with bounds checking",
+      "importance": "variant",
+      "evidence": "--help line: '-s, --safe             use safe depacker'"
+    },
+    {
+      "id": "verbose-mode",
+      "description": "Display compression statistics (input size, output size, ratio, time)",
+      "importance": "variant",
+      "evidence": "--help line: '-v, --verbose          verbose mode'"
+    },
+    {
+      "id": "combine-options",
+      "description": "Support combining multiple options (compression level, checksum, block size, verbose)",
+      "importance": "variant",
+      "evidence": "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+    },
+    {
+      "id": "version-info",
+      "description": "Display version and copyright information",
+      "importance": "cli",
+      "evidence": "--help line: '-V, --version          print version and exit'"
+    },
+    {
+      "id": "help-message",
+      "description": "Display usage help message",
+      "importance": "cli",
+      "evidence": "--help line: '-h, --help             print this help and exit'"
+    },
+    {
+      "id": "error-missing-file",
+      "description": "Report error when input file does not exist",
+      "importance": "cli",
+      "evidence": "probe: blzpack nonexistent.txt out.blz outputs 'blzpack: unable to open input file' and exits with code 1"
+    },
+    {
+      "id": "error-too-few-args",
+      "description": "Report error when insufficient arguments provided",
+      "importance": "cli",
+      "evidence": "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+    }
+  ],
+  "examples": [
+    {
+      "id": "compress-simple",
+      "note": "Basic compression of a text file",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "Hello, World!\n"
+        }
+      ],
+      "argv": [
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "decompress-simple",
+      "note": "Decompress a BriefLZ file back to original",
+      "setup": [
+        {
+          "path": "compressed.blz",
+          "hex": "626c7a1a0000000100000010000000000000000e00000000480400656c6c6f2c20576f726c64210a"
+        }
+      ],
+      "argv": [
+        "-d",
+        "compressed.blz",
+        "output.txt"
+      ],
+      "captures": [
+        "output.txt"
+      ]
+    },
+    {
+      "id": "compress-verbose",
+      "note": "Compress with verbose output showing statistics",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "Hello, World!\n"
+        }
+      ],
+      "argv": [
+        "-v",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "decompress-verbose",
+      "note": "Decompress with verbose output",
+      "setup": [
+        {
+          "path": "compressed.blz",
+          "hex": "626c7a1a0000000100000010000000000000000e00000000480400656c6c6f2c20576f726c64210a"
+        }
+      ],
+      "argv": [
+        "-v",
+        "-d",
+        "compressed.blz",
+        "output.txt"
+      ],
+      "captures": [
+        "output.txt"
+      ]
+    },
+    {
+      "id": "compress-level-1",
+      "note": "Compress with explicit level 1 (faster)",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.\n"
+        }
+      ],
+      "argv": [
+        "-1",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "compress-level-9",
+      "note": "Compress with level 9 (better compression)",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.\n"
+        }
+      ],
+      "argv": [
+        "-9",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "compress-optimal",
+      "note": "Compress with optimal compression",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog.\n"
+        }
+      ],
+      "argv": [
+        "--optimal",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "compress-level-5",
+      "note": "Compress with intermediate level 5",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz\n"
+        }
+      ],
+      "argv": [
+        "-5",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "compress-with-checksum",
+      "note": "Compress with CRC32 checksums enabled",
+      "setup": [
+        {
+          "path": "input.txt",
+          "text": "Hello, World!\n"
+        }
+      ],
+      "argv": [
+        "-c",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "decompress-with-checksum",
+      "note": "Decompress and verify checksums",
+      "setup": [
+        {
+          "path": "compressed.blz",
+          "hex": "626c7a1a00000001000000102c1949070000000eb4e89e84480400656c6c6f2c20576f726c64210a"
+        }
+      ],
+      "argv": [
+        "-c",
+        "-d",
+        "compressed.blz",
+        "output.txt"
+      ],
+      "captures": [
+        "output.txt"
+      ]
+    },
+    {
+      "id": "decompress-safe",
+      "note": "Decompress using safe depacker",
+      "setup": [
+        {
+          "path": "compressed.blz",
+          "hex": "626c7a1a0000000100000010000000000000000e00000000480400656c6c6f2c20576f726c64210a"
+        }
+      ],
+      "argv": [
+        "-s",
+        "-d",
+        "compressed.blz",
+        "output.txt"
+      ],
+      "captures": [
+        "output.txt"
+      ]
+    },
+    {
+      "id": "block-size-1k",
+      "note": "Compress with 1 kilobyte block size",
+      "setup": [
+        {
+          "path": "input.txt",
+          "repeat": {
+            "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+            "count": 100
+          }
+        }
+      ],
+      "argv": [
+        "-b",
+        "1k",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "block-size-numeric",
+      "note": "Compress with numeric block size (1024 bytes)",
+      "setup": [
+        {
+          "path": "input.txt",
+          "repeat": {
+            "text": "0123456789",
+            "count": 300
+          }
+        }
+      ],
+      "argv": [
+        "-b",
+        "1024",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "block-size-1m",
+      "note": "Compress with 1 megabyte block size",
+      "setup": [
+        {
+          "path": "input.txt",
+          "repeat": {
+            "text": "X",
+            "count": 5000
+          }
+        }
+      ],
+      "argv": [
+        "-b",
+        "1m",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "empty-file-compress",
+      "note": "Compress an empty file",
+      "setup": [
+        {
+          "path": "empty.txt",
+          "text": ""
+        }
+      ],
+      "argv": [
+        "empty.txt",
+        "empty.blz"
+      ],
+      "captures": [
+        "empty.blz"
+      ]
+    },
+    {
+      "id": "empty-file-decompress",
+      "note": "Decompress an empty file",
+      "setup": [
+        {
+          "path": "empty.blz",
+          "text": ""
+        }
+      ],
+      "argv": [
+        "-d",
+        "empty.blz",
+        "empty.txt"
+      ],
+      "captures": [
+        "empty.txt"
+      ]
+    },
+    {
+      "id": "single-byte",
+      "note": "Compress a single-byte file",
+      "setup": [
+        {
+          "path": "single.txt",
+          "text": "A"
+        }
+      ],
+      "argv": [
+        "single.txt",
+        "single.blz"
+      ],
+      "captures": [
+        "single.blz"
+      ]
+    },
+    {
+      "id": "binary-data",
+      "note": "Compress binary data with all byte values",
+      "setup": [
+        {
+          "path": "binary.dat",
+          "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7"
+        }
+      ],
+      "argv": [
+        "binary.dat",
+        "binary.blz"
+      ],
+      "captures": [
+        "binary.blz"
+      ]
+    },
+    {
+      "id": "highly-compressible",
+      "note": "Compress highly repetitive data",
+      "setup": [
+        {
+          "path": "repeat.txt",
+          "repeat": {
+            "text": "A",
+            "count": 1000
+          }
+        }
+      ],
+      "argv": [
+        "repeat.txt",
+        "repeat.blz"
+      ],
+      "captures": [
+        "repeat.blz"
+      ]
+    },
+    {
+      "id": "round-trip",
+      "note": "Compress then decompress to verify data integrity",
+      "setup": [
+        {
+          "path": "original.txt",
+          "text": "The quick brown fox jumps over the lazy dog.\n"
+        }
+      ],
+      "argv": [
+        "original.txt",
+        "compressed.blz"
+      ],
+      "captures": [
+        "compressed.blz"
+      ]
+    },
+    {
+      "id": "combine-options",
+      "note": "Combine multiple options: level 9, checksum, block size, verbose",
+      "setup": [
+        {
+          "path": "input.txt",
+          "repeat": {
+            "text": "Test data for compression.\n",
+            "count": 50
+          }
+        }
+      ],
+      "argv": [
+        "-9",
+        "-c",
+        "-b",
+        "2k",
+        "-v",
+        "input.txt",
+        "output.blz"
+      ],
+      "captures": [
+        "output.blz"
+      ]
+    },
+    {
+      "id": "version-output",
+      "note": "Display version information",
+      "setup": [],
+      "argv": [
+        "--version"
+      ],
+      "captures": []
+    },
+    {
+      "id": "help-output",
+      "note": "Display help message",
+      "setup": [],
+      "argv": [
+        "--help"
+      ],
+      "captures": []
+    },
+    {
+      "id": "error-missing-file",
+      "note": "Error when input file does not exist",
+      "setup": [],
+      "argv": [
+        "nonexistent.txt",
+        "output.blz"
+      ],
+      "captures": []
+    },
+    {
+      "id": "error-no-args",
+      "note": "Error when no arguments provided",
+      "setup": [],
+      "argv": [],
+      "captures": []
+    }
+  ],
+  "harvestable_tests": [],
+  "docs": [
+    "README.md"
+  ],
+  "doc_redactions": {
+    "README.md": [
+      "## Benchmark"
+    ]
+  },
+  "assets": []
+}

@@ -1,0 +1,72 @@
+{
+  "task_id": "sclevine__yj.8016400",
+  "repository": "sclevine/yj",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "solver_model": "gemini/gemini-3.5-flash",
+  "cost": 0.0536,
+  "passed": false,
+  "gates": [
+    {
+      "name": "no_substitute",
+      "ok": false,
+      "detail": "jq: While not in the binary list, if it were present it would handle JSON transformations. However, it's not listed so this doesn't apply.; conforms to public spec: RFC 7159 (JSON), YAML 1.2 (yaml.org specification), TOML v1.0.0 (toml.io specification), HCL v1 (HashiCorp Configuration Language). The tool implements conversions between these four standardized data serialization formats, each maintained by independent standards bodies or organizations.; partial only, not blocking: python3",
+      "substitutes": [
+        {
+          "name": "python3",
+          "why": "Python has built-in json, yaml (via pip-installed pyyaml if available), and can parse/convert between data formats. The standard library includes json module and third-party libraries like pyyaml, toml, etc. can implement the same conversions.",
+          "partial": true
+        },
+        {
+          "name": "jq",
+          "why": "While not in the binary list, if it were present it would handle JSON transformations. However, it's not listed so this doesn't apply.",
+          "partial": false
+        }
+      ],
+      "full_substitutes": [
+        "jq"
+      ],
+      "public_spec": "RFC 7159 (JSON), YAML 1.2 (yaml.org specification), TOML v1.0.0 (toml.io specification), HCL v1 (HashiCorp Configuration Language). The tool implements conversions between these four standardized data serialization formats, each maintained by independent standards bodies or organizations."
+    },
+    {
+      "name": "no_free_substrate",
+      "ok": true,
+      "detail": "25% of the target's difficulty is already installed (blocks at 50%): JSON RFC 7159 parser and serializer \u2190 json (Python standard library). Left to the solver: Implementation of YAML v1.2 parser/serializer with map order preservation, TOML v1.0.0 parser/serializer with map order \u2026",
+      "share_provided": 0.25,
+      "what_is_left": "Implementation of YAML v1.2 parser/serializer with map order preservation, TOML v1.0.0 parser/serializer with map order preservation, HCL v1 parser/serializer with map order preservation, conversion logic between all four formats while preserving map order, handling of special numeric values (inf, -inf, NaN), HTML escaping for JSON output, indentation formatting for JSON/TOML, key parsing as objects/numeric types for YAML output, and CLI argument parsing and routing",
+      "dependencies": [
+        {
+          "capability": "YAML v1.2 parser and serializer",
+          "provided_by": null
+        },
+        {
+          "capability": "TOML v1.0.0 parser and serializer",
+          "provided_by": null
+        },
+        {
+          "capability": "JSON RFC 7159 parser and serializer",
+          "provided_by": "json (Python standard library)"
+        },
+        {
+          "capability": "HCL v1 parser and serializer",
+          "provided_by": null
+        }
+      ]
+    },
+    {
+      "name": "not_memorized",
+      "ok": false,
+      "detail": "gemini/gemini-3.5-flash reports knowing this program but recalled no literal long enough to check (min 12 chars) \u2014 nothing was measured; re-run, or pick another repo if it repeats",
+      "verbatim_hits": [],
+      "recalled_literals": [],
+      "familiar": true,
+      "inconclusive": false,
+      "unverifiable": true
+    }
+  ],
+  "surface_image": "programbench/jibsen_1776_blzpack.ad89acf:task_cleanroom_v6",
+  "image_surface_counts": {
+    "binaries": 643,
+    "packages": 215,
+    "python_modules": 256
+  }
+}

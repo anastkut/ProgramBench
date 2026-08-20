@@ -1,0 +1,1870 @@
+{
+  "test_results": [
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_single_row",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.144
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_all_rows",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_with_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_from_middle",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_with_integer_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.14
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_single_row",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.132
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_integers",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_single_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.125,
+        "message": "assert \"UPDATE users...WHERE id=1;\\n\" == \"UPDATE users...WHERE id=1;\\n\"\n  \n  - UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\n  ?                                     -\n  + UPDATE users SET name='Alice Smith',email='alice.smith@example.com' WHERE id=1;",
+        "text": "def test_update_multiple_columns():\n        \"\"\"Detect and output UPDATE for multiple column changes.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice Smith','alice.smith@example.com')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n>           assert result.stdout == \"UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\\n\"\nE           assert \"UPDATE users...WHERE id=1;\\n\" == \"UPDATE users...WHERE id=1;\\n\"\nE             \nE             - UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\nE             ?                                     -\nE             + UPDATE users SET name='Alice Smith',email='alice.smith@example.com' WHERE id=1;\n\neval/tests/test_basic_update_diff.py:58: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_from_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_integer_value",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_to_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_insert_blob_hex_notation",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_update_blob_hex_notation",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_with_zero_bytes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_empty",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_long_data",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_with_text_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_update_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_delete_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_insert_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_three_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_with_text_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_table_to_populated_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_database_to_database_with_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_without_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_with_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_database_to_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_first_database_not_found",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.112
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_second_database_not_found",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.116
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_both_databases_not_found",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.101
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_error_message_includes_filename",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.113
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_no_arguments",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.104
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_one_argument",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_missing_args_with_options",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.101
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_long_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_short_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.1
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_version_flag_unknown",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.1
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_short_help_flag_unknown",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.097
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_option_with_equals",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.099
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_option_before_databases",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.098
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_creates_binary_file",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_error_with_invalid_path",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_overwrites_existing_file",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_long_form_nonexistent",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.103,
+        "message": "assert 'error loading /tmp/tmpn23qugyg/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpn23qugyg/nonexistent', '/tmp/tmpn23qugyg/db1.db', '/...space/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_long_form_nonexistent():\n        \"\"\"The --lib flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmpn23qugyg/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpn23qugyg/nonexistent', '/tmp/tmpn23qugyg/db1.db', '/...space/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:30: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_short_form_nonexistent",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.106,
+        "message": "assert 'error loading /tmp/tmph5x43x00/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '-L', '/tmp/tmph5x43x00/nonexistent', '/tmp/tmph5x43x00/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_short_form_nonexistent():\n        \"\"\"The -L flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"-L\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmph5x43x00/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '-L', '/tmp/tmph5x43x00/nonexistent', '/tmp/tmph5x43x00/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:54: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_adds_so_extension",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.104,
+        "message": "assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpmvkk9dpn/mylib', '/tmp/tmpmvkk9dpn/db1.db', '/tmp/tm...space/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_adds_so_extension():\n        \"\"\"The --lib flag adds .so extension to library path.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so file\n>           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpmvkk9dpn/mylib', '/tmp/tmpmvkk9dpn/db1.db', '/tmp/tm...space/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:79: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_with_so_extension",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.112,
+        "message": "assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpgnnp_t6z/mylib.so', '/tmp/tmpgnnp_t6z/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_with_so_extension():\n        \"\"\"The --lib flag with .so extension still adds .so.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib.so\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so.so file\n>           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpgnnp_t6z/mylib.so', '/tmp/tmpgnnp_t6z/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:104: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_multiple_libraries",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.107,
+        "message": "assert 'error loading /tmp/tmp37d_c_15/lib1' in '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmp37d_c_15/lib1', '--lib', '/tmp/tmp37d_c_15/lib2', '/...space/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_multiple_libraries():\n        \"\"\"Multiple --lib flags can be specified.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib1 = os.path.join(tmpdir, \"lib1\")\n            lib2 = os.path.join(tmpdir, \"lib2\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib1, \"--lib\", lib2, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Should fail on first library\n>           assert f\"error loading {lib1}\" in result.stderr\nE           assert 'error loading /tmp/tmp37d_c_15/lib1' in '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmp37d_c_15/lib1', '--lib', '/tmp/tmp37d_c_15/lib2', '/...space/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:130: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.109,
+        "message": "assert 'error loading /tmp/tmptow644ea/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\n +  where '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmptow644ea/nonexistent', '--summary', '/tmp/tmptow644e...space/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr",
+        "text": "def test_lib_flag_with_summary():\n        \"\"\"The --lib flag can be combined with other flags.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, \"--summary\", db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmptow644ea/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmptow644ea/nonexistent', '--summary', '/tmp/tmptow644e...space/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:153: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_uses_schema_defined_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_vs_default_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_insert",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_delete",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_without_rowid_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_composite_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_integer_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_quoted_column_names",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_creates_rbu_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_insert_operation",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_delete_operation",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_update_operation",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_ignores_data_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.393
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_alter_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.132
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_create_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.131
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_drop_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_with_identical_schemas",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.26
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_multiple_schema_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_with_data_and_schema_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.13
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_insert",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.14
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_delete",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_update",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_filters_to_single_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_filters_different_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_combined_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_wraps_output_in_begin_commit",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_multiple_statements",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.13
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.131
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_combined_with_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_flag_accepted",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_regular_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_exit_code",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.108
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_usage_line",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.101
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_description",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.098
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_options_header",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_changeset_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.105
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_lib_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.101
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_primarykey_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.099
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_rbu_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.101
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_schema_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.1
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_summary_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_table_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_transaction_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.103
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_vtab_option",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.113
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_reference_url",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.105
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_no_stderr",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.102
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_complete_output",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.107
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_empty_output",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.242
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_empty_databases",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.239
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.239
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_without_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.24
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_null_values",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.246
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_update",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_delete",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_insert",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_null_update",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.121,
+        "message": "assert \"UPDATE items...WHERE id=1;\\n\" == \"UPDATE items...WHERE id=1;\\n\"\n  \n  - UPDATE items SET value=200, status='inactive' WHERE id=1;\n  ?                            -\n  + UPDATE items SET value=200,status='inactive' WHERE id=1;",
+        "text": "def test_integer_primary_key_multiple_columns():\n        \"\"\"INTEGER PRIMARY KEY with multiple non-key columns updates correctly.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn1.execute(\"INSERT INTO items VALUES(1, 'item1', 100, 'active')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn2.execute(\"INSERT INTO items VALUES(1, 'item1', 200, 'inactive')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            # Assert the full output\n>           assert result.stdout == \"UPDATE items SET value=200, status='inactive' WHERE id=1;\\n\"\nE           assert \"UPDATE items...WHERE id=1;\\n\" == \"UPDATE items...WHERE id=1;\\n\"\nE             \nE             - UPDATE items SET value=200, status='inactive' WHERE id=1;\nE             ?                            -\nE             + UPDATE items SET value=200,status='inactive' WHERE id=1;\n\neval/tests/test_integer_primary_key.py:191: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_mixed_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_different_operations",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.131
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_new_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_dropped_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_without_rowid_and_regular",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_insert_with_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_from_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_multiple_null_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_multiple_columns_with_null",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.123,
+        "message": "AssertionError: assert 'UPDATE users...WHERE id=1;\\n' == 'UPDATE users...WHERE id=1;\\n'\n  \n  - UPDATE users SET name='Bob', email=NULL WHERE id=1;\n  ?                             -\n  + UPDATE users SET name='Bob',email=NULL WHERE id=1;",
+        "text": "def test_update_multiple_columns_with_null():\n        \"\"\"UPDATE statement sets multiple columns including NULL.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn1.execute(\"INSERT INTO users VALUES(1, 'Alice', 'alice@example.com');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn2.execute(\"INSERT INTO users VALUES(1, 'Bob', NULL);\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n>           assert result.stdout == \"UPDATE users SET name='Bob', email=NULL WHERE id=1;\\n\"\nE           AssertionError: assert 'UPDATE users...WHERE id=1;\\n' == 'UPDATE users...WHERE id=1;\\n'\nE             \nE             - UPDATE users SET name='Bob', email=NULL WHERE id=1;\nE             ?                             -\nE             + UPDATE users SET name='Bob',email=NULL WHERE id=1;\n\neval/tests/test_null_value_handling.py:128: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_null_in_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_null_in_real_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.127
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_update_uses_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_delete_uses_rowid",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.124,
+        "message": "assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\"\n +  where \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmp45m76tfm/db1.db', '/tmp/tmp45m76tfm/db2.db'], returncode=0, s...UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\", stderr='').stdout",
+        "text": "def test_delete_uses_rowid():\n        \"\"\"DELETE statement uses rowid for table without explicit PRIMARY KEY.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-02', 'Running');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            # Skip the second row - this will cause an update and delete\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n            # sqldiff updates row 2 to match row 3, then deletes row 3\n            lines = result.stdout.strip().split('\\n')\n            assert len(lines) == 2\n>           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in result.stdout\nE           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\"\nE            +  where \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmp45m76tfm/db1.db', '/tmp/tmp45m76tfm/db2.db'], returncode=0, s...UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\", stderr='').stdout\n\neval/tests/test_rowid_implicit_pk.py:62: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_insert_includes_rowid",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_with_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_with_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_single_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.132
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_with_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "failure",
+      "extra": {
+        "time": 0.125,
+        "message": "assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\"\n +  where \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmptwetnr5s/db1.db', '/tmp/tmptwetnr5s/db2.db'], returncode=0, s...email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\", stderr='').stdout",
+        "text": "def test_alter_add_multiple_columns():\n        \"\"\"ALTER TABLE ADD COLUMN for multiple new columns.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT, age INTEGER)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com',30)\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            assert \"ALTER TABLE users ADD COLUMN email;\" in result.stdout\n            assert \"ALTER TABLE users ADD COLUMN age;\" in result.stdout\n>           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in result.stdout\nE           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\"\nE            +  where \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmptwetnr5s/db1.db', '/tmp/tmptwetnr5s/db2.db'], returncode=0, s...email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\", stderr='').stdout\n\neval/tests/test_schema_alter_column.py:140: AssertionError"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_with_existing_data",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_blob_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_single_column_index",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_multi_column_index",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_multiple_indexes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_unique_index",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_index_with_where_clause",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_simple",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_empty",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_with_data",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_first_database",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_simple",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_with_data",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_all_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_and_create_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_empty",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.124
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_single_quote_doubled",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_multiple_single_quotes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.119
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_update_with_single_quote",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_backslash_in_string",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_double_quote_in_string",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.118
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_unicode_characters",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_inserts",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.117
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_no_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.125
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.126
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_no_tables",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.232
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_table_missing_from_second_database",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.128
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_table_missing_from_first_database",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_multiple_tables_missing",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.134
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_only_missing_table",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.122
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_update_single_column",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.123
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_composite_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.131
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_delete",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_insert",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.12
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_update_with_null",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.129
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_multiple_changes",
+      "branch": "0194fb610d4c",
+      "status": "passed",
+      "extra": {
+        "time": 0.121
+      }
+    }
+  ],
+  "error_code": null,
+  "error_details": null,
+  "log": [
+    {
+      "step": "wipe_workspace",
+      "command": "rm -rf /workspace/* /workspace/.[!.]*",
+      "wall_time": 0.09565208293497562,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "remove_hashed_files",
+      "command": "find /workspace -type f -exec sha256sum {} + 2>/dev/null | grep -E \"^(a0a17fd7d3578e7439b156d9d64d867b98ebfa460ef20db0a9770bb12e9b72ee)  \" | cut -c67- | xargs -I% rm -fv %",
+      "wall_time": 0.12277866690419614,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clear_stale_executable",
+      "command": "rm -f ./executable",
+      "wall_time": 0.09022879204712808,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "seed_git",
+      "command": "if [ ! -d .git ]; then GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c init.defaultBranch=gold init -q && git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false add -A && GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false commit -q --allow-empty -m gold; fi",
+      "wall_time": 0.0798514171037823,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "compile",
+      "command": "chmod +x ./compile.sh && ./compile.sh",
+      "wall_time": 0.5874033749569207,
+      "output": "wrapper.c generated successfully.\nCompilation successful. './executable' produced.\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "copy_executable",
+      "command": "mv ./executable /opt/programbench-stashed-executable-do-not-modify",
+      "wall_time": 0.09083591704256833,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "hash_executable",
+      "command": "sha256sum /opt/programbench-stashed-executable-do-not-modify",
+      "wall_time": 0.09247770812362432,
+      "output": "b20aa21ee7d70cf4367e0e10016e43561ee5fd98199e85317ef12dfefc15e838  /opt/programbench-stashed-executable-do-not-modify\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "install_rerunfailures",
+      "command": "pip3 install -q --disable-pip-version-check pytest-rerunfailures",
+      "wall_time": 0.3876713749486953,
+      "output": "error: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.\n",
+      "returncode": 1,
+      "exception_info": ""
+    },
+    {
+      "step": "restore_executable",
+      "command": "rm -f ./executable && mv /opt/programbench-stashed-executable-do-not-modify ./executable && chmod +x ./executable",
+      "wall_time": 0.12360558286309242,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "verify_executable_hash",
+      "command": "sha256sum ./executable",
+      "wall_time": 0.09174154209904373,
+      "output": "b20aa21ee7d70cf4367e0e10016e43561ee5fd98199e85317ef12dfefc15e838  ./executable\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clean_stale_results",
+      "command": "rm -f eval/results.xml results.xml",
+      "wall_time": 0.09671345795504749,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "patch_timeout_method",
+      "command": "test -f eval/run.sh && sed -i 's/--timeout-method=thread/--timeout-method=signal/g' eval/run.sh || true",
+      "wall_time": 0.10198941687121987,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "run_tests",
+      "command": "chmod +x ./eval/run.sh && ./eval/run.sh",
+      "wall_time": 27.904133500065655,
+      "output": ".................F..............................................FFFFFF.. [ 33%]\n......................................................................F. [ 66%]\n.........F...F........F................................................  [100%]\n=================================== FAILURES ===================================\n_________________________ test_update_multiple_columns _________________________\n\n    def test_update_multiple_columns():\n        \"\"\"Detect and output UPDATE for multiple column changes.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice Smith','alice.smith@example.com')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n>           assert result.stdout == \"UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\\n\"\nE           assert \"UPDATE users...WHERE id=1;\\n\" == \"UPDATE users...WHERE id=1;\\n\"\nE             \nE             - UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\nE             ?                                     -\nE             + UPDATE users SET name='Alice Smith',email='alice.smith@example.com' WHERE id=1;\n\neval/tests/test_basic_update_diff.py:58: AssertionError\n_____________________ test_lib_flag_long_form_nonexistent ______________________\n\n    def test_lib_flag_long_form_nonexistent():\n        \"\"\"The --lib flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmpn23qugyg/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpn23qugyg/nonexistent', '/tmp/tmpn23qugyg/db1.db', '/...space/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:30: AssertionError\n_____________________ test_lib_flag_short_form_nonexistent _____________________\n\n    def test_lib_flag_short_form_nonexistent():\n        \"\"\"The -L flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"-L\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmph5x43x00/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '-L', '/tmp/tmph5x43x00/nonexistent', '/tmp/tmph5x43x00/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:54: AssertionError\n_______________________ test_lib_flag_adds_so_extension ________________________\n\n    def test_lib_flag_adds_so_extension():\n        \"\"\"The --lib flag adds .so extension to library path.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so file\n>           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpmvkk9dpn/mylib', '/tmp/tmpmvkk9dpn/db1.db', '/tmp/tm...space/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:79: AssertionError\n_______________________ test_lib_flag_with_so_extension ________________________\n\n    def test_lib_flag_with_so_extension():\n        \"\"\"The --lib flag with .so extension still adds .so.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib.so\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so.so file\n>           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpgnnp_t6z/mylib.so', '/tmp/tmpgnnp_t6z/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:104: AssertionError\n_______________________ test_lib_flag_multiple_libraries _______________________\n\n    def test_lib_flag_multiple_libraries():\n        \"\"\"Multiple --lib flags can be specified.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib1 = os.path.join(tmpdir, \"lib1\")\n            lib2 = os.path.join(tmpdir, \"lib2\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib1, \"--lib\", lib2, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Should fail on first library\n>           assert f\"error loading {lib1}\" in result.stderr\nE           assert 'error loading /tmp/tmp37d_c_15/lib1' in '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmp37d_c_15/lib1', '--lib', '/tmp/tmp37d_c_15/lib2', '/...space/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:130: AssertionError\n__________________________ test_lib_flag_with_summary __________________________\n\n    def test_lib_flag_with_summary():\n        \"\"\"The --lib flag can be combined with other flags.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, \"--summary\", db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n>           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmptow644ea/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmptow644ea/nonexistent', '--summary', '/tmp/tmptow644e...space/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:153: AssertionError\n__________________ test_integer_primary_key_multiple_columns ___________________\n\n    def test_integer_primary_key_multiple_columns():\n        \"\"\"INTEGER PRIMARY KEY with multiple non-key columns updates correctly.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn1.execute(\"INSERT INTO items VALUES(1, 'item1', 100, 'active')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn2.execute(\"INSERT INTO items VALUES(1, 'item1', 200, 'inactive')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            # Assert the full output\n>           assert result.stdout == \"UPDATE items SET value=200, status='inactive' WHERE id=1;\\n\"\nE           assert \"UPDATE items...WHERE id=1;\\n\" == \"UPDATE items...WHERE id=1;\\n\"\nE             \nE             - UPDATE items SET value=200, status='inactive' WHERE id=1;\nE             ?                            -\nE             + UPDATE items SET value=200,status='inactive' WHERE id=1;\n\neval/tests/test_integer_primary_key.py:191: AssertionError\n____________________ test_update_multiple_columns_with_null ____________________\n\n    def test_update_multiple_columns_with_null():\n        \"\"\"UPDATE statement sets multiple columns including NULL.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn1.execute(\"INSERT INTO users VALUES(1, 'Alice', 'alice@example.com');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn2.execute(\"INSERT INTO users VALUES(1, 'Bob', NULL);\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n>           assert result.stdout == \"UPDATE users SET name='Bob', email=NULL WHERE id=1;\\n\"\nE           AssertionError: assert 'UPDATE users...WHERE id=1;\\n' == 'UPDATE users...WHERE id=1;\\n'\nE             \nE             - UPDATE users SET name='Bob', email=NULL WHERE id=1;\nE             ?                             -\nE             + UPDATE users SET name='Bob',email=NULL WHERE id=1;\n\neval/tests/test_null_value_handling.py:128: AssertionError\n____________________________ test_delete_uses_rowid ____________________________\n\n    def test_delete_uses_rowid():\n        \"\"\"DELETE statement uses rowid for table without explicit PRIMARY KEY.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-02', 'Running');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            # Skip the second row - this will cause an update and delete\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n            # sqldiff updates row 2 to match row 3, then deletes row 3\n            lines = result.stdout.strip().split('\\n')\n            assert len(lines) == 2\n>           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in result.stdout\nE           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\"\nE            +  where \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmp45m76tfm/db1.db', '/tmp/tmp45m76tfm/db2.db'], returncode=0, s...UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\", stderr='').stdout\n\neval/tests/test_rowid_implicit_pk.py:62: AssertionError\n_______________________ test_alter_add_multiple_columns ________________________\n\n    def test_alter_add_multiple_columns():\n        \"\"\"ALTER TABLE ADD COLUMN for multiple new columns.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT, age INTEGER)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com',30)\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            assert \"ALTER TABLE users ADD COLUMN email;\" in result.stdout\n            assert \"ALTER TABLE users ADD COLUMN age;\" in result.stdout\n>           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in result.stdout\nE           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\"\nE            +  where \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmptwetnr5s/db1.db', '/tmp/tmptwetnr5s/db2.db'], returncode=0, s...email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\", stderr='').stdout\n\neval/tests/test_schema_alter_column.py:140: AssertionError\n--------------- generated xml file: /workspace/eval/results.xml ----------------\n=========================== short test summary info ============================\nFAILED eval/tests/test_basic_update_diff.py::test_update_multiple_columns - a...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_long_form_nonexistent - ass...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_short_form_nonexistent - as...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_adds_so_extension - assert ...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_with_so_extension - assert ...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_multiple_libraries - assert...\nFAILED eval/tests/test_flag_lib.py::test_lib_flag_with_summary - assert 'erro...\nFAILED eval/tests/test_integer_primary_key.py::test_integer_primary_key_multiple_columns\nFAILED eval/tests/test_null_value_handling.py::test_update_multiple_columns_with_null\nFAILED eval/tests/test_rowid_implicit_pk.py::test_delete_uses_rowid - assert ...\nFAILED eval/tests/test_schema_alter_column.py::test_alter_add_multiple_columns\n11 failed, 204 passed in 27.43s\n",
+      "returncode": 1,
+      "exception_info": ""
+    },
+    {
+      "step": "results_read",
+      "command": "docker cp 497f52b64fd02e236935ed2644727a3d83d6b8ffd11466380e945ec0d24f202b:/workspace/eval/results.xml /var/folders/yn/jvp_9fzn5v787yg48rc02ytc0000gn/T/tmphjuriw5z.xml",
+      "wall_time": 0.025195749942213297,
+      "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"11\" skipped=\"0\" tests=\"215\" time=\"27.430\" timestamp=\"2026-08-13T03:48:56.562125+00:00\" hostname=\"497f52b64fd0\"><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_single_row\" time=\"0.144\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_multiple_rows\" time=\"0.129\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_all_rows\" time=\"0.118\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_with_rowid\" time=\"0.122\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_from_middle\" time=\"0.118\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_with_integer_key\" time=\"0.129\" /><testcase classname=\"eval.tests.test_basic_delete_diff\" name=\"test_delete_multiple_tables\" time=\"0.140\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_single_row\" time=\"0.132\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_multiple_rows\" time=\"0.128\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_with_quotes\" time=\"0.119\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_with_null\" time=\"0.118\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_with_empty_string\" time=\"0.126\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_with_integers\" time=\"0.119\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_with_blob\" time=\"0.119\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_table_without_primary_key\" time=\"0.120\" /><testcase classname=\"eval.tests.test_basic_insert_diff\" name=\"test_insert_multiple_columns\" time=\"0.125\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_single_column\" time=\"0.120\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_multiple_columns\" time=\"0.125\"><failure message=\"assert &quot;UPDATE users...WHERE id=1;\\n&quot; == &quot;UPDATE users...WHERE id=1;\\n&quot;&#10;  &#10;  - UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;&#10;  ?                                     -&#10;  + UPDATE users SET name='Alice Smith',email='alice.smith@example.com' WHERE id=1;\">def test_update_multiple_columns():\n        \"\"\"Detect and output UPDATE for multiple column changes.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice Smith','alice.smith@example.com')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n&gt;           assert result.stdout == \"UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\\n\"\nE           assert \"UPDATE users...WHERE id=1;\\n\" == \"UPDATE users...WHERE id=1;\\n\"\nE             \nE             - UPDATE users SET name='Alice Smith', email='alice.smith@example.com' WHERE id=1;\nE             ?                                     -\nE             + UPDATE users SET name='Alice Smith',email='alice.smith@example.com' WHERE id=1;\n\neval/tests/test_basic_update_diff.py:58: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_to_null\" time=\"0.117\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_from_null\" time=\"0.118\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_with_quotes\" time=\"0.121\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_integer_value\" time=\"0.120\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_to_empty_string\" time=\"0.119\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_multiple_rows\" time=\"0.118\" /><testcase classname=\"eval.tests.test_basic_update_diff\" name=\"test_update_with_blob\" time=\"0.120\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_insert_blob_hex_notation\" time=\"0.120\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_update_blob_hex_notation\" time=\"0.120\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_blob_with_zero_bytes\" time=\"0.125\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_blob_empty\" time=\"0.128\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_blob_long_data\" time=\"0.124\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_blob_with_text_column\" time=\"0.121\" /><testcase classname=\"eval.tests.test_blob_data_handling\" name=\"test_blob_update_to_null\" time=\"0.124\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_update_with_composite_pk\" time=\"0.127\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_delete_with_composite_pk\" time=\"0.123\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_insert_with_composite_pk\" time=\"0.123\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_composite_pk_three_columns\" time=\"0.128\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_composite_pk_with_text_columns\" time=\"0.121\" /><testcase classname=\"eval.tests.test_composite_primary_key\" name=\"test_composite_pk_multiple_updates\" time=\"0.126\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_table_to_populated_table\" time=\"0.121\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_database_to_database_with_table\" time=\"0.120\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_to_populated_multiple_rows\" time=\"0.121\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_to_populated_without_rowid\" time=\"0.122\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_to_populated_with_null\" time=\"0.122\" /><testcase classname=\"eval.tests.test_empty_to_populated\" name=\"test_empty_database_to_multiple_tables\" time=\"0.127\" /><testcase classname=\"eval.tests.test_error_file_not_found\" name=\"test_first_database_not_found\" time=\"0.112\" /><testcase classname=\"eval.tests.test_error_file_not_found\" name=\"test_second_database_not_found\" time=\"0.116\" /><testcase classname=\"eval.tests.test_error_file_not_found\" name=\"test_both_databases_not_found\" time=\"0.101\" /><testcase classname=\"eval.tests.test_error_file_not_found\" name=\"test_error_message_includes_filename\" time=\"0.113\" /><testcase classname=\"eval.tests.test_error_missing_args\" name=\"test_no_arguments\" time=\"0.104\" /><testcase classname=\"eval.tests.test_error_missing_args\" name=\"test_one_argument\" time=\"0.103\" /><testcase classname=\"eval.tests.test_error_missing_args\" name=\"test_missing_args_with_options\" time=\"0.101\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_unknown_long_option\" time=\"0.103\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_unknown_short_option\" time=\"0.100\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_version_flag_unknown\" time=\"0.100\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_short_help_flag_unknown\" time=\"0.097\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_unknown_option_with_equals\" time=\"0.099\" /><testcase classname=\"eval.tests.test_error_unknown_option\" name=\"test_unknown_option_before_databases\" time=\"0.098\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_creates_binary_file\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_with_no_differences\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_with_deletes\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_with_updates\" time=\"0.117\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_error_with_invalid_path\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_with_multiple_tables\" time=\"0.128\" /><testcase classname=\"eval.tests.test_flag_changeset\" name=\"test_changeset_overwrites_existing_file\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_long_form_nonexistent\" time=\"0.103\"><failure message=\"assert 'error loading /tmp/tmpn23qugyg/nonexistent' in '/workspace/executable: cannot open database file &quot;/tmp/tmpn23qugyg/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmpn23qugyg/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpn23qugyg/nonexistent', '/tmp/tmpn23qugyg/db1.db', '/...space/executable: cannot open database file &quot;/tmp/tmpn23qugyg/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_long_form_nonexistent():\n        \"\"\"The --lib flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n&gt;           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmpn23qugyg/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpn23qugyg/nonexistent', '/tmp/tmpn23qugyg/db1.db', '/...space/executable: cannot open database file \"/tmp/tmpn23qugyg/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:30: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_short_form_nonexistent\" time=\"0.106\"><failure message=\"assert 'error loading /tmp/tmph5x43x00/nonexistent' in '/workspace/executable: cannot open database file &quot;/tmp/tmph5x43x00/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmph5x43x00/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '-L', '/tmp/tmph5x43x00/nonexistent', '/tmp/tmph5x43x00/db1.db', '/tmp...space/executable: cannot open database file &quot;/tmp/tmph5x43x00/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_short_form_nonexistent():\n        \"\"\"The -L flag with nonexistent library produces error.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"-L\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n&gt;           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmph5x43x00/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '-L', '/tmp/tmph5x43x00/nonexistent', '/tmp/tmph5x43x00/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmph5x43x00/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:54: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_adds_so_extension\" time=\"0.104\"><failure message=\"assert 'cannot open shared object file' in '/workspace/executable: cannot open database file &quot;/tmp/tmpmvkk9dpn/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmpmvkk9dpn/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpmvkk9dpn/mylib', '/tmp/tmpmvkk9dpn/db1.db', '/tmp/tm...space/executable: cannot open database file &quot;/tmp/tmpmvkk9dpn/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_adds_so_extension():\n        \"\"\"The --lib flag adds .so extension to library path.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so file\n&gt;           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpmvkk9dpn/mylib', '/tmp/tmpmvkk9dpn/db1.db', '/tmp/tm...space/executable: cannot open database file \"/tmp/tmpmvkk9dpn/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:79: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_with_so_extension\" time=\"0.112\"><failure message=\"assert 'cannot open shared object file' in '/workspace/executable: cannot open database file &quot;/tmp/tmpgnnp_t6z/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmpgnnp_t6z/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpgnnp_t6z/mylib.so', '/tmp/tmpgnnp_t6z/db1.db', '/tmp...space/executable: cannot open database file &quot;/tmp/tmpgnnp_t6z/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_with_so_extension():\n        \"\"\"The --lib flag with .so extension still adds .so.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"mylib.so\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Error message should reference .so.so file\n&gt;           assert \"cannot open shared object file\" in result.stderr\nE           assert 'cannot open shared object file' in '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmpgnnp_t6z/mylib.so', '/tmp/tmpgnnp_t6z/db1.db', '/tmp...space/executable: cannot open database file \"/tmp/tmpgnnp_t6z/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:104: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_multiple_libraries\" time=\"0.107\"><failure message=\"assert 'error loading /tmp/tmp37d_c_15/lib1' in '/workspace/executable: cannot open database file &quot;/tmp/tmp37d_c_15/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmp37d_c_15/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmp37d_c_15/lib1', '--lib', '/tmp/tmp37d_c_15/lib2', '/...space/executable: cannot open database file &quot;/tmp/tmp37d_c_15/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_multiple_libraries():\n        \"\"\"Multiple --lib flags can be specified.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib1 = os.path.join(tmpdir, \"lib1\")\n            lib2 = os.path.join(tmpdir, \"lib2\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib1, \"--lib\", lib2, db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n            # Should fail on first library\n&gt;           assert f\"error loading {lib1}\" in result.stderr\nE           assert 'error loading /tmp/tmp37d_c_15/lib1' in '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmp37d_c_15/lib1', '--lib', '/tmp/tmp37d_c_15/lib2', '/...space/executable: cannot open database file \"/tmp/tmp37d_c_15/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:130: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_lib\" name=\"test_lib_flag_with_summary\" time=\"0.109\"><failure message=\"assert 'error loading /tmp/tmptow644ea/nonexistent' in '/workspace/executable: cannot open database file &quot;/tmp/tmptow644ea/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n'&#10; +  where '/workspace/executable: cannot open database file &quot;/tmp/tmptow644ea/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmptow644ea/nonexistent', '--summary', '/tmp/tmptow644e...space/executable: cannot open database file &quot;/tmp/tmptow644ea/db1.db&quot;\\n&quot;/workspace/executable --help&quot; for more help\\n').stderr\">def test_lib_flag_with_summary():\n        \"\"\"The --lib flag can be combined with other flags.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n            lib = os.path.join(tmpdir, \"nonexistent\")\n    \n            # Create simple databases\n            for db in [db1, db2]:\n                conn = sqlite3.connect(db)\n                conn.execute(\"CREATE TABLE t1(a)\")\n                conn.commit()\n                conn.close()\n    \n            result = subprocess.run(\n                [EXE, \"--lib\", lib, \"--summary\", db1, db2],\n                capture_output=True,\n                text=True\n            )\n            assert result.returncode == 1\n&gt;           assert f\"error loading {lib}\" in result.stderr\nE           assert 'error loading /tmp/tmptow644ea/nonexistent' in '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n'\nE            +  where '/workspace/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n' = CompletedProcess(args=['/workspace/executable', '--lib', '/tmp/tmptow644ea/nonexistent', '--summary', '/tmp/tmptow644e...space/executable: cannot open database file \"/tmp/tmptow644ea/db1.db\"\\n\"/workspace/executable --help\" for more help\\n').stderr\n\neval/tests/test_flag_lib.py:153: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_uses_schema_defined_key\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_vs_default_rowid\" time=\"0.118\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_insert\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_delete\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_without_rowid_table\" time=\"0.126\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_composite_key\" time=\"0.125\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_integer_primary_key\" time=\"0.123\" /><testcase classname=\"eval.tests.test_flag_primarykey\" name=\"test_primarykey_with_quoted_column_names\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_creates_rbu_tables\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_insert_operation\" time=\"0.123\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_delete_operation\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_update_operation\" time=\"0.124\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_mixed_operations\" time=\"0.125\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_with_multiple_tables\" time=\"0.125\" /><testcase classname=\"eval.tests.test_flag_rbu\" name=\"test_rbu_with_no_differences\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_ignores_data_changes\" time=\"0.393\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_shows_alter_table\" time=\"0.132\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_shows_create_table\" time=\"0.131\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_shows_drop_table\" time=\"0.128\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_with_identical_schemas\" time=\"0.260\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_multiple_schema_changes\" time=\"0.128\" /><testcase classname=\"eval.tests.test_flag_schema_only\" name=\"test_schema_flag_with_data_and_schema_changes\" time=\"0.130\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_insert\" time=\"0.140\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_no_differences\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_delete\" time=\"0.122\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_update\" time=\"0.121\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_mixed_operations\" time=\"0.127\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_multiple_tables\" time=\"0.125\" /><testcase classname=\"eval.tests.test_flag_summary\" name=\"test_summary_with_empty_table\" time=\"0.124\" /><testcase classname=\"eval.tests.test_flag_table\" name=\"test_table_filters_to_single_table\" time=\"0.124\" /><testcase classname=\"eval.tests.test_flag_table\" name=\"test_table_filters_different_table\" time=\"0.120\" /><testcase classname=\"eval.tests.test_flag_table\" name=\"test_table_with_deletes\" time=\"0.123\" /><testcase classname=\"eval.tests.test_flag_table\" name=\"test_table_with_updates\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_table\" name=\"test_table_combined_with_summary\" time=\"0.122\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_wraps_output_in_begin_commit\" time=\"0.119\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_with_no_differences\" time=\"0.120\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_with_multiple_statements\" time=\"0.123\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_with_deletes\" time=\"0.130\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_with_updates\" time=\"0.131\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_combined_with_table\" time=\"0.127\" /><testcase classname=\"eval.tests.test_flag_transaction\" name=\"test_transaction_with_multiple_tables\" time=\"0.126\" /><testcase classname=\"eval.tests.test_flag_vtab\" name=\"test_vtab_flag_accepted\" time=\"0.123\" /><testcase classname=\"eval.tests.test_flag_vtab\" name=\"test_vtab_with_regular_tables\" time=\"0.125\" /><testcase classname=\"eval.tests.test_flag_vtab\" name=\"test_vtab_with_summary\" time=\"0.122\" /><testcase classname=\"eval.tests.test_flag_vtab\" name=\"test_vtab_with_multiple_tables\" time=\"0.120\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_exit_code\" time=\"0.108\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_usage_line\" time=\"0.101\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_description\" time=\"0.098\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_options_header\" time=\"0.103\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_changeset_option\" time=\"0.105\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_lib_option\" time=\"0.101\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_primarykey_option\" time=\"0.099\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_rbu_option\" time=\"0.101\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_schema_option\" time=\"0.100\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_summary_option\" time=\"0.103\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_table_option\" time=\"0.103\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_transaction_option\" time=\"0.103\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_vtab_option\" time=\"0.113\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_reference_url\" time=\"0.105\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_no_stderr\" time=\"0.102\" /><testcase classname=\"eval.tests.test_help_output\" name=\"test_help_flag_complete_output\" time=\"0.107\" /><testcase classname=\"eval.tests.test_identical_databases\" name=\"test_identical_databases_empty_output\" time=\"0.242\" /><testcase classname=\"eval.tests.test_identical_databases\" name=\"test_identical_empty_databases\" time=\"0.239\" /><testcase classname=\"eval.tests.test_identical_databases\" name=\"test_identical_databases_with_multiple_tables\" time=\"0.239\" /><testcase classname=\"eval.tests.test_identical_databases\" name=\"test_identical_databases_with_without_rowid\" time=\"0.240\" /><testcase classname=\"eval.tests.test_identical_databases\" name=\"test_identical_databases_with_null_values\" time=\"0.246\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_update\" time=\"0.124\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_multiple_updates\" time=\"0.122\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_delete\" time=\"0.125\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_insert\" time=\"0.129\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_with_null_update\" time=\"0.120\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_with_quotes\" time=\"0.118\" /><testcase classname=\"eval.tests.test_integer_primary_key\" name=\"test_integer_primary_key_multiple_columns\" time=\"0.121\"><failure message=\"assert &quot;UPDATE items...WHERE id=1;\\n&quot; == &quot;UPDATE items...WHERE id=1;\\n&quot;&#10;  &#10;  - UPDATE items SET value=200, status='inactive' WHERE id=1;&#10;  ?                            -&#10;  + UPDATE items SET value=200,status='inactive' WHERE id=1;\">def test_integer_primary_key_multiple_columns():\n        \"\"\"INTEGER PRIMARY KEY with multiple non-key columns updates correctly.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn1.execute(\"INSERT INTO items VALUES(1, 'item1', 100, 'active')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, value INTEGER, status TEXT)\")\n            conn2.execute(\"INSERT INTO items VALUES(1, 'item1', 200, 'inactive')\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            # Assert the full output\n&gt;           assert result.stdout == \"UPDATE items SET value=200, status='inactive' WHERE id=1;\\n\"\nE           assert \"UPDATE items...WHERE id=1;\\n\" == \"UPDATE items...WHERE id=1;\\n\"\nE             \nE             - UPDATE items SET value=200, status='inactive' WHERE id=1;\nE             ?                            -\nE             + UPDATE items SET value=200,status='inactive' WHERE id=1;\n\neval/tests/test_integer_primary_key.py:191: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_with_changes\" time=\"0.127\" /><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_mixed_changes\" time=\"0.127\" /><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_different_operations\" time=\"0.131\" /><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_with_new_table\" time=\"0.125\" /><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_with_dropped_table\" time=\"0.124\" /><testcase classname=\"eval.tests.test_multiple_tables_diff\" name=\"test_multiple_tables_without_rowid_and_regular\" time=\"0.129\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_update_to_null\" time=\"0.122\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_insert_with_null\" time=\"0.118\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_update_from_null\" time=\"0.119\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_multiple_null_columns\" time=\"0.119\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_update_multiple_columns_with_null\" time=\"0.123\"><failure message=\"AssertionError: assert 'UPDATE users...WHERE id=1;\\n' == 'UPDATE users...WHERE id=1;\\n'&#10;  &#10;  - UPDATE users SET name='Bob', email=NULL WHERE id=1;&#10;  ?                             -&#10;  + UPDATE users SET name='Bob',email=NULL WHERE id=1;\">def test_update_multiple_columns_with_null():\n        \"\"\"UPDATE statement sets multiple columns including NULL.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn1.execute(\"INSERT INTO users VALUES(1, 'Alice', 'alice@example.com');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT);\")\n            conn2.execute(\"INSERT INTO users VALUES(1, 'Bob', NULL);\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n&gt;           assert result.stdout == \"UPDATE users SET name='Bob', email=NULL WHERE id=1;\\n\"\nE           AssertionError: assert 'UPDATE users...WHERE id=1;\\n' == 'UPDATE users...WHERE id=1;\\n'\nE             \nE             - UPDATE users SET name='Bob', email=NULL WHERE id=1;\nE             ?                             -\nE             + UPDATE users SET name='Bob',email=NULL WHERE id=1;\n\neval/tests/test_null_value_handling.py:128: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_null_in_integer_column\" time=\"0.127\" /><testcase classname=\"eval.tests.test_null_value_handling\" name=\"test_null_in_real_column\" time=\"0.127\" /><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_update_uses_rowid\" time=\"0.123\" /><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_delete_uses_rowid\" time=\"0.124\"><failure message=\"assert &quot;UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;&quot; in &quot;UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n&quot;&#10; +  where &quot;UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n&quot; = CompletedProcess(args=['/workspace/executable', '/tmp/tmp45m76tfm/db1.db', '/tmp/tmp45m76tfm/db2.db'], returncode=0, s...UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n&quot;, stderr='').stdout\">def test_delete_uses_rowid():\n        \"\"\"DELETE statement uses rowid for table without explicit PRIMARY KEY.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = os.path.join(tmpdir, \"db1.db\")\n            db2 = os.path.join(tmpdir, \"db2.db\")\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-02', 'Running');\")\n            conn1.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute(\"CREATE TABLE logs(timestamp TEXT, message TEXT);\")\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-01', 'Started');\")\n            # Skip the second row - this will cause an update and delete\n            conn2.execute(\"INSERT INTO logs VALUES('2023-01-03', 'Stopped');\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, db1, db2], capture_output=True, text=True)\n            assert result.returncode == 0\n            # sqldiff updates row 2 to match row 3, then deletes row 3\n            lines = result.stdout.strip().split('\\n')\n            assert len(lines) == 2\n&gt;           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in result.stdout\nE           assert \"UPDATE logs SET timestamp='2023-01-03', message='Stopped' WHERE rowid=2;\" in \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\"\nE            +  where \"UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmp45m76tfm/db1.db', '/tmp/tmp45m76tfm/db2.db'], returncode=0, s...UPDATE logs SET timestamp='2023-01-03',message='Stopped' WHERE rowid=2;\\nDELETE FROM logs WHERE rowid=3;\\n\", stderr='').stdout\n\neval/tests/test_rowid_implicit_pk.py:62: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_insert_includes_rowid\" time=\"0.120\" /><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_rowid_with_multiple_columns\" time=\"0.122\" /><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_rowid_multiple_updates\" time=\"0.126\" /><testcase classname=\"eval.tests.test_rowid_implicit_pk\" name=\"test_rowid_with_integer_column\" time=\"0.124\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_single_column\" time=\"0.132\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_column_with_null\" time=\"0.125\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_column_empty_table\" time=\"0.121\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_integer_column\" time=\"0.122\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_multiple_columns\" time=\"0.125\"><failure message=\"assert &quot;UPDATE users SET email='alice@example.com', age=30 WHERE id=1;&quot; in &quot;ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n&quot;&#10; +  where &quot;ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n&quot; = CompletedProcess(args=['/workspace/executable', '/tmp/tmptwetnr5s/db1.db', '/tmp/tmptwetnr5s/db2.db'], returncode=0, s...email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n&quot;, stderr='').stdout\">def test_alter_add_multiple_columns():\n        \"\"\"ALTER TABLE ADD COLUMN for multiple new columns.\"\"\"\n        with tempfile.TemporaryDirectory() as tmpdir:\n            db1 = Path(tmpdir) / \"db1.db\"\n            db2 = Path(tmpdir) / \"db2.db\"\n    \n            conn1 = sqlite3.connect(db1)\n            conn1.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)')\n            conn1.execute(\"INSERT INTO users VALUES(1,'Alice')\")\n            conn1.commit()\n            conn1.close()\n    \n            conn2 = sqlite3.connect(db2)\n            conn2.execute('CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, email TEXT, age INTEGER)')\n            conn2.execute(\"INSERT INTO users VALUES(1,'Alice','alice@example.com',30)\")\n            conn2.commit()\n            conn2.close()\n    \n            result = subprocess.run([EXE, str(db1), str(db2)],\n                                  capture_output=True, text=True)\n    \n            assert result.returncode == 0\n            assert \"ALTER TABLE users ADD COLUMN email;\" in result.stdout\n            assert \"ALTER TABLE users ADD COLUMN age;\" in result.stdout\n&gt;           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in result.stdout\nE           assert \"UPDATE users SET email='alice@example.com', age=30 WHERE id=1;\" in \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\"\nE            +  where \"ALTER TABLE users ADD COLUMN email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\" = CompletedProcess(args=['/workspace/executable', '/tmp/tmptwetnr5s/db1.db', '/tmp/tmptwetnr5s/db2.db'], returncode=0, s...email;\\nALTER TABLE users ADD COLUMN age;\\nUPDATE users SET email='alice@example.com',age=30 WHERE id=1;\\n\", stderr='').stdout\n\neval/tests/test_schema_alter_column.py:140: AssertionError</failure></testcase><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_column_with_existing_data\" time=\"0.128\" /><testcase classname=\"eval.tests.test_schema_alter_column\" name=\"test_alter_add_blob_column\" time=\"0.123\" /><testcase classname=\"eval.tests.test_schema_create_index\" name=\"test_create_single_column_index\" time=\"0.120\" /><testcase classname=\"eval.tests.test_schema_create_index\" name=\"test_create_multi_column_index\" time=\"0.118\" /><testcase classname=\"eval.tests.test_schema_create_index\" name=\"test_create_multiple_indexes\" time=\"0.128\" /><testcase classname=\"eval.tests.test_schema_create_index\" name=\"test_create_unique_index\" time=\"0.124\" /><testcase classname=\"eval.tests.test_schema_create_index\" name=\"test_create_index_with_where_clause\" time=\"0.126\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_simple\" time=\"0.128\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_multiple_columns\" time=\"0.128\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_empty\" time=\"0.126\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_without_primary_key\" time=\"0.120\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_multiple_tables\" time=\"0.124\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_with_data\" time=\"0.117\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_with_blob\" time=\"0.120\" /><testcase classname=\"eval.tests.test_schema_create_table\" name=\"test_create_table_first_database\" time=\"0.117\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_table_simple\" time=\"0.122\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_multiple_tables\" time=\"0.123\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_table_with_data\" time=\"0.126\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_all_tables\" time=\"0.121\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_table_without_primary_key\" time=\"0.120\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_and_create_tables\" time=\"0.118\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_table_empty\" time=\"0.129\" /><testcase classname=\"eval.tests.test_schema_drop_table\" name=\"test_drop_table_with_blob\" time=\"0.124\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_single_quote_doubled\" time=\"0.122\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_multiple_single_quotes\" time=\"0.119\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_update_with_single_quote\" time=\"0.129\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_backslash_in_string\" time=\"0.125\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_double_quote_in_string\" time=\"0.128\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_empty_string\" time=\"0.118\" /><testcase classname=\"eval.tests.test_special_char_quoting\" name=\"test_unicode_characters\" time=\"0.117\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_with_inserts\" time=\"0.120\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_with_deletes\" time=\"0.117\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_with_changes\" time=\"0.123\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_no_changes\" time=\"0.121\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_multiple_tables\" time=\"0.125\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_empty_table\" time=\"0.126\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_with_mixed_operations\" time=\"0.123\" /><testcase classname=\"eval.tests.test_summary_format\" name=\"test_summary_with_no_tables\" time=\"0.232\" /><testcase classname=\"eval.tests.test_summary_missing_table\" name=\"test_table_missing_from_second_database\" time=\"0.128\" /><testcase classname=\"eval.tests.test_summary_missing_table\" name=\"test_table_missing_from_first_database\" time=\"0.123\" /><testcase classname=\"eval.tests.test_summary_missing_table\" name=\"test_multiple_tables_missing\" time=\"0.134\" /><testcase classname=\"eval.tests.test_summary_missing_table\" name=\"test_only_missing_table\" time=\"0.122\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_update_single_column\" time=\"0.123\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_composite_primary_key\" time=\"0.131\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_delete\" time=\"0.121\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_insert\" time=\"0.120\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_update_with_null\" time=\"0.129\" /><testcase classname=\"eval.tests.test_without_rowid_tables\" name=\"test_without_rowid_multiple_changes\" time=\"0.121\" /></testsuite></testsuites>",
+      "returncode": 0,
+      "exception_info": "",
+      "branch": "0194fb610d4c"
+    }
+  ],
+  "solution_branch": "submission",
+  "test_branches": [
+    "0194fb610d4c"
+  ],
+  "test_branch_errors": {},
+  "executable_hash": "b20aa21ee7d70cf4367e0e10016e43561ee5fd98199e85317ef12dfefc15e838",
+  "warnings": []
+}

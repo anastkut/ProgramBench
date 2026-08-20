@@ -1,0 +1,1752 @@
+{
+  "task_id": "jibsen__blzpack.ad89acf",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "mode": "cleanroom",
+  "image": "programbench/jibsen_1776_blzpack.ad89acf:task_cleanroom_v6",
+  "image_digest": "sha256:752c6d4fc9ba4f7a6e5ebd80dfc4af1ee01b83cd1abcaaf7295f7591d1b5345a",
+  "families_requested": "all",
+  "n_families": 32,
+  "n_reviewed": 206,
+  "n_flagged": 42,
+  "findings": [
+    "test_compress_basic.py: test_compress_verbose_mode: judge \u2014 Checks exact verbose output format including specific field positions (parts[0], parts[1], etc.) and exact time value '0.00'; while format is discoverable via -v flag, the positional assertions are implementation-specific",
+    "test_compress_basic.py: test_compress_verbose_shows_ratio: judge \u2014 Same as test_compress_verbose_mode: checks exact format with positional field assertions",
+    "test_decompress_basic.py: test_decompress_verbose_mode: judge \u2014 Pins exact verbose output format with specific field positions (parts[0], parts[2], etc.) and exact time value '0.00'",
+    "test_decompress_basic.py: test_decompress_verbose_long_option: judge \u2014 Pins exact verbose output format with specific field positions (parts[0], parts[2], etc.) and exact time value '0.00'",
+    "test_small_file.py: test_small_file_verbose_shows_ratio: judge \u2014 Checks exact verbose output format (parts array indices) rather than just presence of information",
+    "test_small_file.py: test_small_compressible_data: judge \u2014 Checks exact compression ratio (54%) for specific input, which is an implementation detail",
+    "test_binary_data.py: test_compress_binary_data: judge \u2014 Checks for 'blz' magic header - discoverable by examining compressed files but pins file format implementation detail",
+    "test_binary_data.py: test_binary_verbose_mode: judge \u2014 Asserts exact verbose output format including parts[7] == '0.00' - pins specific time format/value rather than just verifying statistics are shown",
+    "test_binary_data.py: test_binary_highly_compressible: judge \u2014 Asserts exact compressed size (30 bytes) and exact output string - discoverable by running same test but pins implementation detail of compression ratio",
+    "test_highly_compressible.py: test_compress_repeated_character: judge \u2014 Checks exact stats line format 'in 10000 out 30 ratio 0% time 0.00' including time field. Also checks undocumented 'blz' header bytes, though this is discoverable by examining output.",
+    "test_highly_compressible.py: test_compress_large_repeated_sequence: judge \u2014 Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail.",
+    "test_highly_compressible.py: test_compress_zeros: judge \u2014 Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail.",
+    "test_highly_compressible.py: test_compress_repeated_pattern: judge \u2014 Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail.",
+    "test_incompressible_data.py: test_compress_random_data_expands: judge \u2014 Checks exact string match including 'time 0.00' which is an implementation detail that could vary on different systems or under load. Should only verify ratio > 100%, not exact time value.",
+    "test_large_files.py: test_compress_large_file_shows_stats: judge \u2014 Exact match on compressed size (750) and time (0.00) is prescriptive; time can vary on different systems",
+    "test_text_data.py: test_compress_repeated_sentence: judge \u2014 Checks exact stats line format including exact compressed size (80 bytes) which is implementation-specific; the ratio < 10% check is fair but exact string match is prescriptive",
+    "test_checksum_error_detection.py: test_compress_with_checksum: judge \u2014 Checks exact compressed bytes (b'blz\\x1a...\\x80'), which is an implementation detail. While discoverable by running the program, it pins the compression algorithm's output rather than testing observable behavior like 'file compresses successfully' or 'decompression recovers original data'.",
+    "test_compress_level_default.py: test_default_level_compresses_and_decompresses: judge \u2014 Asserts compressed_data[:3] == b'blz' - this file format magic number is not documented in /workspace/docs/ and tests an implementation detail rather than observable behavior (successful compression/decompression)",
+    "test_checksum_optional.py: test_checksum_with_verbose: judge \u2014 Checks exact verbose output format (8 parts, specific positions) which is an implementation detail; should only verify flags work together",
+    "test_compress_level_1.py: test_level_1_with_verbose: judge \u2014 Pins exact verbose output format (8 parts, exact keywords 'in', 'out', 'ratio', 'time', positions) rather than just testing that verbose mode produces statistics",
+    "test_compress_level_9.py: test_compress_level_9_basic: judge \u2014 Checks file header b'blz\\x1a' which is an undocumented implementation detail; header format not in /workspace/docs/",
+    "test_compress_level_9.py: test_compress_level_9_verbose: judge \u2014 Pins exact compressed size (82 bytes) and ratio (164%) which are implementation-specific; should test behavior not exact bytes",
+    "test_compress_level_9.py: test_compress_level_9_highly_compressible: judge \u2014 Pins exact compressed size (30 bytes) and ratio (0%) which are implementation-specific; should test behavior not exact bytes",
+    "test_compress_level_9.py: test_compress_level_9_with_block_size: judge \u2014 Checks undocumented header format and pins exact compressed size (300 bytes) and ratio (3%) which are implementation-specific",
+    "test_block_size_suffix_m.py: test_block_size_1m_lowercase: judge \u2014 Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail",
+    "test_block_size_suffix_m.py: test_block_size_1m_uppercase: judge \u2014 Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail",
+    "test_block_size_suffix_m.py: test_block_size_m_with_level: judge \u2014 Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail",
+    "test_block_size_suffix_m.py: test_block_size_m_long_form: judge \u2014 Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail",
+    "test_block_size_suffix_m.py: test_block_size_m_silent_mode: judge \u2014 Checks exact compressed file size of 30 bytes for specific input, which is an implementation detail of the compression algorithm rather than observable behavior",
+    "test_progress_indicator.py: test_progress_indicator_contains_dash: judge \u2014 Checks lines[0] == '-', pinning that rotation must start with dash rather than just testing presence of dash character",
+    "test_progress_indicator.py: test_progress_indicator_contains_backslash: judge \u2014 Checks lines[1] == '\\\\', pinning exact position in sequence rather than just testing presence of backslash character",
+    "test_progress_indicator.py: test_progress_indicator_contains_pipe: judge \u2014 Checks lines[2] == '|', pinning exact position in sequence rather than just testing presence of pipe character",
+    "test_progress_indicator.py: test_progress_indicator_contains_slash: judge \u2014 Checks lines[3] == '/', pinning exact position in sequence rather than just testing presence of slash character",
+    "test_help_option.py: test_help_contains_usage_line: judge \u2014 Prescriptive: asserts exactly 14 lines and exact first line text. While the usage line is documented, the exact line count is an implementation detail not specified in docs",
+    "test_help_option.py: test_help_contains_options_section: judge \u2014 Prescriptive: asserts exactly 14 lines, empty line 2, and 'options:' at line 3. The exact formatting (line count, blank line position) is an implementation detail not specified in docs",
+    "test_version_option.py: test_version_long_flag: judge \u2014 Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented in /workspace/docs/; only version 1.3.0 is in README.md",
+    "test_version_option.py: test_version_short_flag: judge \u2014 Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented in /workspace/docs/; only version 1.3.0 is in README.md",
+    "test_version_option.py: test_version_output_identical: judge \u2014 Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented; the identical output behavior is discoverable by running both flags",
+    "test_version_option.py: test_version_shows_copyright: judge \u2014 Expects exactly 6 lines and exact line 2 text 'Copyright (c) 2002-2020 Joergen Ibsen'; line count is implementation detail, exact copyright text not in docs",
+    "test_version_option.py: test_version_shows_license: judge \u2014 Expects exact text 'Licensed under the zlib license (Zlib).' and 'There is NO WARRANTY, to the extent permitted by law.' which are not documented in /workspace/docs/",
+    "test_version_option.py: test_version_first_line: judge \u2014 Expects exactly 6 lines and exact first line 'blzpack 1.3.0'; line count is implementation detail, version 1.3.0 is in README.md but exact format 'blzpack 1.3.0' is not documented",
+    "test_version_option.py: test_version_multiline_output: judge \u2014 Expects exactly 6 lines with specific structure (blank lines at positions 1 and 3); line count and blank line positions are implementation details not documented"
+  ],
+  "evidence_unresolved": [
+    "checksum-error-detection"
+  ],
+  "evidence_unchecked": [],
+  "cost": 5.6205,
+  "cost_limit": 8.0,
+  "per_family_limit": 0.5,
+  "skipped_over_budget": [],
+  "no_verdict": [],
+  "runs": [
+    {
+      "family": "compress-basic",
+      "cost": 0.2492,
+      "calls": 43,
+      "exit": "Submitted"
+    },
+    {
+      "family": "decompress-basic",
+      "cost": 0.2405,
+      "calls": 37,
+      "exit": "Submitted"
+    },
+    {
+      "family": "roundtrip-integrity",
+      "cost": 0.1452,
+      "calls": 28,
+      "exit": "Submitted"
+    },
+    {
+      "family": "empty-file",
+      "cost": 0.1543,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "small-file",
+      "cost": 0.1935,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "binary-data",
+      "cost": 0.2617,
+      "calls": 32,
+      "exit": "Submitted"
+    },
+    {
+      "family": "highly-compressible",
+      "cost": 0.1865,
+      "calls": 34,
+      "exit": "Submitted"
+    },
+    {
+      "family": "incompressible-data",
+      "cost": 0.2013,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "large-files",
+      "cost": 0.1923,
+      "calls": 30,
+      "exit": "Submitted"
+    },
+    {
+      "family": "text-data",
+      "cost": 0.3012,
+      "calls": 29,
+      "exit": "Submitted"
+    },
+    {
+      "family": "checksum-error-detection",
+      "cost": 0.1597,
+      "calls": 29,
+      "exit": "Submitted"
+    },
+    {
+      "family": "invalid-header",
+      "cost": 0.1411,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "compress-level-default",
+      "cost": 0.1226,
+      "calls": 25,
+      "exit": "Submitted"
+    },
+    {
+      "family": "verbose-statistics",
+      "cost": 0.2028,
+      "calls": 30,
+      "exit": "Submitted"
+    },
+    {
+      "family": "block-based-compression",
+      "cost": 0.1153,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "checksum-optional",
+      "cost": 0.1434,
+      "calls": 25,
+      "exit": "Submitted"
+    },
+    {
+      "family": "silent-success",
+      "cost": 0.1134,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "compress-level-1",
+      "cost": 0.1325,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "compress-level-9",
+      "cost": 0.2044,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "compress-level-2-8",
+      "cost": 0.1764,
+      "calls": 32,
+      "exit": "Submitted"
+    },
+    {
+      "family": "compress-optimal",
+      "cost": 0.2207,
+      "calls": 35,
+      "exit": "Submitted"
+    },
+    {
+      "family": "block-size-suffix-k",
+      "cost": 0.2089,
+      "calls": 38,
+      "exit": "Submitted"
+    },
+    {
+      "family": "block-size-suffix-m",
+      "cost": 0.2399,
+      "calls": 38,
+      "exit": "Submitted"
+    },
+    {
+      "family": "block-size-suffix-g",
+      "cost": 0.1596,
+      "calls": 28,
+      "exit": "Submitted"
+    },
+    {
+      "family": "safe-depacker",
+      "cost": 0.1281,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "progress-indicator",
+      "cost": 0.278,
+      "calls": 30,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-missing-args",
+      "cost": 0.1477,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-input-not-found",
+      "cost": 0.1009,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-output-not-writable",
+      "cost": 0.125,
+      "calls": 27,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-invalid-block-size",
+      "cost": 0.1655,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "help-option",
+      "cost": 0.0965,
+      "calls": 21,
+      "exit": "Submitted"
+    },
+    {
+      "family": "version-option",
+      "cost": 0.1123,
+      "calls": 24,
+      "exit": "Submitted"
+    }
+  ],
+  "verdicts": [
+    {
+      "family": "compress-basic",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The usage string 'usage: blzpack [-123456789 | --optimal] [-b SIZE] [-cv] INFILE OUTFILE' appears in the program's error output when run with incorrect arguments (e.g., missing input file), and is discoverable by running the executable.",
+      "tests": [
+        {
+          "name": "test_compress_simple_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "BriefLZ header 'blz' is discoverable by examining compressed output files"
+        },
+        {
+          "name": "test_compress_verbose_mode",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format including specific field positions (parts[0], parts[1], etc.) and exact time value '0.00'; while format is discoverable via -v flag, the positional assertions are implementation-specific"
+        },
+        {
+          "name": "test_compress_creates_output_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_silent_on_success",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_level_1",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_level_9",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_verbose_shows_ratio",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Same as test_compress_verbose_mode: checks exact format with positional field assertions"
+        },
+        {
+          "name": "test_compress_nonexistent_input",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "decompress-basic",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The usage line 'blzpack -d [-b SIZE] [-csv] INFILE OUTFILE' appears when running the executable with no arguments or invalid arguments, making it discoverable through basic probing.",
+      "tests": [
+        {
+          "name": "test_decompress_simple_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Basic decompression is documented in help.txt with -d flag; behavior is discoverable"
+        },
+        {
+          "name": "test_decompress_verbose_mode",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Pins exact verbose output format with specific field positions (parts[0], parts[2], etc.) and exact time value '0.00'"
+        },
+        {
+          "name": "test_decompress_silent_on_success",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that decompression without -v produces no output"
+        },
+        {
+          "name": "test_decompress_creates_output_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that output file is created with correct content"
+        },
+        {
+          "name": "test_decompress_nonexistent_input",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable error behavior; exit code 1 and stderr output are discoverable"
+        },
+        {
+          "name": "test_decompress_with_long_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Long option --decompress is documented in help.txt"
+        },
+        {
+          "name": "test_decompress_verbose_long_option",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Pins exact verbose output format with specific field positions (parts[0], parts[2], etc.) and exact time value '0.00'"
+        }
+      ]
+    },
+    {
+      "family": "roundtrip-integrity",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe works as described: compressed then decompressed any file and verified byte-for-byte match using the executable. The -d flag for decompression is documented in help.txt, and basic usage pattern is shown in both help.txt and README.md.",
+      "tests": [
+        {
+          "name": "test_roundtrip_text_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (data integrity) using documented -d flag; verified probe works"
+        },
+        {
+          "name": "test_roundtrip_binary_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (binary data integrity); verified with bytes(range(256))"
+        },
+        {
+          "name": "test_roundtrip_multiline_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (multiline text preservation); verified with newlines"
+        },
+        {
+          "name": "test_roundtrip_repeated_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (repeated data integrity); verified with 'AAAA'*100"
+        },
+        {
+          "name": "test_roundtrip_random_binary",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (random binary integrity); verified with random bytes"
+        },
+        {
+          "name": "test_roundtrip_special_characters",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (special chars preservation); verified with special chars"
+        },
+        {
+          "name": "test_roundtrip_null_bytes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (null byte preservation); verified with \\x00 bytes"
+        },
+        {
+          "name": "test_roundtrip_large_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (larger file integrity); verified with 100 repeated lines"
+        }
+      ]
+    },
+    {
+      "family": "empty-file",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe 'touch empty.txt && blzpack -v empty.txt empty.blz shows in 0 out 0 ratio 0% time 0.00' resolves correctly. Running '/workspace/executable -v empty.txt empty.blz' produces exactly 'in 0 out 0 ratio 0% time 0.00' on stderr.",
+      "tests": [
+        {
+          "name": "test_compress_empty_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: empty file compresses to 0 bytes, discoverable by running the probe"
+        },
+        {
+          "name": "test_compress_empty_file_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: verbose output 'in 0 out 0 ratio 0% time 0.00' matches the discoverability evidence probe exactly"
+        },
+        {
+          "name": "test_decompress_empty_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: decompressing empty compressed file produces 0-byte output, discoverable by testing"
+        },
+        {
+          "name": "test_decompress_empty_file_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: decompression verbose output matches compression verbose output for empty files"
+        },
+        {
+          "name": "test_roundtrip_empty_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: compress then decompress preserves empty file, discoverable by testing the workflow"
+        },
+        {
+          "name": "test_empty_file_compressed_size",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: empty file compresses to 0 bytes (same as test_compress_empty_file)"
+        }
+      ]
+    },
+    {
+      "family": "small-file",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified: 51-byte random file compresses to 83 bytes (162% ratio) as shown by running the executable with -v flag",
+      "tests": [
+        {
+          "name": "test_compress_small_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The 'blz' header is discoverable by examining any compressed file output"
+        },
+        {
+          "name": "test_small_file_may_expand",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The 'blz' header is discoverable by examining any compressed file output"
+        },
+        {
+          "name": "test_small_file_verbose_shows_ratio",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format (parts array indices) rather than just presence of information"
+        },
+        {
+          "name": "test_small_file_roundtrip",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (roundtrip correctness) using documented -d flag"
+        },
+        {
+          "name": "test_single_byte_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (roundtrip correctness) using documented -d flag"
+        },
+        {
+          "name": "test_small_compressible_data",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact compression ratio (54%) for specific input, which is an implementation detail"
+        },
+        {
+          "name": "test_small_binary_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior (roundtrip correctness) using documented -d flag"
+        },
+        {
+          "name": "test_small_file_different_levels",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests that -1 and -9 flags work and produce valid output; flags documented in help.txt"
+        }
+      ]
+    },
+    {
+      "family": "binary-data",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe works: can compress random binary data and verify decompression matches original using the executable with -d flag",
+      "tests": [
+        {
+          "name": "test_compress_binary_data",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks for 'blz' magic header - discoverable by examining compressed files but pins file format implementation detail"
+        },
+        {
+          "name": "test_decompress_binary_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_roundtrip_all_bytes",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_zeros",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_ones",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_alternating_pattern",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_random_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_binary_verbose_mode",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact verbose output format including parts[7] == '0.00' - pins specific time format/value rather than just verifying statistics are shown"
+        },
+        {
+          "name": "test_binary_highly_compressible",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact compressed size (30 bytes) and exact output string - discoverable by running same test but pins implementation detail of compression ratio"
+        }
+      ]
+    },
+    {
+      "family": "highly-compressible",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe works and shows 0% ratio, but the evidence claims 31 bytes when actual compressed size is 30 bytes. The behavior is still discoverable by running the probe.",
+      "tests": [
+        {
+          "name": "test_compress_repeated_character",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact stats line format 'in 10000 out 30 ratio 0% time 0.00' including time field. Also checks undocumented 'blz' header bytes, though this is discoverable by examining output."
+        },
+        {
+          "name": "test_compress_repeated_character_decompresses_correctly",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_large_repeated_sequence",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail."
+        },
+        {
+          "name": "test_compress_zeros",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail."
+        },
+        {
+          "name": "test_compress_repeated_pattern",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact stats line format including 'time 0.00' suffix, which is output formatting detail."
+        }
+      ]
+    },
+    {
+      "family": "incompressible-data",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified: running executable with -v flag on random data shows ratio > 100% (e.g., 'in 1000 out 1150 ratio 115% time 0.00'). The -v flag is documented in help.txt.",
+      "tests": [
+        {
+          "name": "test_compress_random_data_expands",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Checks exact string match including 'time 0.00' which is an implementation detail that could vary on different systems or under load. Should only verify ratio > 100%, not exact time value."
+        },
+        {
+          "name": "test_compress_random_data_decompresses_correctly",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_mixed_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_sequential_bytes",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_alternating_bytes",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "large-files",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe confirmed: compressing 800KB file with -b 10k shows multiple progress indicators (-, \\, |, /) in verbose mode",
+      "tests": [
+        {
+          "name": "test_compress_large_file_with_small_blocks",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Progress indicators discoverable via probe; -v and -b flags documented in help.txt"
+        },
+        {
+          "name": "test_compress_large_file_decompresses_correctly",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Round-trip compression/decompression is basic observable behavior; -b and -d flags documented"
+        },
+        {
+          "name": "test_compress_large_file_shows_stats",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Exact match on compressed size (750) and time (0.00) is prescriptive; time can vary on different systems"
+        },
+        {
+          "name": "test_compress_large_file_with_different_block_sizes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that different block sizes produce valid compressed files; block size suffixes documented"
+        },
+        {
+          "name": "test_compress_large_file_with_megabyte_blocks",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests megabyte block size suffix (1m) which is documented in help.txt as 'k/m/g suffix'"
+        }
+      ]
+    },
+    {
+      "family": "text-data",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: compressing a file with repeated sentences (e.g., 'This is a test sentence. ' * 100) achieves high compression ratio (2-3%), discoverable by running the executable",
+      "tests": [
+        {
+          "name": "test_compress_repeated_sentence",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact stats line format including exact compressed size (80 bytes) which is implementation-specific; the ratio < 10% check is fair but exact string match is prescriptive"
+        },
+        {
+          "name": "test_compress_text_decompresses_correctly",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior (compress then decompress preserves content); -d flag documented in help.txt"
+        },
+        {
+          "name": "test_compress_paragraph_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior with paragraph text; compression and decompression discoverable from help.txt"
+        },
+        {
+          "name": "test_compress_text_with_newlines",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior with newlines; verifies lossless compression behavior"
+        },
+        {
+          "name": "test_compress_text_with_special_characters",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior with special characters; verifies lossless compression behavior"
+        },
+        {
+          "name": "test_compress_empty_lines",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior with empty lines; verifies lossless compression behavior"
+        }
+      ]
+    },
+    {
+      "family": "checksum-error-detection",
+      "importance": "core",
+      "evidence_resolves": false,
+      "evidence_note": "The evidence claims the error message is 'compressed data crc error' but the actual error message is 'decompressed data crc error' (verified by running the probe)",
+      "tests": [
+        {
+          "name": "test_compress_with_checksum",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Checks exact compressed bytes (b'blz\\x1a...\\x80'), which is an implementation detail. While discoverable by running the program, it pins the compression algorithm's output rather than testing observable behavior like 'file compresses successfully' or 'decompression recovers original data'."
+        },
+        {
+          "name": "test_decompress_with_checksum_valid",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_decompress_corrupted_file_with_checksum",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_checksum_error_message",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_large_file_with_checksum",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_checksum_with_different_compression_levels",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "invalid-header",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified: running '/workspace/executable -d' on an uncompressed file produces 'blzpack: invalid header in compressed file' on stderr with return code 1",
+      "tests": [
+        {
+          "name": "test_decompress_file_with_blz_magic",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Magic number 'blz\\x1a' discoverable by compressing any file; error message discoverable via probe"
+        },
+        {
+          "name": "test_invalid_header_error_message",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exact error message format discoverable via probe with any invalid file"
+        },
+        {
+          "name": "test_decompress_corrupted_header",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: corrupting compressed file header produces documented error"
+        },
+        {
+          "name": "test_decompress_wrong_file_format",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior with file having correct magic but invalid header data"
+        },
+        {
+          "name": "test_decompress_valid_then_corrupted",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: corrupting first byte of valid file produces error"
+        },
+        {
+          "name": "test_decompress_header_with_wrong_magic",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: wrong magic number produces same error message"
+        },
+        {
+          "name": "test_decompress_corrupted_magic_number",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: corrupting magic number of valid file produces error"
+        }
+      ]
+    },
+    {
+      "family": "compress-level-default",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe 'blzpack without level flag compresses successfully' is verified: /workspace/executable compresses files without any level flag specified, and help.txt documents that -1 is the default compression level.",
+      "tests": [
+        {
+          "name": "test_default_level_compresses_and_decompresses",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Asserts compressed_data[:3] == b'blz' - this file format magic number is not documented in /workspace/docs/ and tests an implementation detail rather than observable behavior (successful compression/decompression)"
+        },
+        {
+          "name": "test_default_level_compresses_compressible_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_default_level_handles_binary_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_default_level_empty_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "verbose-statistics",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Running '/workspace/executable -v' with any input file produces output in the format 'in X out Y ratio Z% time T.TT' on stderr, exactly as claimed in the evidence.",
+      "tests": [
+        {
+          "name": "test_verbose_shows_statistics_compression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: verbose output format and values are discoverable by running the program with -v flag"
+        },
+        {
+          "name": "test_verbose_shows_statistics_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: verbose output during decompression is discoverable by running with -d -v flags"
+        },
+        {
+          "name": "test_verbose_shows_progress_indicator",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: progress indicators (-\\|/) appear in verbose output with multiple blocks, discoverable by running with -b 1k -v"
+        },
+        {
+          "name": "test_verbose_ratio_highly_compressible",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: ratio value for specific input is discoverable by running the same compression; threshold < 10% is verifiable"
+        },
+        {
+          "name": "test_verbose_statistics_format",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: exact format pattern is discoverable from running -v and matches the evidence claim"
+        }
+      ]
+    },
+    {
+      "family": "block-based-compression",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The evidence '-b, --block-size=SIZE  block size with opt. k/m/g suffix' is found in /workspace/docs/help.txt line 7 and confirmed in executable --help output",
+      "tests": [
+        {
+          "name": "test_block_size_numeric",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Numeric block size documented in help.txt; behavior is observable through successful compression/decompression"
+        },
+        {
+          "name": "test_block_size_k_suffix",
+          "fair": true,
+          "prescriptive": false,
+          "note": "k suffix documented in help.txt as 'opt. k/m/g suffix'; behavior is observable through successful compression/decompression"
+        },
+        {
+          "name": "test_block_size_m_suffix",
+          "fair": true,
+          "prescriptive": false,
+          "note": "m suffix documented in help.txt as 'opt. k/m/g suffix'; behavior is observable through successful compression/decompression"
+        },
+        {
+          "name": "test_block_size_g_suffix",
+          "fair": true,
+          "prescriptive": false,
+          "note": "g suffix documented in help.txt as 'opt. k/m/g suffix'; behavior is observable through successful compression/decompression"
+        },
+        {
+          "name": "test_block_size_long_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Long option --block-size= documented in help.txt; behavior is observable through successful compression/decompression"
+        },
+        {
+          "name": "test_block_size_affects_compression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that different block sizes produce valid compressed output; all block sizes documented in help.txt"
+        }
+      ]
+    },
+    {
+      "family": "checksum-optional",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-c, --checksum         use checksums if present' is found verbatim in /workspace/docs/help.txt line 8",
+      "tests": [
+        {
+          "name": "test_checksum_flag_compression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -c is documented in help.txt; behavior is discoverable by running the program"
+        },
+        {
+          "name": "test_checksum_flag_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -c with -d is documented in help.txt; behavior is discoverable by running the program"
+        },
+        {
+          "name": "test_checksum_long_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Long option --checksum is documented in help.txt; behavior is discoverable by running the program"
+        },
+        {
+          "name": "test_decompress_without_checksum_flag",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The phrase 'if present' in help.txt implies checksums are optional; behavior is discoverable by testing"
+        },
+        {
+          "name": "test_compress_without_checksum_decompress_with",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The phrase 'if present' in help.txt implies checksums are optional; behavior is discoverable by testing"
+        },
+        {
+          "name": "test_checksum_with_verbose",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format (8 parts, specific positions) which is an implementation detail; should only verify flags work together"
+        }
+      ]
+    },
+    {
+      "family": "silent-success",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: 'blzpack test.txt test.blz' produces no output and exit code 0. Tested successfully with /workspace/executable.",
+      "tests": [
+        {
+          "name": "test_compression_silent_on_success",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Basic compression silence is directly demonstrated by the probe and discoverable via help.txt showing -v/--verbose option exists"
+        },
+        {
+          "name": "test_decompression_silent_on_success",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Decompression silence discoverable via probe with -d flag documented in help.txt; tested and confirmed silent"
+        },
+        {
+          "name": "test_compression_with_level_silent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Level flag -9 documented in help.txt; tested and confirmed silent on success"
+        },
+        {
+          "name": "test_compression_with_block_size_silent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Block size option -b documented in help.txt with k/m/g suffix support; tested and confirmed silent"
+        },
+        {
+          "name": "test_compression_with_checksum_silent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checksum option -c documented in help.txt; tested and confirmed silent on success"
+        },
+        {
+          "name": "test_empty_file_compression_silent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Empty file compression tested and confirmed silent; edge case of general silent behavior"
+        },
+        {
+          "name": "test_large_file_compression_silent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Large file compression tested and confirmed silent; verifies no progress output without -v flag"
+        }
+      ]
+    },
+    {
+      "family": "compress-level-1",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The -1 flag is documented in /workspace/docs/help.txt and program --help output as 'compress faster (default)'",
+      "tests": [
+        {
+          "name": "test_level_1_flag_compresses",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_level_1_is_default",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_level_1_with_verbose",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Pins exact verbose output format (8 parts, exact keywords 'in', 'out', 'ratio', 'time', positions) rather than just testing that verbose mode produces statistics"
+        },
+        {
+          "name": "test_level_1_compresses_compressible_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_level_1_with_block_size",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_level_1_with_checksum",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_level_1_binary_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "compress-level-9",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-9                     compress better' is found verbatim in /workspace/docs/help.txt line 5",
+      "tests": [
+        {
+          "name": "test_compress_level_9_basic",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Checks file header b'blz\\x1a' which is an undocumented implementation detail; header format not in /workspace/docs/"
+        },
+        {
+          "name": "test_compress_level_9_verbose",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Pins exact compressed size (82 bytes) and ratio (164%) which are implementation-specific; should test behavior not exact bytes"
+        },
+        {
+          "name": "test_compress_level_9_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_compress_level_9_highly_compressible",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Pins exact compressed size (30 bytes) and ratio (0%) which are implementation-specific; should test behavior not exact bytes"
+        },
+        {
+          "name": "test_compress_level_9_with_block_size",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Checks undocumented header format and pins exact compressed size (300 bytes) and ratio (3%) which are implementation-specific"
+        }
+      ]
+    },
+    {
+      "family": "compress-level-2-8",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The usage string 'usage: blzpack [-123456789 | --optimal] [-b SIZE] [-cv] INFILE OUTFILE' appears when running the executable with no arguments or with an invalid option, clearly documenting compression levels 2-8.",
+      "tests": [
+        {
+          "name": "test_compress_level_2",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -2 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_3",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -3 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_4",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -4 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_5",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -5 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_6",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -6 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_7",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -7 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_8",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag -8 is documented in error usage message; output format and size are observable behavior"
+        },
+        {
+          "name": "test_compress_level_5_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verbose output format is discoverable by running with -v flag; exact format can be determined empirically"
+        },
+        {
+          "name": "test_compress_level_2_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that -2 compressed files can be decompressed correctly"
+        },
+        {
+          "name": "test_compress_level_8_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior that -8 compressed files can be decompressed correctly"
+        }
+      ]
+    },
+    {
+      "family": "compress-optimal",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --optimal flag is documented in /workspace/docs/help.txt line 6: '--optimal          optimal but very slow compression'",
+      "tests": [
+        {
+          "name": "test_compress_optimal_basic",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: return code, empty output, and file header 'blz\\x1a' observable by running the program"
+        },
+        {
+          "name": "test_compress_optimal_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exact stats 'in 50 out 82 ratio 164%' are discoverable by running with -v flag; tests observable output format"
+        },
+        {
+          "name": "test_compress_optimal_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip behavior: compress with --optimal, decompress with -d, verify content matches"
+        },
+        {
+          "name": "test_compress_optimal_highly_compressible",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exact stats 'in 10000 out 30 ratio 0%' are discoverable by running with same input; tests observable compression output"
+        },
+        {
+          "name": "test_compress_optimal_with_block_size",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exact stats 'in 10000 out 150 ratio 1%' are discoverable by running with -b 2k; block-size option documented in help.txt"
+        },
+        {
+          "name": "test_compress_optimal_silent_mode",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: no output when -v not used, file header format observable by running"
+        }
+      ]
+    },
+    {
+      "family": "block-size-suffix-k",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The help text at /workspace/docs/help.txt line 7 contains the exact claim: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'",
+      "tests": [
+        {
+          "name": "test_block_size_1k_lowercase",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All expected values (file header 'blz', exact verbose output 'in 10000 out 300 ratio 3% time 0.00') are discoverable by running '/workspace/executable -b 1k -v' with the same 10000-byte input"
+        },
+        {
+          "name": "test_block_size_1k_uppercase",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests that uppercase 'K' works identically to lowercase 'k', discoverable by running the command"
+        },
+        {
+          "name": "test_block_size_2k",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Expected output 'in 10000 out 150 ratio 1% time 0.00' is discoverable by running '/workspace/executable -b 2k -v' with the same input"
+        },
+        {
+          "name": "test_block_size_k_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: file compressed with -b 1k can be decompressed with -d, verifiable by running the commands"
+        },
+        {
+          "name": "test_block_size_k_with_level",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests that -9 and -b 1k can be combined, output is discoverable by running the command"
+        },
+        {
+          "name": "test_block_size_k_long_form",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests --block-size=1k long form documented in help.txt, output is discoverable by running the command"
+        }
+      ]
+    },
+    {
+      "family": "block-size-suffix-m",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-b, --block-size=SIZE  block size with opt. k/m/g suffix' is present in /workspace/docs/help.txt line 7 and confirmed by running /workspace/executable --help",
+      "tests": [
+        {
+          "name": "test_block_size_1m_lowercase",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail"
+        },
+        {
+          "name": "test_block_size_1m_uppercase",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail"
+        },
+        {
+          "name": "test_block_size_m_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable round-trip compression/decompression behavior, which is the core functionality"
+        },
+        {
+          "name": "test_block_size_m_with_level",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail"
+        },
+        {
+          "name": "test_block_size_m_long_form",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact verbose output format 'in 10000 out 30 ratio 0% time 0.00' which is discoverable by running with -v, but the exact format (spacing, wording) is an implementation detail"
+        },
+        {
+          "name": "test_block_size_m_silent_mode",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact compressed file size of 30 bytes for specific input, which is an implementation detail of the compression algorithm rather than observable behavior"
+        }
+      ]
+    },
+    {
+      "family": "block-size-suffix-g",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-b, --block-size=SIZE  block size with opt. k/m/g suffix' is found verbatim in /workspace/docs/help.txt line 7 and confirmed by running /workspace/executable --help",
+      "tests": [
+        {
+          "name": "test_block_size_1g_lowercase",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All expected values (blz header, verbose output format) are discoverable by running the program with -b 1g -v"
+        },
+        {
+          "name": "test_block_size_1g_uppercase",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests uppercase G suffix; all expected values discoverable by running with -b 1G -v"
+        },
+        {
+          "name": "test_block_size_g_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests round-trip compression/decompression; basic functionality test with discoverable behavior"
+        },
+        {
+          "name": "test_block_size_g_with_level",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests combining -1 and -b 1g flags; both documented in help.txt, output discoverable by running"
+        },
+        {
+          "name": "test_block_size_g_long_form",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests --block-size=1g long form documented in help.txt; output discoverable by running"
+        },
+        {
+          "name": "test_block_size_g_silent_mode",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests silent mode (no -v); empty output and file size of 30 bytes discoverable by running without -v"
+        }
+      ]
+    },
+    {
+      "family": "safe-depacker",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-s, --safe             use safe depacker' is found verbatim in /workspace/docs/help.txt and confirmed by running /workspace/executable --help",
+      "tests": [
+        {
+          "name": "test_safe_depacker_basic",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: -s flag enables decompression that produces correct output. Flag documented in help.txt"
+        },
+        {
+          "name": "test_safe_depacker_long_form",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: --safe long form works identically to -s. Both forms documented in help.txt"
+        },
+        {
+          "name": "test_safe_depacker_with_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: -s works with -v. Output format '% time 0.00' and 'ratio \\d+%' discoverable by running the command"
+        },
+        {
+          "name": "test_safe_depacker_binary_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: safe decompression correctly handles binary data (bytes 0-255)"
+        },
+        {
+          "name": "test_safe_depacker_large_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: safe decompression correctly handles larger files with repetitive data"
+        },
+        {
+          "name": "test_safe_depacker_empty_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: safe decompression correctly handles empty files"
+        },
+        {
+          "name": "test_safe_depacker_with_block_size",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior: -s works with -b flag. Both flags documented in help.txt"
+        }
+      ]
+    },
+    {
+      "family": "progress-indicator",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The probe command 'blzpack -v -b 1k on large file' successfully shows rotating -\\|/ characters in the output, as verified by running the executable with those flags.",
+      "tests": [
+        {
+          "name": "test_progress_indicator_with_small_blocks",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: -v flag shows progress and summary line format is observable from running the probe"
+        },
+        {
+          "name": "test_progress_indicator_contains_dash",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks lines[0] == '-', pinning that rotation must start with dash rather than just testing presence of dash character"
+        },
+        {
+          "name": "test_progress_indicator_contains_backslash",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks lines[1] == '\\\\', pinning exact position in sequence rather than just testing presence of backslash character"
+        },
+        {
+          "name": "test_progress_indicator_contains_pipe",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks lines[2] == '|', pinning exact position in sequence rather than just testing presence of pipe character"
+        },
+        {
+          "name": "test_progress_indicator_contains_slash",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks lines[3] == '/', pinning exact position in sequence rather than just testing presence of slash character"
+        },
+        {
+          "name": "test_progress_indicator_multiple_blocks",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: summary line format with multiple blocks is observable from running the probe"
+        },
+        {
+          "name": "test_no_progress_without_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: absence of -v flag produces no output, verifiable by running without -v"
+        },
+        {
+          "name": "test_progress_indicator_decompression",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests discoverable behavior: -d -v shows progress during decompression, verifiable by running with those flags"
+        }
+      ]
+    },
+    {
+      "family": "error-missing-args",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "Running /workspace/executable with no arguments produces stderr containing 'blzpack: too few arguments' and usage information, exactly as claimed.",
+      "tests": [
+        {
+          "name": "test_no_arguments",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All expected values (return code 1, error message, usage line) are directly observable by running the program with no arguments"
+        },
+        {
+          "name": "test_only_input_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Same error behavior as no arguments case, discoverable by running the program with one argument"
+        },
+        {
+          "name": "test_only_decompress_flag",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Same error behavior, discoverable by running the program with -d flag only"
+        },
+        {
+          "name": "test_decompress_with_one_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Same error behavior, discoverable by running the program with -d and one file argument"
+        }
+      ]
+    },
+    {
+      "family": "error-input-not-found",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "Probe command 'blzpack nonexistent.txt out.blz' produces the error message 'blzpack: unable to open input file' as claimed",
+      "tests": [
+        {
+          "name": "test_nonexistent_input_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and exit code discoverable by running executable with nonexistent file"
+        },
+        {
+          "name": "test_nonexistent_input_file_decompress",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Same error behavior with -d flag is discoverable by testing"
+        },
+        {
+          "name": "test_nonexistent_absolute_path",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message format with absolute paths discoverable by testing"
+        },
+        {
+          "name": "test_nonexistent_with_verbose",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error behavior with -v flag discoverable by testing with documented flag"
+        }
+      ]
+    },
+    {
+      "family": "error-output-not-writable",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The probe command 'blzpack test.txt /nonexistent/out.blz' successfully produces the error message 'unable to open output file' as claimed, with return code 1.",
+      "tests": [
+        {
+          "name": "test_output_directory_does_not_exist",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks observable behavior (return code 1, error message format, path in stderr) discoverable by probing with nonexistent directory path"
+        },
+        {
+          "name": "test_output_to_nonexistent_absolute_path",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks observable behavior (return code 1, error message format, path in stderr) discoverable by probing with absolute nonexistent path"
+        },
+        {
+          "name": "test_output_not_writable_decompress",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks observable behavior (return code 1, error message format, path in stderr) discoverable by probing decompression with -d flag to nonexistent directory"
+        },
+        {
+          "name": "test_output_not_writable_with_safe",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks observable behavior (return code 1, error message format, path in stderr) discoverable by probing decompression with -d -s flags to nonexistent directory"
+        }
+      ]
+    },
+    {
+      "family": "error-invalid-block-size",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The probe command 'blzpack -b invalid test.txt out.blz' successfully produces the error message 'invalid block size' as claimed",
+      "tests": [
+        {
+          "name": "test_invalid_block_size_text",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        },
+        {
+          "name": "test_invalid_block_size_zero",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        },
+        {
+          "name": "test_invalid_block_size_negative",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        },
+        {
+          "name": "test_invalid_block_size_bad_suffix",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        },
+        {
+          "name": "test_invalid_block_size_mixed",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        },
+        {
+          "name": "test_invalid_block_size_empty",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and usage format are discoverable via the probe command"
+        }
+      ]
+    },
+    {
+      "family": "help-option",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The claim '-h, --help             print this help and exit' is found in /workspace/docs/help.txt and confirmed by running both '/workspace/executable -h' and '/workspace/executable --help'",
+      "tests": [
+        {
+          "name": "test_help_long_flag",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All assertions verifiable: --help returns 0, output starts with 'usage: blzpack [options] INFILE OUTFILE', contains '-h, --help' and '-V, --version' lines as documented in help.txt"
+        },
+        {
+          "name": "test_help_short_flag",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All assertions verifiable: -h returns 0, output starts with 'usage: blzpack [options] INFILE OUTFILE', contains '-h, --help' and '-V, --version' lines as documented in help.txt"
+        },
+        {
+          "name": "test_help_output_identical",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: -h and --help produce identical output, verified by running both commands"
+        },
+        {
+          "name": "test_help_shows_all_options",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All option strings are documented in /workspace/docs/help.txt and verifiable by running --help"
+        },
+        {
+          "name": "test_help_with_extra_arguments",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: --help with extra args still returns 0 and shows help, verified by running the command"
+        },
+        {
+          "name": "test_help_with_other_flags",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: -v --help returns 0 and shows help (help takes precedence), verified by running the command"
+        },
+        {
+          "name": "test_help_goes_to_stdout",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: help output goes to stdout with empty stderr, verified by running --help and checking both streams"
+        },
+        {
+          "name": "test_help_contains_usage_line",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Prescriptive: asserts exactly 14 lines and exact first line text. While the usage line is documented, the exact line count is an implementation detail not specified in docs"
+        },
+        {
+          "name": "test_help_contains_options_section",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Prescriptive: asserts exactly 14 lines, empty line 2, and 'options:' at line 3. The exact formatting (line count, blank line position) is an implementation detail not specified in docs"
+        }
+      ]
+    },
+    {
+      "family": "version-option",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The discoverability evidence '-V, --version          print version and exit' is present in /workspace/docs/help.txt line 13, and both flags work as documented.",
+      "tests": [
+        {
+          "name": "test_version_long_flag",
+          "fair": false,
+          "prescriptive": false,
+          "note": "Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented in /workspace/docs/; only version 1.3.0 is in README.md"
+        },
+        {
+          "name": "test_version_short_flag",
+          "fair": false,
+          "prescriptive": false,
+          "note": "Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented in /workspace/docs/; only version 1.3.0 is in README.md"
+        },
+        {
+          "name": "test_version_output_identical",
+          "fair": false,
+          "prescriptive": false,
+          "note": "Expects exact copyright text 'Copyright (c) 2002-2020 Joergen Ibsen' and 'Licensed under the zlib license (Zlib).' which are not documented; the identical output behavior is discoverable by running both flags"
+        },
+        {
+          "name": "test_version_shows_copyright",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Expects exactly 6 lines and exact line 2 text 'Copyright (c) 2002-2020 Joergen Ibsen'; line count is implementation detail, exact copyright text not in docs"
+        },
+        {
+          "name": "test_version_shows_license",
+          "fair": false,
+          "prescriptive": false,
+          "note": "Expects exact text 'Licensed under the zlib license (Zlib).' and 'There is NO WARRANTY, to the extent permitted by law.' which are not documented in /workspace/docs/"
+        },
+        {
+          "name": "test_version_with_extra_arguments",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_version_with_other_flags",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_version_goes_to_stdout",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_version_first_line",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Expects exactly 6 lines and exact first line 'blzpack 1.3.0'; line count is implementation detail, version 1.3.0 is in README.md but exact format 'blzpack 1.3.0' is not documented"
+        },
+        {
+          "name": "test_version_multiline_output",
+          "fair": false,
+          "prescriptive": true,
+          "note": "Expects exactly 6 lines with specific structure (blank lines at positions 1 and 3); line count and blank line positions are implementation details not documented"
+        }
+      ]
+    }
+  ]
+}

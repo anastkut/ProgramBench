@@ -1,0 +1,2071 @@
+{
+  "test_results": [
+    {
+      "name": "eval.tests.test_branch_collapse.test_error_message_mentions_repository",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_and_version_flags_work",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_has_blank_lines",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_option_descriptions",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_output_complete",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_no_arguments_outside_repo_error_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_program_requires_git_repository",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_version_format_semantic",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_version_output_clean",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_error_message_first_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_help_describes_git_visualization",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_help_options_section_header",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_repository_error_full_message",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_long_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_many_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_mixed_local_and_remote_branches_for_search_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_multiple_branches_for_search_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_numeric_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_similarly_named_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_single_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_special_characters_in_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_annotated_tag_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_conflicting_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_detached_head_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_diverged_local_and_remote_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_merge_commit_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_multiple_branches_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_orphan_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_remote_branch_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_tag_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_error_blank_line_before_caused_by",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_error_includes_cause_details",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_help_blank_line_after_description",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_usage_line_in_help",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_error_includes_git2_details",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_description_mentions_git",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_flag_short_form",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_lists_both_options",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_output_structure",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_no_repository_error_message",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_usage_line_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_flag_short_form",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_output_single_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_starts_with_keifu",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_all_refresh_options",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_auto_fetch_false",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_auto_fetch_true",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_default_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_disabled_auto_features",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_large_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_minimum_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_valid_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_clamps_low_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_clamps_zero_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_does_not_prevent_startup",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_comments_and_values",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_only_refresh_section",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_whitespace",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_mixed_valid_and_invalid_config",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_auto_refresh_false",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_auto_refresh_true",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_default_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_large_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_minimum_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_clamps_zero_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_all_boolean_options",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_both_intervals",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_only_comments",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_empty_config_file",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_handles_invalid_toml_gracefully",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_with_config_dir_but_no_file",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_with_valid_refresh_config",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_without_config_file",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_ready_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_complex_history_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_detached_head_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_existing_branches_for_new_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_merge_commit_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_multiple_commits_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_remote_commit_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_tag_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_current_branch_cannot_delete_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_deletable_local_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_detached_head_for_deletion_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_merged_and_unmerged_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_multiple_local_branches_same_commit_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_only_head_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_protected_branch_pattern_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_remote_branches_cannot_delete_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_stale_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_error_message_helpful",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_contains_usage",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_has_proper_sections",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_options_formatted",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_no_repo_error_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_program_displays_help",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_program_displays_version",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_short_flags_work",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_version_format_valid",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_version_output_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_error_includes_caused_by",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_error_when_no_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_description_mentions_visualization",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_flag_displays_description",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_flag_shows_options",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_options_section_present",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_version_command_succeeds",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_version_single_word_prefix",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_error_exit_code_nonzero",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_executable_path_in_help",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_description_accurate",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_includes_options_header",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_multiline_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_shows_all_options",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_repository_not_found_error",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_short_flags_equivalent",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_version_matches_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_version_no_stderr",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_documented_binary_skip_behavior",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_error_message_is_clean",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_no_crash_on_startup_attempt",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_accepts_help_without_crash",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_accepts_version_without_crash",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_handles_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_handles_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_starts_for_diff_processing",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_stderr_contains_error_keyword",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_code_not_found_in_message",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_contains_caused_by_section",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_in_deeply_nested_directory",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_in_subdirectory_without_git",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_caused_by_indentation",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_complete_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_first_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_mentions_current_directory",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_structure",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_exit_code_1_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_no_output_on_stdout_when_error",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_stderr_message_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_stdout_empty_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_error_message_structure_outside_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_documents_tui_nature",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_output_has_options_section",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_output_multiline_structure",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_no_arguments_requires_tty",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_repository_detection_for_fetch",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_short_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_version_output_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_version_output_no_extra_lines",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_branch_merge_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_branch_merge_with_conflict_resolution",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_fast_forward_merge",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_multiple_branches_no_merge",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_error_exit_code_outside_repository",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_help_exit_code_success",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_help_option_line_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_version_option_line_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_documents_version_option",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_first_line_description",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_version_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_single_commit",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_with_many_commits",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_with_tags",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_invalid_flag_error",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_short_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_unexpected_argument_error",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_criss_cross_merges",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_multiple_merges_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_parallel_branches_with_merges",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_sequential_merges_same_branch",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_multiple_octopus_merges",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_four_branches",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_with_subsequent_commits",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_help_displays_usage",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_no_repository_error_message",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_version_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_contains_options_section",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_contains_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_description_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_has_blank_line_after_description",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_has_blank_line_after_usage",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_lists_help_option",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_lists_version_option",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_long_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_output_identical",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_flag_identical_to_long",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_takes_precedence_over_version",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_error_on_stderr",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_shows_usage",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_suggests_help",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_exit_code_and_message",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_first_line_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_mentions_repository",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_message_multiline",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_caused_by_section",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_mentions_git",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_message_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_on_stderr",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_in_empty_directory",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_no_stdout",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_outside_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_positional_arg_error_suggests_help",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_rejects_multiple_arguments",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_rejects_positional_arguments",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_ahead_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_behind_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_diverged_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_multiple_remote_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_multiple_remotes_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_remote_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_remote_only_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_stale_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_error_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_help_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_tui_requires_terminal",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_version_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_discovers_repo_from_nested_subdirectory",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_discovers_repo_from_subdirectory",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_error_from_subdirectory_without_repo",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_both_staged_and_unstaged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_deleted_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_deleted_file_unstaged_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_modified_file_unstaged_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_new_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_renamed_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_staged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_unstaged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_untracked_files_only_starts",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_contains_version_number",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_ends_with_newline",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_format",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_long_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_no_extra_whitespace",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_output_identical",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_flag_identical_to_long",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_single_line",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_starts_with_keifu",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_takes_precedence_when_first",
+      "branch": "28a62b9c1768",
+      "status": "not_run",
+      "extra": {
+        "error_code": "seed_git_failed"
+      }
+    }
+  ],
+  "error_code": "seed_git_failed",
+  "error_details": "error: 'keifu-clone/' does not have a commit checked out\nfatal: adding files failed",
+  "log": [
+    {
+      "step": "wipe_workspace",
+      "command": "rm -rf /workspace/* /workspace/.[!.]*",
+      "wall_time": 0.10374974994920194,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "remove_hashed_files",
+      "command": "find /workspace -type f -exec sha256sum {} + 2>/dev/null | grep -E \"^(c3e6341f7ef5566cb216d1c23c0d9932d98beff635a0dba2fe57602f9c2ae729)  \" | cut -c67- | xargs -I% rm -fv %",
+      "wall_time": 0.1326973340474069,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clear_stale_executable",
+      "command": "rm -f ./executable",
+      "wall_time": 0.09567225002683699,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "seed_git",
+      "command": "if [ ! -d .git ]; then GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c init.defaultBranch=gold init -q && git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false add -A && GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false commit -q --allow-empty -m gold; fi",
+      "wall_time": 0.1604974172078073,
+      "output": "error: 'keifu-clone/' does not have a commit checked out\nfatal: adding files failed\n",
+      "returncode": 128,
+      "exception_info": ""
+    }
+  ],
+  "solution_branch": "submission",
+  "test_branches": [
+    "28a62b9c1768"
+  ],
+  "test_branch_errors": {},
+  "executable_hash": null,
+  "warnings": []
+}

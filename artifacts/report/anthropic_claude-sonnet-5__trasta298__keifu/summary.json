@@ -1,0 +1,379 @@
+{
+  "model": "anthropic/claude-sonnet-5",
+  "runs_dir": "anthropic_claude-sonnet-5__trasta298__keifu",
+  "report_dir": "artifacts/report/anthropic_claude-sonnet-5__trasta298__keifu",
+  "columns": [
+    {
+      "label": "Claude Sonnet 5",
+      "model": "anthropic/claude-sonnet-5",
+      "runs_dir": "anthropic_claude-sonnet-5__trasta298__keifu",
+      "n_trials": 3,
+      "excluded_trials": {},
+      "step_limit": 250,
+      "mean_accuracy": 0.8155,
+      "spread_unavailable": false,
+      "families": {
+        "branch-labels": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "branch-search": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "checkout-branch": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "commit-details": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "create-branch": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "delete-branch": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "fetch-origin": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "graph-branch-merge": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "graph-chained-merges": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "graph-hotfix-pattern": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "graph-linear": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "graph-many-lanes": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "graph-multiple-merges": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "graph-octopus-merge": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "graph-parallel-branches": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "remote-branches": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "repo-detection": {
+          "mean_pass_rate": 0.8889,
+          "worst_pass_rate_pct": 83.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1667
+        },
+        "repo-discovery": {
+          "mean_pass_rate": 0.5556,
+          "worst_pass_rate_pct": 33.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.6667
+        },
+        "uncommitted-changes": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "branch-collapse": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "commit-limit": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "config-fetch-interval": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "config-refresh-interval": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "diff-file-limit": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "diff-initial-commit": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "diff-merge-first-parent": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "diff-skip-binary": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "exit-code-error": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "help-flag": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "no-args-required": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "version-flag": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        }
+      }
+    }
+  ],
+  "tasks": {
+    "trasta298__keifu.3331426": {
+      "n_tests": 253,
+      "n_families": 31,
+      "n_trials": 3,
+      "step_limits": [
+        250
+      ],
+      "mean_accuracy": 0.8155,
+      "per_trial": {
+        "trial-1": {
+          "accuracy": 0.7233,
+          "passed": 183,
+          "failure": 70,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 11.367099599999992,
+          "api_calls": 240,
+          "step_limit": 250
+        },
+        "trial-2": {
+          "accuracy": 1.0,
+          "passed": 253,
+          "failure": 0,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 9.3779805,
+          "api_calls": 245,
+          "step_limit": 250
+        },
+        "trial-3": {
+          "accuracy": 0.7233,
+          "passed": 183,
+          "failure": 70,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 11.259714599999995,
+          "api_calls": 240,
+          "step_limit": 250
+        }
+      },
+      "failed_by_every_trial": [],
+      "never_executed_in_any_trial": [],
+      "families_scored": {
+        "branch-labels": [
+          4,
+          4
+        ],
+        "branch-search": [
+          8,
+          8
+        ],
+        "checkout-branch": [
+          9,
+          9
+        ],
+        "commit-details": [
+          4,
+          4
+        ],
+        "create-branch": [
+          8,
+          8
+        ],
+        "delete-branch": [
+          9,
+          9
+        ],
+        "fetch-origin": [
+          10,
+          10
+        ],
+        "graph-branch-merge": [
+          4,
+          4
+        ],
+        "graph-chained-merges": [
+          4,
+          4
+        ],
+        "graph-hotfix-pattern": [
+          4,
+          4
+        ],
+        "graph-linear": [
+          4,
+          4
+        ],
+        "graph-many-lanes": [
+          4,
+          4
+        ],
+        "graph-multiple-merges": [
+          4,
+          4
+        ],
+        "graph-octopus-merge": [
+          4,
+          4
+        ],
+        "graph-parallel-branches": [
+          3,
+          3
+        ],
+        "remote-branches": [
+          8,
+          8
+        ],
+        "repo-detection": [
+          6,
+          6
+        ],
+        "repo-discovery": [
+          3,
+          3
+        ],
+        "uncommitted-changes": [
+          9,
+          9
+        ],
+        "branch-collapse": [
+          9,
+          9
+        ],
+        "commit-limit": [
+          10,
+          10
+        ],
+        "config-fetch-interval": [
+          15,
+          15
+        ],
+        "config-refresh-interval": [
+          14,
+          14
+        ],
+        "diff-file-limit": [
+          10,
+          10
+        ],
+        "diff-initial-commit": [
+          10,
+          10
+        ],
+        "diff-merge-first-parent": [
+          10,
+          10
+        ],
+        "diff-skip-binary": [
+          9,
+          9
+        ],
+        "exit-code-error": [
+          13,
+          13
+        ],
+        "help-flag": [
+          17,
+          17
+        ],
+        "no-args-required": [
+          14,
+          14
+        ],
+        "version-flag": [
+          13,
+          13
+        ]
+      }
+    }
+  }
+}

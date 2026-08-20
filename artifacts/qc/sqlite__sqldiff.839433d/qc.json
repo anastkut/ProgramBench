@@ -1,0 +1,35 @@
+{
+  "task_id": "sqlite__sqldiff.839433d",
+  "branch": "0194fb610d4c",
+  "n_tests": 215,
+  "n_retired": 0,
+  "passed": true,
+  "gates": [
+    {
+      "name": "assertion quality",
+      "ok": true,
+      "detail": "215 tests reviewed, no findings",
+      "findings": []
+    },
+    {
+      "name": "coverage balance (advisory)",
+      "ok": true,
+      "detail": "54%/33%/13% core/variant/cli vs 60/25/15; tiers in tolerance; 0/32 families under half their share",
+      "tier_shares": {
+        "core": 0.54,
+        "variant": 0.326,
+        "cli": 0.135
+      },
+      "skewed_tiers": [],
+      "starved": []
+    },
+    {
+      "name": "cleanroom leakage",
+      "ok": true,
+      "detail": "16/16 image checks pass, gold hash registered in eval_clean_hashes; scan matches the live image",
+      "failed_checks": [],
+      "missing_checks": [],
+      "stale_scan": ""
+    }
+  ]
+}

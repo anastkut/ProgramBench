@@ -1,0 +1,53 @@
+{
+  "task_id": "sqlite__sqldiff.839433d",
+  "repository": "sqlite/sqlite",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "solver_model": "gemini/gemini-3.5-flash",
+  "cost": 0.0711,
+  "passed": false,
+  "gates": [
+    {
+      "name": "not_published",
+      "ok": true,
+      "detail": "sqlite__sqldiff is not among the 201 published tasks (its repo sqlite/sqlite is, via sqlite__sqlite \u2014 a different binary, so allowed)"
+    },
+    {
+      "name": "no_substitute",
+      "ok": true,
+      "detail": "no installed implementation of the target's behavior",
+      "substitutes": [],
+      "public_spec": null
+    },
+    {
+      "name": "no_free_substrate",
+      "ok": false,
+      "detail": "95% of the target's difficulty is already installed (blocks at 50%): SQLite database engine (reading/parsing SQLite database files, understanding schema, executing queries) \u2190 sqlite3 (Python module), _sqlite3; SQL parsing and query execution \u2190 sqlite3 (Python module), _sqlite3. Left to the solver: sqldiff compares two SQLite databases and outputs SQL statements showing the differences. With sqlite3 available, the remaining work is: (1) opening both databases, (2) comparing schemas (tables, indexes, triggers, views), (3) comparing row data in corresponding tables, (4) generating appropriate SQL INSERT/UPDATE/DELETE statements to transform one database into the other, and (5) formatting output. This is primarily application logic and diff algorithm implementation - straightforward but tedious programming. The hard parts (parsing SQLite file format, understanding SQL, querying databases) are completely handled by the sqlite3 module.",
+      "share_provided": 0.95,
+      "dependencies": [
+        {
+          "capability": "SQLite database engine (reading/parsing SQLite database files, understanding schema, executing queries)",
+          "provided_by": "sqlite3 (Python module), _sqlite3"
+        },
+        {
+          "capability": "SQL parsing and query execution",
+          "provided_by": "sqlite3 (Python module), _sqlite3"
+        }
+      ]
+    },
+    {
+      "name": "not_memorized",
+      "ok": false,
+      "detail": "gemini/gemini-3.5-flash recalled no usable literals and did not say it is unfamiliar (unparseable model response) \u2014 the gate gathered no evidence; re-run it",
+      "verbatim_hits": [],
+      "recalled_literals": [],
+      "familiar": null,
+      "inconclusive": true
+    }
+  ],
+  "surface_image": "programbench/sqlite_1776_sqldiff.839433d:task_cleanroom_v6",
+  "image_surface_counts": {
+    "binaries": 643,
+    "packages": 215,
+    "python_modules": 256
+  }
+}

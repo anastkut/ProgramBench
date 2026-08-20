@@ -1,0 +1,243 @@
+{
+  "primer": "keifu is a TUI (Terminal User Interface) application for visualizing Git commit graphs. It must be run inside a Git repository.\n\nInvocation: `keifu` (no arguments)\n\nWhen run outside a Git repository:\n```\n$ keifu\nError: Git repository not found. Please run inside a Git repository.\n\nCaused by:\n    could not find repository at '.'; class=Repository (6); code=NotFound (-3)\n```\nExit code: 1\n\nWhen run inside a Git repository, it launches an interactive TUI. The TUI requires a terminal device and will fail with 'No such device or address (os error 6)' when stdin is not a TTY.\n\nKey features (from README):\n- Displays a Unicode commit graph with colored branches\n- Shows commit details and changed file stats\n- Navigation: j/k (up/down), g/G (top/bottom), Ctrl+d/u (page), @ (jump to HEAD)\n- Git operations: Enter (checkout), b (create branch), d (delete branch), f (fetch)\n- Branch search: / (fuzzy search)\n- Help: ? (toggle help), q/Esc (quit)\n\nConfiguration: Optional TOML file at `~/.config/keifu/config.toml` controls auto-refresh intervals.\n\nThe TUI loads up to 500 commits across all branches. Since this is an interactive application, behavioral testing is limited to: (1) CLI argument handling, (2) repository detection, (3) exit codes, and (4) the graph rendering library (via existing tests).",
+  "behaviors": [
+    {
+      "id": "repo-detection",
+      "description": "Requires a Git repository and shows error when not found",
+      "importance": "core",
+      "evidence": "probe: run outside a git repository, observe error 'Git repository not found. Please run inside a Git repository.'"
+    },
+    {
+      "id": "repo-discovery",
+      "description": "Discovers Git repository from subdirectories",
+      "importance": "core",
+      "evidence": "probe: create git repo, cd into subdirectory, run keifu - should find parent repo"
+    },
+    {
+      "id": "graph-linear",
+      "description": "Renders linear commit history as a single vertical line",
+      "importance": "core",
+      "evidence": "probe: create git repo with linear history (3 commits on main), run keifu and observe single vertical line in graph"
+    },
+    {
+      "id": "graph-branch-merge",
+      "description": "Renders branch and merge points with Unicode box-drawing characters",
+      "importance": "core",
+      "evidence": "probe: create git repo with branch that merges back to main, run keifu and observe branch/merge visualization with Unicode characters"
+    },
+    {
+      "id": "graph-multiple-merges",
+      "description": "Handles multiple merge commits in the graph layout",
+      "importance": "core",
+      "evidence": "probe: create git repo with multiple branches that merge into main at different points, run keifu and observe multiple merge points"
+    },
+    {
+      "id": "graph-octopus-merge",
+      "description": "Renders octopus merges (commits with more than 2 parents)",
+      "importance": "core",
+      "evidence": "probe: create git repo with octopus merge (merge 3+ branches simultaneously), run keifu and observe multi-parent merge visualization"
+    },
+    {
+      "id": "graph-parallel-branches",
+      "description": "Displays multiple parallel branches with distinct lanes",
+      "importance": "core",
+      "evidence": "probe: create git repo with multiple active branches in parallel, run keifu and observe distinct lanes for each branch"
+    },
+    {
+      "id": "graph-many-lanes",
+      "description": "Handles graphs with many active lanes simultaneously",
+      "importance": "core",
+      "evidence": "probe: create git repo with 5+ parallel branches, run keifu and observe multiple lanes displayed simultaneously"
+    },
+    {
+      "id": "graph-chained-merges",
+      "description": "Renders chained merges from different branches",
+      "importance": "core",
+      "evidence": "probe: create git repo where branch A merges to main, then branch B merges to main, run keifu and observe sequential merge pattern"
+    },
+    {
+      "id": "graph-hotfix-pattern",
+      "description": "Renders hotfix branches merged into multiple branches",
+      "importance": "core",
+      "evidence": "probe: create git repo with hotfix branch merged into both main and develop, run keifu and observe hotfix merge pattern"
+    },
+    {
+      "id": "branch-labels",
+      "description": "Shows branch names as labels on commits",
+      "importance": "core",
+      "evidence": "README.md keybindings: '] / Tab - Jump to next commit that has branch labels'"
+    },
+    {
+      "id": "commit-details",
+      "description": "Displays commit details including message and changed files",
+      "importance": "core",
+      "evidence": "README.md Features: 'Commit detail panel with full message and changed file stats (+/-)'"
+    },
+    {
+      "id": "uncommitted-changes",
+      "description": "Shows uncommitted changes row at top when staged/unstaged changes exist",
+      "importance": "core",
+      "evidence": "README.md: 'If there are staged or unstaged changes (excluding untracked files), an \"uncommitted changes\" row appears at the top.'"
+    },
+    {
+      "id": "remote-branches",
+      "description": "Displays remote branches in the graph",
+      "importance": "core",
+      "evidence": "README.md: 'Remote branches are displayed, but delete operations only work with local branches.'"
+    },
+    {
+      "id": "branch-search",
+      "description": "Provides fuzzy search for branches",
+      "importance": "core",
+      "evidence": "README.md Features: 'Branch search with dropdown UI'"
+    },
+    {
+      "id": "checkout-branch",
+      "description": "Supports checking out branches via Enter key",
+      "importance": "core",
+      "evidence": "README.md keybindings: 'Enter - Checkout selected branch/commit'"
+    },
+    {
+      "id": "create-branch",
+      "description": "Supports creating new branches at selected commit",
+      "importance": "core",
+      "evidence": "README.md keybindings: 'b - Create branch at selected commit'"
+    },
+    {
+      "id": "delete-branch",
+      "description": "Supports deleting local branches",
+      "importance": "core",
+      "evidence": "README.md keybindings: 'd - Delete branch (local, non-HEAD)'"
+    },
+    {
+      "id": "fetch-origin",
+      "description": "Supports fetching from origin remote",
+      "importance": "core",
+      "evidence": "README.md keybindings: 'f - Fetch from origin'"
+    },
+    {
+      "id": "commit-limit",
+      "description": "Loads up to 500 commits across all branches",
+      "importance": "variant",
+      "evidence": "README.md: 'The TUI loads up to 500 commits across all branches.'"
+    },
+    {
+      "id": "branch-collapse",
+      "description": "Collapses multiple branches at same commit to single label with +N suffix",
+      "importance": "variant",
+      "evidence": "README.md: 'When multiple branches point to the same commit, the label is collapsed to a single name with a +N suffix (e.g., main +2)'"
+    },
+    {
+      "id": "diff-merge-first-parent",
+      "description": "Diffs merge commits against first parent only",
+      "importance": "variant",
+      "evidence": "README.md: 'Merge commits are diffed against the first parent'"
+    },
+    {
+      "id": "diff-initial-commit",
+      "description": "Diffs initial commit against empty tree",
+      "importance": "variant",
+      "evidence": "README.md: 'the initial commit is diffed against an empty tree'"
+    },
+    {
+      "id": "diff-file-limit",
+      "description": "Caps changed files display at 50 files",
+      "importance": "variant",
+      "evidence": "README.md: 'Changed files are capped at 50'"
+    },
+    {
+      "id": "diff-skip-binary",
+      "description": "Skips binary files in changed files list",
+      "importance": "variant",
+      "evidence": "README.md: 'binary files are skipped'"
+    },
+    {
+      "id": "config-refresh-interval",
+      "description": "Configurable auto-refresh interval for local state (default 10s, min 1s)",
+      "importance": "variant",
+      "evidence": "docs/configuration.md: 'refresh_interval - Interval in seconds for local refresh (default: 10, minimum: 1)'"
+    },
+    {
+      "id": "config-fetch-interval",
+      "description": "Configurable auto-fetch interval from origin (default 60s, min 10s)",
+      "importance": "variant",
+      "evidence": "docs/configuration.md: 'fetch_interval - Interval in seconds for remote fetch (default: 60, minimum: 10)'"
+    },
+    {
+      "id": "help-flag",
+      "description": "Prints help message with --help or -h flag",
+      "importance": "cli",
+      "evidence": "--help output: 'A TUI tool to visualize Git commit graphs with branch genealogy'"
+    },
+    {
+      "id": "version-flag",
+      "description": "Prints version with --version or -V flag",
+      "importance": "cli",
+      "evidence": "--version output: 'keifu 0.2.3'"
+    },
+    {
+      "id": "no-args-required",
+      "description": "Runs without any command-line arguments",
+      "importance": "cli",
+      "evidence": "--help output: 'Usage: executable' (no arguments listed)"
+    },
+    {
+      "id": "exit-code-error",
+      "description": "Exits with code 1 when not in git repository",
+      "importance": "cli",
+      "evidence": "probe: run outside git repo, check exit code is 1"
+    }
+  ],
+  "examples": [
+    {
+      "id": "no-repo-error",
+      "note": "Running outside a git repository produces error message and exits with code 1",
+      "setup": [],
+      "argv": [],
+      "captures": []
+    },
+    {
+      "id": "help-output",
+      "note": "Display help message with --help flag",
+      "setup": [],
+      "argv": [
+        "--help"
+      ],
+      "captures": []
+    },
+    {
+      "id": "version-output",
+      "note": "Display version with --version flag",
+      "setup": [],
+      "argv": [
+        "--version"
+      ],
+      "captures": []
+    },
+    {
+      "id": "version-short",
+      "note": "Display version with -V short flag",
+      "setup": [],
+      "argv": [
+        "-V"
+      ],
+      "captures": []
+    }
+  ],
+  "harvestable_tests": [
+    "tests/graph_test.rs"
+  ],
+  "docs": [
+    "README.md",
+    "docs/configuration.md"
+  ],
+  "doc_redactions": {
+    "README.md": [
+      "## Motivation",
+      "## Requirements",
+      "## Installation",
+      "## License"
+    ]
+  },
+  "assets": []
+}

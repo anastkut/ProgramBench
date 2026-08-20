@@ -1,0 +1,10 @@
+{
+  "task_id": "sqlite__sqldiff.839433d",
+  "attempts": 1,
+  "cost": 0.977,
+  "fatal": [],
+  "accepted_with_warnings": [],
+  "per_attempt_problems": [
+    []
+  ]
+}

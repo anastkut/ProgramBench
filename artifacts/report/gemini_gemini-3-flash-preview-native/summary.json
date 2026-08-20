@@ -1,0 +1,1039 @@
+{
+  "model": "gemini/gemini-3-flash-preview",
+  "runs_dir": "gemini_gemini-3-flash-preview-native",
+  "report_dir": "artifacts/report/gemini_gemini-3-flash-preview-native",
+  "columns": [
+    {
+      "label": "Gemini 3 Flash Preview",
+      "model": "gemini/gemini-3-flash-preview",
+      "runs_dir": "gemini_gemini-3-flash-preview-native",
+      "n_trials": 5,
+      "excluded_trials": {},
+      "step_limit": 250,
+      "mean_accuracy": 0.3123,
+      "spread_unavailable": false,
+      "families": {
+        "binary-data": {
+          "mean_pass_rate": 0.2833,
+          "worst_pass_rate_pct": 8.3,
+          "best_pass_rate_pct": 83.3,
+          "trial_spread": 0.75
+        },
+        "compress-basic": {
+          "mean_pass_rate": 0.7125,
+          "worst_pass_rate_pct": 56.2,
+          "best_pass_rate_pct": 81.2,
+          "trial_spread": 0.25
+        },
+        "decompress-basic": {
+          "mean_pass_rate": 0.32,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 60.0,
+          "trial_spread": 0.6
+        },
+        "empty-file": {
+          "mean_pass_rate": 0.6667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.0
+        },
+        "file-format-header": {
+          "mean_pass_rate": 0.6667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.0
+        },
+        "file-format-sizes": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "file-format-version": {
+          "mean_pass_rate": 0.8667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.3333
+        },
+        "highly-compressible": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 42.9,
+          "trial_spread": 0.4286
+        },
+        "lossless-compression": {
+          "mean_pass_rate": 0.2222,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 88.9,
+          "trial_spread": 0.8889
+        },
+        "medium-files": {
+          "mean_pass_rate": 0.1333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.6667
+        },
+        "multi-block-compression": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "round-trip": {
+          "mean_pass_rate": 0.3176,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "single-byte": {
+          "mean_pass_rate": 0.6,
+          "worst_pass_rate_pct": 14.3,
+          "best_pass_rate_pct": 85.7,
+          "trial_spread": 0.7143
+        },
+        "text-data": {
+          "mean_pass_rate": 0.25,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 87.5,
+          "trial_spread": 0.875
+        },
+        "block-size-numeric": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-g": {
+          "mean_pass_rate": 0.0667,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-k": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-m": {
+          "mean_pass_rate": 0.1,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 33.3,
+          "trial_spread": 0.3333
+        },
+        "checksum-compress": {
+          "mean_pass_rate": 0.45,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 50.0,
+          "trial_spread": 0.25
+        },
+        "checksum-decompress": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 57.1,
+          "trial_spread": 0.5714
+        },
+        "combine-options": {
+          "mean_pass_rate": 0.2833,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 41.7,
+          "trial_spread": 0.4167
+        },
+        "compress-level-1": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 71.4,
+          "trial_spread": 0.7143
+        },
+        "compress-level-9": {
+          "mean_pass_rate": 0.2571,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 57.1,
+          "trial_spread": 0.5714
+        },
+        "compress-levels-2-8": {
+          "mean_pass_rate": 0.24,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "compress-optimal": {
+          "mean_pass_rate": 0.3,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 62.5,
+          "trial_spread": 0.625
+        },
+        "safe-depack": {
+          "mean_pass_rate": 0.2,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 37.5,
+          "trial_spread": 0.375
+        },
+        "verbose-mode": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "error-missing-file": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "error-too-few-args": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "help-message": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "version-info": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        }
+      }
+    }
+  ],
+  "tasks": {
+    "jibsen__blzpack.ad89acf": {
+      "n_tests": 228,
+      "n_families": 31,
+      "n_trials": 5,
+      "step_limits": [
+        250
+      ],
+      "mean_accuracy": 0.3123,
+      "per_trial": {
+        "trial-1": {
+          "accuracy": 0.5482,
+          "passed": 125,
+          "failure": 103,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 0.6656249999999999,
+          "api_calls": 44,
+          "step_limit": 250
+        },
+        "trial-2": {
+          "accuracy": 0.2149,
+          "passed": 49,
+          "failure": 179,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 0.8571890000000001,
+          "api_calls": 51,
+          "step_limit": 250
+        },
+        "trial-3": {
+          "accuracy": 0.1447,
+          "passed": 33,
+          "failure": 195,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 0.8541965,
+          "api_calls": 51,
+          "step_limit": 250
+        },
+        "trial-4": {
+          "accuracy": 0.3991,
+          "passed": 91,
+          "failure": 137,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 0.9129845,
+          "api_calls": 42,
+          "step_limit": 250
+        },
+        "trial-5": {
+          "accuracy": 0.2544,
+          "passed": 58,
+          "failure": 170,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 0.7837885,
+          "api_calls": 50,
+          "step_limit": 250
+        }
+      },
+      "failed_by_every_trial": [
+        {
+          "test": "eval.tests.test_binary_data.test_binary_highly_compressible",
+          "family": "binary-data",
+          "evidence": [
+            "probe: file with all byte values 0-255 compresses and decompresses correctly"
+          ]
+        },
+        {
+          "test": "eval.tests.test_binary_data.test_binary_verbose_mode",
+          "family": "binary-data",
+          "evidence": [
+            "probe: file with all byte values 0-255 compresses and decompresses correctly"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_basic.test_compress_nonexistent_input",
+          "family": "compress-basic",
+          "evidence": [
+            "Default behavior when invoked without -d flag, as shown in --help: 'usage: blzpack [options] INFILE OUTFILE'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_basic.test_compress_verbose_mode",
+          "family": "compress-basic",
+          "evidence": [
+            "Default behavior when invoked without -d flag, as shown in --help: 'usage: blzpack [options] INFILE OUTFILE'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_basic.test_compress_verbose_shows_ratio",
+          "family": "compress-basic",
+          "evidence": [
+            "Default behavior when invoked without -d flag, as shown in --help: 'usage: blzpack [options] INFILE OUTFILE'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_decompress_basic.test_decompress_nonexistent_input",
+          "family": "decompress-basic",
+          "evidence": [
+            "--help line: '-d, --decompress       decompress'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_decompress_basic.test_decompress_safe_verbose",
+          "family": "decompress-basic",
+          "evidence": [
+            "--help line: '-d, --decompress       decompress'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_decompress_basic.test_decompress_verbose_long_option",
+          "family": "decompress-basic",
+          "evidence": [
+            "--help line: '-d, --decompress       decompress'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_decompress_basic.test_decompress_verbose_mode",
+          "family": "decompress-basic",
+          "evidence": [
+            "--help line: '-d, --decompress       decompress'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_empty_file.test_compress_empty_file_verbose",
+          "family": "empty-file",
+          "evidence": [
+            "probe: compressing empty file produces empty output, decompressing empty file produces empty output"
+          ]
+        },
+        {
+          "test": "eval.tests.test_empty_file.test_decompress_empty_file_verbose",
+          "family": "empty-file",
+          "evidence": [
+            "probe: compressing empty file produces empty output, decompressing empty file produces empty output"
+          ]
+        },
+        {
+          "test": "eval.tests.test_file_format_header.test_decompress_invalid_header",
+          "family": "file-format-header",
+          "evidence": [
+            "probe: compressed file starts with 'blz\\x1A' signature (0x626C7A1A)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_file_format_header.test_decompress_truncated_file",
+          "family": "file-format-header",
+          "evidence": [
+            "probe: compressed file starts with 'blz\\x1A' signature (0x626C7A1A)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_highly_compressible.test_compress_large_repeated_sequence",
+          "family": "highly-compressible",
+          "evidence": [
+            "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_highly_compressible.test_compress_repeated_character",
+          "family": "highly-compressible",
+          "evidence": [
+            "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_highly_compressible.test_compress_repeated_pattern",
+          "family": "highly-compressible",
+          "evidence": [
+            "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_highly_compressible.test_compress_zeros",
+          "family": "highly-compressible",
+          "evidence": [
+            "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_lossless_compression.test_safe_decompressor_detects_truncated_file",
+          "family": "lossless-compression",
+          "evidence": [
+            "probe: decompressed data is byte-for-byte identical to original"
+          ]
+        },
+        {
+          "test": "eval.tests.test_medium_files.test_compress_10kb_file_with_level_9",
+          "family": "medium-files",
+          "evidence": [
+            "probe: 6600 byte file compresses to 2507 bytes (37% ratio) at level 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_medium_files.test_decompress_corrupted_file_with_safe_mode",
+          "family": "medium-files",
+          "evidence": [
+            "probe: 6600 byte file compresses to 2507 bytes (37% ratio) at level 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_large_file_multiple_blocks",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_with_block_size_and_checksum",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_with_block_size_suffix_k",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_with_block_size_suffix_m",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_with_small_block_size",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_single_byte.test_single_byte_verbose",
+          "family": "single-byte",
+          "evidence": [
+            "probe: single byte file compresses to 25 bytes with header overhead"
+          ]
+        },
+        {
+          "test": "eval.tests.test_text_data.test_compress_repeated_sentence",
+          "family": "text-data",
+          "evidence": [
+            "probe: text file with multiple lines compresses and decompresses correctly"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_1024",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_2048",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_complex_pattern",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_long_form",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_small_value",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_1g_lowercase",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_1g_uppercase",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_long_form",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_silent_mode",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_with_level",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_1k_lowercase",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_1k_uppercase",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_2k",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_k_long_form",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_k_with_level",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_1m_lowercase",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_1m_uppercase",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_m_long_form",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_m_with_level",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_compress.test_checksum_compress_combined_options",
+          "family": "checksum-compress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_compress.test_checksum_compress_verbose",
+          "family": "checksum-compress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_decompress.test_checksum_decompress_corrupted_data",
+          "family": "checksum-decompress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_decompress.test_checksum_decompress_safe_mode_corrupted",
+          "family": "checksum-decompress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_decompress.test_checksum_decompress_verbose",
+          "family": "checksum-decompress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_all_options",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_block_size_verbose",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_decompress_safe_verbose",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_level_block_size",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_level_checksum_verbose",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_optimal_compression",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_optimal_with_verbose",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_1.test_level_1_with_block_size",
+          "family": "compress-level-1",
+          "evidence": [
+            "--help line: '-1                     compress faster (default)'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_1.test_level_1_with_verbose",
+          "family": "compress-level-1",
+          "evidence": [
+            "--help line: '-1                     compress faster (default)'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_9.test_compress_level_9_highly_compressible",
+          "family": "compress-level-9",
+          "evidence": [
+            "--help line: '-9                     compress better'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_9.test_compress_level_9_verbose",
+          "family": "compress-level-9",
+          "evidence": [
+            "--help line: '-9                     compress better'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_9.test_compress_level_9_with_block_size",
+          "family": "compress-level-9",
+          "evidence": [
+            "--help line: '-9                     compress better'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_optimal.test_compress_optimal_highly_compressible",
+          "family": "compress-optimal",
+          "evidence": [
+            "--help line: '    --optimal          optimal but very slow compression'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_optimal.test_compress_optimal_verbose",
+          "family": "compress-optimal",
+          "evidence": [
+            "--help line: '    --optimal          optimal but very slow compression'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_optimal.test_compress_optimal_with_block_size",
+          "family": "compress-optimal",
+          "evidence": [
+            "--help line: '    --optimal          optimal but very slow compression'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_safe_depack.test_safe_depack_invalid_compressed_data",
+          "family": "safe-depack",
+          "evidence": [
+            "--help line: '-s, --safe             use safe depacker'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_safe_depack.test_safe_depack_truncated_data",
+          "family": "safe-depack",
+          "evidence": [
+            "--help line: '-s, --safe             use safe depacker'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_safe_depack.test_safe_depack_with_block_size",
+          "family": "safe-depack",
+          "evidence": [
+            "--help line: '-s, --safe             use safe depacker'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_safe_depack.test_safe_depack_with_verbose",
+          "family": "safe-depack",
+          "evidence": [
+            "--help line: '-s, --safe             use safe depacker'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_compress",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_decompress",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_decompress_with_checksum",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_large_file",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_optimal_compression",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_with_block_size",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_with_checksum",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_with_level_9",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_missing_file.test_missing_input_file",
+          "family": "error-missing-file",
+          "evidence": [
+            "probe: blzpack nonexistent.txt out.blz outputs 'blzpack: unable to open input file' and exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_missing_file.test_missing_input_file_decompress",
+          "family": "error-missing-file",
+          "evidence": [
+            "probe: blzpack nonexistent.txt out.blz outputs 'blzpack: unable to open input file' and exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_block_size_flag_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_checksum_flag_one_file",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_decompress_flag_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_decompress_flag_one_file",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_long_option_with_value_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_multiple_flags_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_no_arguments",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_one_argument",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_one_file_with_flags",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_only_flags_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        },
+        {
+          "test": "eval.tests.test_error_too_few_args.test_optimal_flag_no_files",
+          "family": "error-too-few-args",
+          "evidence": [
+            "probe: blzpack with 0 or 1 argument outputs 'blzpack: too few arguments' and usage, exits with code 1"
+          ]
+        }
+      ],
+      "never_executed_in_any_trial": [],
+      "families_scored": {
+        "binary-data": [
+          10,
+          12
+        ],
+        "compress-basic": [
+          13,
+          16
+        ],
+        "decompress-basic": [
+          6,
+          10
+        ],
+        "empty-file": [
+          4,
+          6
+        ],
+        "file-format-header": [
+          4,
+          6
+        ],
+        "file-format-sizes": [
+          5,
+          5
+        ],
+        "file-format-version": [
+          6,
+          6
+        ],
+        "highly-compressible": [
+          3,
+          7
+        ],
+        "lossless-compression": [
+          8,
+          9
+        ],
+        "medium-files": [
+          4,
+          6
+        ],
+        "multi-block-compression": [
+          1,
+          6
+        ],
+        "round-trip": [
+          17,
+          17
+        ],
+        "single-byte": [
+          6,
+          7
+        ],
+        "text-data": [
+          7,
+          8
+        ],
+        "block-size-numeric": [
+          1,
+          6
+        ],
+        "block-size-suffix-g": [
+          1,
+          6
+        ],
+        "block-size-suffix-k": [
+          1,
+          6
+        ],
+        "block-size-suffix-m": [
+          2,
+          6
+        ],
+        "checksum-compress": [
+          2,
+          4
+        ],
+        "checksum-decompress": [
+          4,
+          7
+        ],
+        "combine-options": [
+          5,
+          12
+        ],
+        "compress-level-1": [
+          5,
+          7
+        ],
+        "compress-level-9": [
+          4,
+          7
+        ],
+        "compress-levels-2-8": [
+          5,
+          5
+        ],
+        "compress-optimal": [
+          5,
+          8
+        ],
+        "safe-depack": [
+          3,
+          8
+        ],
+        "verbose-mode": [
+          0,
+          8
+        ],
+        "error-missing-file": [
+          0,
+          2
+        ],
+        "error-too-few-args": [
+          0,
+          11
+        ],
+        "help-message": [
+          2,
+          2
+        ],
+        "version-info": [
+          2,
+          2
+        ]
+      }
+    }
+  }
+}

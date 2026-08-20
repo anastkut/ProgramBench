@@ -1,0 +1,16 @@
+task_id: hlorenzi__customasm.c66cb38
+repository: hlorenzi/customasm
+language: rust
+difficulty: medium
+commit: c66cb389e7af95ad612520d4766bcb09adfea948
+platform: linux/amd64
+gold:
+  builder_output: customasm
+tests:
+  repeats: 3
+authoring:
+  model: anthropic/claude-sonnet-4-5-20250929
+  cost_limit_per_stage: 3.0
+  max_test_iterations: 6
+  coverage_target: 0.8
+  families_per_shard: 6

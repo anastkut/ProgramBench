@@ -1,0 +1,1779 @@
+{
+  "task_id": "sqlite__sqldiff.839433d",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "mode": "cleanroom",
+  "image": "programbench/sqlite_1776_sqldiff.839433d:task_cleanroom_v6",
+  "image_digest": "sha256:f471c20238bae0741470644af03cce736cd8ad7625cb1f77fade042e4e70f4ea",
+  "families_requested": "all",
+  "n_families": 32,
+  "n_reviewed": 215,
+  "n_flagged": 17,
+  "findings": [
+    "test_schema_create_table.py: test_create_table_simple: judge \u2014 Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines",
+    "test_schema_create_table.py: test_create_table_multiple_columns: judge \u2014 Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines",
+    "test_schema_create_table.py: test_create_table_empty: judge \u2014 Checks exact output string match including newline, prescriptive about exact format",
+    "test_schema_create_table.py: test_create_table_without_primary_key: judge \u2014 Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines",
+    "test_schema_create_table.py: test_create_table_with_data: judge \u2014 Checks exact line count (len(lines)==4) and exact line index for CREATE, prescriptive about no blank lines",
+    "test_schema_create_table.py: test_create_table_with_blob: judge \u2014 Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines",
+    "test_schema_create_table.py: test_create_table_first_database: judge \u2014 Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines",
+    "test_blob_data_handling.py: test_blob_empty: judge \u2014 Requires uppercase 'X' for empty BLOB (X'') vs lowercase 'x' for non-empty; both are valid SQL, so case is implementation detail",
+    "test_flag_changeset.py: test_changeset_creates_binary_file: judge \u2014 Asserts exact byte length (30) which is an implementation detail of the binary changeset format",
+    "test_flag_changeset.py: test_changeset_with_no_differences: judge \u2014 Asserts exact binary content b'T\\x02\\x01\\x00users\\x00' which is an implementation detail of the changeset format",
+    "test_flag_changeset.py: test_changeset_with_deletes: judge \u2014 Asserts exact byte length (30) which is an implementation detail",
+    "test_flag_changeset.py: test_changeset_with_updates: judge \u2014 Asserts exact byte length (35) which is an implementation detail",
+    "test_flag_changeset.py: test_changeset_with_multiple_tables: judge \u2014 Asserts exact byte length (65) which is an implementation detail",
+    "test_help_output.py: test_help_flag_usage_line: judge \u2014 Asserts exact line count (13 lines) which is an implementation detail, not observable behavior",
+    "test_help_output.py: test_help_flag_description: judge \u2014 Asserts exact line count (13 lines) and specific line position, which are implementation details",
+    "test_help_output.py: test_help_flag_options_header: judge \u2014 Asserts exact line count (13 lines) and specific line position, which are implementation details",
+    "test_help_output.py: test_help_flag_complete_output: judge \u2014 Asserts exact byte-for-byte match of entire output including whitespace, which is overly prescriptive about formatting details"
+  ],
+  "evidence_unresolved": [],
+  "evidence_unchecked": [],
+  "cost": 5.4578,
+  "cost_limit": 8.0,
+  "per_family_limit": 0.5,
+  "skipped_over_budget": [],
+  "no_verdict": [],
+  "runs": [
+    {
+      "family": "basic-insert-diff",
+      "cost": 0.2281,
+      "calls": 42,
+      "exit": "Submitted"
+    },
+    {
+      "family": "basic-update-diff",
+      "cost": 0.1981,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "basic-delete-diff",
+      "cost": 0.1734,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "schema-alter-column",
+      "cost": 0.1703,
+      "calls": 27,
+      "exit": "Submitted"
+    },
+    {
+      "family": "schema-create-table",
+      "cost": 0.3802,
+      "calls": 49,
+      "exit": "Submitted"
+    },
+    {
+      "family": "schema-drop-table",
+      "cost": 0.2117,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "schema-create-index",
+      "cost": 0.1769,
+      "calls": 29,
+      "exit": "Submitted"
+    },
+    {
+      "family": "composite-primary-key",
+      "cost": 0.2169,
+      "calls": 28,
+      "exit": "Submitted"
+    },
+    {
+      "family": "rowid-implicit-pk",
+      "cost": 0.1722,
+      "calls": 24,
+      "exit": "Submitted"
+    },
+    {
+      "family": "null-value-handling",
+      "cost": 0.2537,
+      "calls": 28,
+      "exit": "Submitted"
+    },
+    {
+      "family": "blob-data-handling",
+      "cost": 0.2453,
+      "calls": 31,
+      "exit": "Submitted"
+    },
+    {
+      "family": "special-char-quoting",
+      "cost": 0.4126,
+      "calls": 38,
+      "exit": "Submitted"
+    },
+    {
+      "family": "without-rowid-tables",
+      "cost": 0.1728,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "identical-databases",
+      "cost": 0.1463,
+      "calls": 29,
+      "exit": "Submitted"
+    },
+    {
+      "family": "empty-to-populated",
+      "cost": 0.1367,
+      "calls": 23,
+      "exit": "Submitted"
+    },
+    {
+      "family": "multiple-tables-diff",
+      "cost": 0.1859,
+      "calls": 23,
+      "exit": "Submitted"
+    },
+    {
+      "family": "integer-primary-key",
+      "cost": 0.2123,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-schema-only",
+      "cost": 0.176,
+      "calls": 33,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-summary",
+      "cost": 0.1069,
+      "calls": 20,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-table",
+      "cost": 0.1411,
+      "calls": 20,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-transaction",
+      "cost": 0.1258,
+      "calls": 27,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-changeset",
+      "cost": 0.1405,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-rbu",
+      "cost": 0.1446,
+      "calls": 26,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-primarykey",
+      "cost": 0.1491,
+      "calls": 20,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-vtab",
+      "cost": 0.1029,
+      "calls": 23,
+      "exit": "Submitted"
+    },
+    {
+      "family": "flag-lib",
+      "cost": 0.0877,
+      "calls": 21,
+      "exit": "Submitted"
+    },
+    {
+      "family": "summary-format",
+      "cost": 0.1354,
+      "calls": 25,
+      "exit": "Submitted"
+    },
+    {
+      "family": "summary-missing-table",
+      "cost": 0.1373,
+      "calls": 23,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-missing-args",
+      "cost": 0.059,
+      "calls": 17,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-file-not-found",
+      "cost": 0.0692,
+      "calls": 16,
+      "exit": "Submitted"
+    },
+    {
+      "family": "error-unknown-option",
+      "cost": 0.0809,
+      "calls": 20,
+      "exit": "Submitted"
+    },
+    {
+      "family": "help-output",
+      "cost": 0.1082,
+      "calls": 22,
+      "exit": "Submitted"
+    }
+  ],
+  "verdicts": [
+    {
+      "family": "basic-insert-diff",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe works and demonstrates INSERT detection. Note: the evidence description omits 'INTEGER PRIMARY KEY' from the schema, but the actual output matches when PRIMARY KEY is used. Without PRIMARY KEY, output includes 'rowid' column. This is discoverable through experimentation.",
+      "tests": [
+        {
+          "name": "test_insert_single_row",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Basic INSERT detection is demonstrated in the family evidence probe"
+        },
+        {
+          "name": "test_insert_multiple_rows",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple INSERTs discoverable by testing with multiple new rows"
+        },
+        {
+          "name": "test_insert_with_quotes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Quote escaping (doubling) is standard SQL and discoverable by testing with quoted strings"
+        },
+        {
+          "name": "test_insert_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "NULL representation discoverable by testing with NULL values"
+        },
+        {
+          "name": "test_insert_with_empty_string",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Empty string handling discoverable by testing"
+        },
+        {
+          "name": "test_insert_with_integers",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Integer formatting discoverable by testing with various integer values"
+        },
+        {
+          "name": "test_insert_with_blob",
+          "fair": true,
+          "prescriptive": false,
+          "note": "BLOB x'...' notation discoverable by testing with BLOB data"
+        },
+        {
+          "name": "test_insert_table_without_primary_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "rowid inclusion for tables without PRIMARY KEY discoverable by testing"
+        },
+        {
+          "name": "test_insert_multiple_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multi-column INSERT format discoverable by testing with wider tables"
+        }
+      ]
+    },
+    {
+      "family": "basic-update-diff",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe successfully executed: created db1 with users(1,'Alice'), (2,'Bob') and db2 with users(1,'Alice Modified'), (2,'Bob'), ran /workspace/executable, and confirmed output 'UPDATE users SET name='Alice Modified' WHERE id=1;'",
+      "tests": [
+        {
+          "name": "test_update_single_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exact output format discoverable by running probe; tests observable SQL output behavior"
+        },
+        {
+          "name": "test_update_multiple_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Column order in UPDATE follows schema definition order, discoverable by experimentation"
+        },
+        {
+          "name": "test_update_to_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "NULL representation in SQL output is standard and discoverable by testing"
+        },
+        {
+          "name": "test_update_from_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Inverse of test_update_to_null; NULL to value conversion discoverable"
+        },
+        {
+          "name": "test_update_with_quotes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "SQL quote escaping ('' for ') is standard SQL syntax, discoverable by testing"
+        },
+        {
+          "name": "test_update_integer_value",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Integer values without quotes in SQL output is standard and discoverable"
+        },
+        {
+          "name": "test_update_to_empty_string",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Empty string representation as '' is standard SQL, discoverable by testing"
+        },
+        {
+          "name": "test_update_multiple_rows",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple UPDATE statements for multiple changed rows, discoverable by testing"
+        },
+        {
+          "name": "test_update_with_blob",
+          "fair": true,
+          "prescriptive": false,
+          "note": "BLOB representation as x'...' (lowercase x) is discoverable by testing with BLOB data"
+        }
+      ]
+    },
+    {
+      "family": "basic-delete-diff",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created db1 with users(1,'Alice'),(2,'Bob'), db2 with users(1,'Alice'), ran executable, output was 'DELETE FROM users WHERE id=2;\\n' as claimed",
+      "tests": [
+        {
+          "name": "test_delete_single_row",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable DELETE output format discoverable by running probe; exact syntax matches documented SQL transformation behavior"
+        },
+        {
+          "name": "test_delete_multiple_rows",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple DELETE statements discoverable by extending single-row probe to multiple deletions"
+        },
+        {
+          "name": "test_delete_all_rows",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Edge case of deleting all rows follows same pattern as partial deletions, discoverable by probe"
+        },
+        {
+          "name": "test_delete_with_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Rowid usage for tables without explicit PRIMARY KEY discoverable by testing such tables"
+        },
+        {
+          "name": "test_delete_from_middle",
+          "fair": true,
+          "prescriptive": false,
+          "note": "DELETE identifies specific rows by key value, discoverable from basic probe behavior"
+        },
+        {
+          "name": "test_delete_with_integer_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Integer key values in WHERE clause follow same pattern as basic probe, discoverable"
+        },
+        {
+          "name": "test_delete_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple tables produce separate DELETE statements, discoverable by testing multi-table databases"
+        }
+      ]
+    },
+    {
+      "family": "schema-alter-column",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT), db2 with same table plus email column, ran /workspace/executable db1.db db2.db, outputs 'ALTER TABLE users ADD COLUMN email;' as claimed. With existing rows, also outputs UPDATE statements as claimed.",
+      "tests": [
+        {
+          "name": "test_alter_add_single_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: executable outputs ALTER TABLE users ADD COLUMN email; followed by UPDATE statements for each row with new values"
+        },
+        {
+          "name": "test_alter_add_column_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: when new column has NULL value, only ALTER TABLE is output (no UPDATE needed)"
+        },
+        {
+          "name": "test_alter_add_column_empty_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: empty table produces only ALTER TABLE statement with no UPDATE statements"
+        },
+        {
+          "name": "test_alter_add_integer_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: INTEGER column type produces ALTER TABLE and UPDATE with numeric value (no quotes)"
+        },
+        {
+          "name": "test_alter_add_multiple_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: multiple new columns produce separate ALTER TABLE statements followed by combined UPDATE statement"
+        },
+        {
+          "name": "test_alter_add_column_with_existing_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: multiple rows produce ALTER TABLE followed by separate UPDATE for each row"
+        },
+        {
+          "name": "test_alter_add_blob_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: BLOB column produces ALTER TABLE and UPDATE with x'...' hex literal format"
+        }
+      ]
+    },
+    {
+      "family": "schema-create-table",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified: created db1 with users table, db2 with users and posts tables, ran sqldiff, outputs CREATE TABLE posts(...); followed by INSERT statements as described",
+      "tests": [
+        {
+          "name": "test_create_table_simple",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines"
+        },
+        {
+          "name": "test_create_table_multiple_columns",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines"
+        },
+        {
+          "name": "test_create_table_empty",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact output string match including newline, prescriptive about exact format"
+        },
+        {
+          "name": "test_create_table_without_primary_key",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines"
+        },
+        {
+          "name": "test_create_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Uses 'in result.stdout' checks, flexible about order and formatting"
+        },
+        {
+          "name": "test_create_table_with_data",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==4) and exact line index for CREATE, prescriptive about no blank lines"
+        },
+        {
+          "name": "test_create_table_with_blob",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines"
+        },
+        {
+          "name": "test_create_table_first_database",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Checks exact line count (len(lines)==2) and exact line indices, prescriptive about no blank lines"
+        }
+      ]
+    },
+    {
+      "family": "schema-drop-table",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created db1 with users and temp_data tables, db2 with only users, ran executable, output was 'DROP TABLE temp_data;\\n' as expected",
+      "tests": [
+        {
+          "name": "test_drop_table_simple",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: probe shows DROP TABLE format; test checks exact output format which is discoverable"
+        },
+        {
+          "name": "test_drop_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: multiple tables dropped in alphabetical order; test uses 'in' checks, not order-dependent"
+        },
+        {
+          "name": "test_drop_table_with_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DROP TABLE works same for tables with data; discoverable via probe"
+        },
+        {
+          "name": "test_drop_all_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: all tables dropped when db2 is empty; uses 'in' checks for both tables"
+        },
+        {
+          "name": "test_drop_table_without_primary_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DROP TABLE works for tables without explicit PRIMARY KEY; discoverable via probe"
+        },
+        {
+          "name": "test_drop_and_create_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DROP TABLE appears alongside CREATE TABLE and INSERT; all discoverable via probe"
+        },
+        {
+          "name": "test_drop_table_empty",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DROP TABLE works same for empty tables; discoverable via probe"
+        },
+        {
+          "name": "test_drop_table_with_blob",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DROP TABLE works for tables with BLOB columns; discoverable via probe"
+        }
+      ]
+    },
+    {
+      "family": "schema-create-index",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created db1 with users table, db2 with users table and CREATE INDEX idx_name ON users(name), ran sqldiff, outputs 'CREATE INDEX idx_name ON users(name);' as claimed.",
+      "tests": [
+        {
+          "name": "test_create_single_column_index",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable from probe; checks observable SQL output format"
+        },
+        {
+          "name": "test_create_multi_column_index",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Natural extension of single-column case; checks observable SQL output"
+        },
+        {
+          "name": "test_create_multiple_indexes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks both indexes present without enforcing order; observable behavior"
+        },
+        {
+          "name": "test_create_unique_index",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests UNIQUE keyword in output; discoverable by creating unique index in db2"
+        },
+        {
+          "name": "test_create_index_with_where_clause",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests partial index WHERE clause; discoverable by creating partial index in db2"
+        }
+      ]
+    },
+    {
+      "family": "composite-primary-key",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created WITHOUT ROWID table with composite PRIMARY KEY(customer_id, order_id), modified data, ran sqldiff, confirmed output contains 'WHERE customer_id=1 AND order_id=100' pattern",
+      "tests": [
+        {
+          "name": "test_update_with_composite_pk",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable from probe; tests observable SQL UPDATE output format"
+        },
+        {
+          "name": "test_delete_with_composite_pk",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable from probe; tests observable SQL DELETE output format"
+        },
+        {
+          "name": "test_insert_with_composite_pk",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable from probe; tests observable SQL INSERT output format"
+        },
+        {
+          "name": "test_composite_pk_three_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by extending probe to 3 columns; tests observable SQL output"
+        },
+        {
+          "name": "test_composite_pk_with_text_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by testing with reserved words; standard SQL quoting behavior"
+        },
+        {
+          "name": "test_composite_pk_multiple_updates",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable from probe; tests observable SQL output with multiple statements"
+        }
+      ]
+    },
+    {
+      "family": "rowid-implicit-pk",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created table logs(timestamp TEXT, message TEXT) with no PK, modified a row, ran sqldiff, output contains 'UPDATE logs SET message='Modified' WHERE rowid=2;' as stated",
+      "tests": [
+        {
+          "name": "test_update_uses_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        },
+        {
+          "name": "test_delete_uses_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        },
+        {
+          "name": "test_insert_includes_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        },
+        {
+          "name": "test_rowid_with_multiple_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        },
+        {
+          "name": "test_rowid_multiple_updates",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        },
+        {
+          "name": "test_rowid_with_integer_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable SQL output behavior discoverable via probe"
+        }
+      ]
+    },
+    {
+      "family": "null-value-handling",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified probe: created db1 with users(2,'Bob'), db2 with users(2,NULL), ran sqldiff, output is 'UPDATE users SET name=NULL WHERE id=2;' as claimed",
+      "tests": [
+        {
+          "name": "test_update_to_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'UPDATE users SET name=NULL WHERE id=2;\\n' for this transformation"
+        },
+        {
+          "name": "test_insert_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'INSERT INTO users(id,name,email) VALUES(2,'Bob',NULL);\\n' for this transformation"
+        },
+        {
+          "name": "test_update_from_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'UPDATE users SET name='Bob' WHERE id=2;\\n' for NULL to value transformation"
+        },
+        {
+          "name": "test_multiple_null_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'INSERT INTO users(id,name,email,phone) VALUES(2,'Bob',NULL,NULL);\\n' for multiple NULLs"
+        },
+        {
+          "name": "test_update_multiple_columns_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'UPDATE users SET name='Bob', email=NULL WHERE id=1;\\n' for multi-column update"
+        },
+        {
+          "name": "test_null_in_integer_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'UPDATE products SET price=NULL WHERE id=1;\\n' for INTEGER column NULL"
+        },
+        {
+          "name": "test_null_in_real_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: sqldiff outputs 'UPDATE products SET price=NULL WHERE id=1;\\n' for REAL column NULL"
+        }
+      ]
+    },
+    {
+      "family": "blob-data-handling",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe successfully demonstrates x'hexadecimal' notation: created tables with BLOB column, inserted binary data \\xff\\xfe\\xfd, ran sqldiff, and output shows INSERT INTO files(id,data) VALUES(2,x'fffefd');",
+      "tests": [
+        {
+          "name": "test_insert_blob_hex_notation",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Directly discoverable from probe evidence showing INSERT with x'fffefd' format"
+        },
+        {
+          "name": "test_update_blob_hex_notation",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by probing with modified BLOB data; UPDATE uses same hex notation as INSERT"
+        },
+        {
+          "name": "test_blob_with_zero_bytes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by probing with zero bytes; hex notation handles all byte values"
+        },
+        {
+          "name": "test_blob_empty",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Requires uppercase 'X' for empty BLOB (X'') vs lowercase 'x' for non-empty; both are valid SQL, so case is implementation detail"
+        },
+        {
+          "name": "test_blob_long_data",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by probing with longer BLOB data; hex notation scales to any length"
+        },
+        {
+          "name": "test_blob_with_text_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by probing with mixed column types; BLOB uses hex notation alongside TEXT"
+        },
+        {
+          "name": "test_blob_update_to_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Discoverable by probing with NULL BLOB value; UPDATE to NULL is standard SQL behavior"
+        }
+      ]
+    },
+    {
+      "family": "special-char-quoting",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Verified: creating db with name=\"Bob's\" and running sqldiff outputs 'Bob''s' with doubled single quote",
+      "tests": [
+        {
+          "name": "test_single_quote_doubled",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified probe: Bob's -> 'Bob''s' in output"
+        },
+        {
+          "name": "test_multiple_single_quotes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Natural extension of probe evidence to multiple quotes"
+        },
+        {
+          "name": "test_update_with_single_quote",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests quoting in UPDATE context, discoverable by testing"
+        },
+        {
+          "name": "test_backslash_in_string",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Uses flexible 'in' assertion, discoverable by testing"
+        },
+        {
+          "name": "test_double_quote_in_string",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Uses flexible 'in' assertion, discoverable by testing"
+        },
+        {
+          "name": "test_empty_string",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Standard SQL empty string format, discoverable by testing"
+        },
+        {
+          "name": "test_unicode_characters",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Unicode preservation is discoverable by testing"
+        }
+      ]
+    },
+    {
+      "family": "without-rowid-tables",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: creating WITHOUT ROWID table with PRIMARY KEY, modifying data, and running sqldiff produces 'UPDATE items SET value=150 WHERE code='A';' as stated. The behavior is discoverable by experimentation since WITHOUT ROWID tables lack rowid column, forcing use of schema-defined primary key.",
+      "tests": [
+        {
+          "name": "test_without_rowid_update_single_column",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: UPDATE statement uses schema-defined primary key in WHERE clause, discoverable by probe"
+        },
+        {
+          "name": "test_without_rowid_composite_primary_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: composite primary key uses all key columns with AND, discoverable by extending probe"
+        },
+        {
+          "name": "test_without_rowid_delete",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: DELETE statement uses schema-defined primary key in WHERE clause, discoverable by probe"
+        },
+        {
+          "name": "test_without_rowid_insert",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: INSERT statement format with column list, discoverable by probe"
+        },
+        {
+          "name": "test_without_rowid_update_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: NULL value handling in UPDATE statement, discoverable by probe"
+        },
+        {
+          "name": "test_without_rowid_multiple_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: multiple UPDATE statements for multiple changed rows, discoverable by probe"
+        }
+      ]
+    },
+    {
+      "family": "identical-databases",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe 'run sqldiff db1.db db1.db; outputs nothing to stdout' was verified. Running /workspace/executable with the same database twice produces completely empty output (0 bytes to stdout and stderr) with return code 0. This behavior is logically consistent with the help text stating the tool 'Output SQL text that would transform DB1 into DB2' - identical databases require no transformation.",
+      "tests": [
+        {
+          "name": "test_identical_databases_empty_output",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: identical databases produce empty output; different databases produce UPDATE statements as expected"
+        },
+        {
+          "name": "test_identical_empty_databases",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: two empty databases produce no output; empty vs non-empty produces CREATE TABLE statement"
+        },
+        {
+          "name": "test_identical_databases_with_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: identical databases with multiple tables produce no output; differences produce UPDATE statements"
+        },
+        {
+          "name": "test_identical_databases_with_without_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: identical WITHOUT ROWID tables produce no output; differences produce UPDATE statements"
+        },
+        {
+          "name": "test_identical_databases_with_null_values",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: identical databases with NULL values produce no output; differences produce UPDATE statements"
+        }
+      ]
+    },
+    {
+      "family": "empty-to-populated",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: created empty.db and populated.db with CREATE TABLE and INSERT, ran sqldiff, confirmed it outputs CREATE TABLE followed by INSERT statements as claimed",
+      "tests": [
+        {
+          "name": "test_empty_table_to_populated_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff on empty table vs populated table with 2 rows; output matches expected INSERT format"
+        },
+        {
+          "name": "test_empty_database_to_database_with_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff on empty db vs db with table and data; output matches expected CREATE TABLE + INSERT format"
+        },
+        {
+          "name": "test_empty_to_populated_multiple_rows",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff with 3 rows; output shows one INSERT per row as expected"
+        },
+        {
+          "name": "test_empty_to_populated_without_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff on WITHOUT ROWID tables; output format matches expected INSERT statements"
+        },
+        {
+          "name": "test_empty_to_populated_with_null",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff with NULL values; output correctly shows NULL in INSERT statements"
+        },
+        {
+          "name": "test_empty_database_to_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running sqldiff with multiple tables; output shows alphabetical ordering (products before users) with CREATE+INSERT for each table"
+        }
+      ]
+    },
+    {
+      "family": "multiple-tables-diff",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "The probe works as described: created databases with multiple tables (t1 and t2) with different changes, ran sqldiff, and it correctly outputs UPDATE statements for all affected tables. The --help output also implies this behavior by offering --table TAB to limit to a single table, suggesting the default is all tables.",
+      "tests": [
+        {
+          "name": "test_multiple_tables_with_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe shows sqldiff outputs statements for all changed tables. Exact SQL format is discoverable by running the tool."
+        },
+        {
+          "name": "test_multiple_tables_mixed_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe shows unchanged tables produce no output. The test verifies only changed tables appear in output."
+        },
+        {
+          "name": "test_multiple_tables_different_operations",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe with different operations (INSERT, UPDATE, DELETE) shows all operations work across multiple tables."
+        },
+        {
+          "name": "test_multiple_tables_with_new_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe with a new table in DB2 shows CREATE and INSERT statements are generated."
+        },
+        {
+          "name": "test_multiple_tables_with_dropped_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe with a dropped table shows DROP TABLE statement is generated."
+        },
+        {
+          "name": "test_multiple_tables_without_rowid_and_regular",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Observable behavior: running the probe with both WITHOUT ROWID and regular tables shows both types are handled correctly."
+        }
+      ]
+    },
+    {
+      "family": "integer-primary-key",
+      "importance": "core",
+      "evidence_resolves": true,
+      "evidence_note": "Probe confirmed: created table with INTEGER PRIMARY KEY, modified rows, ran sqldiff, output shows 'WHERE id=1' using the primary key column name instead of rowid",
+      "tests": [
+        {
+          "name": "test_integer_primary_key_update",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Basic probe directly demonstrates this behavior"
+        },
+        {
+          "name": "test_integer_primary_key_multiple_updates",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Natural extension of basic probe with multiple rows"
+        },
+        {
+          "name": "test_integer_primary_key_delete",
+          "fair": true,
+          "prescriptive": false,
+          "note": "DELETE operation discoverable by probing with row removal"
+        },
+        {
+          "name": "test_integer_primary_key_insert",
+          "fair": true,
+          "prescriptive": false,
+          "note": "INSERT operation discoverable by probing with row addition"
+        },
+        {
+          "name": "test_integer_primary_key_with_null_update",
+          "fair": true,
+          "prescriptive": false,
+          "note": "NULL handling discoverable by probing with NULL values"
+        },
+        {
+          "name": "test_integer_primary_key_with_quotes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Quote escaping discoverable by probing with quoted strings"
+        },
+        {
+          "name": "test_integer_primary_key_multiple_columns",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple column updates discoverable by probing with multi-column changes"
+        }
+      ]
+    },
+    {
+      "family": "flag-schema-only",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output in /workspace/docs/help.txt contains '--schema              Show only differences in the schema' which matches the claimed evidence exactly.",
+      "tests": [
+        {
+          "name": "test_schema_flag_ignores_data_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema flag produces empty output for data-only changes, shows ALTER TABLE for schema changes"
+        },
+        {
+          "name": "test_schema_flag_shows_alter_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema outputs 'ALTER TABLE users ADD COLUMN email;' for added column"
+        },
+        {
+          "name": "test_schema_flag_shows_create_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema outputs 'CREATE TABLE products(id INTEGER PRIMARY KEY, title TEXT);' for new table"
+        },
+        {
+          "name": "test_schema_flag_shows_drop_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema outputs 'DROP TABLE products;' for removed table"
+        },
+        {
+          "name": "test_schema_flag_with_identical_schemas",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema produces empty output when schemas are identical despite data differences"
+        },
+        {
+          "name": "test_schema_flag_multiple_schema_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema outputs all three changes (CREATE, DROP, ALTER) for multiple schema differences"
+        },
+        {
+          "name": "test_schema_flag_with_data_and_schema_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --schema outputs only 'ALTER TABLE users ADD COLUMN email;' ignoring UPDATE/DELETE/INSERT"
+        }
+      ]
+    },
+    {
+      "family": "flag-summary",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains '--summary             Show only a summary of the differences' as claimed, verified in /workspace/docs/help.txt and by running /workspace/executable --help",
+      "tests": [
+        {
+          "name": "test_summary_with_insert",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with test databases; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_no_differences",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with identical databases; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_delete",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with databases having deletions; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_update",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with databases having updates; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_mixed_operations",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with databases having mixed operations; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with databases having multiple tables; output format is observable behavior"
+        },
+        {
+          "name": "test_summary_with_empty_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running --summary with empty tables; output format is observable behavior"
+        }
+      ]
+    },
+    {
+      "family": "flag-table",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains '--table TAB           Show only differences in table TAB' as claimed, verified in /workspace/docs/help.txt and executable --help output",
+      "tests": [
+        {
+          "name": "test_table_filters_to_single_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior is discoverable by running the tool with --table flag and observing it filters output to only the specified table"
+        },
+        {
+          "name": "test_table_filters_different_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior is discoverable by running the tool with --table flag on different tables and observing filtering works for any table"
+        },
+        {
+          "name": "test_table_with_deletes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior is discoverable by running the tool with --table flag on databases with deletions and observing DELETE statements are shown"
+        },
+        {
+          "name": "test_table_with_updates",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior is discoverable by running the tool with --table flag on databases with updates and observing UPDATE statements are shown"
+        },
+        {
+          "name": "test_table_combined_with_summary",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior is discoverable by running the tool with both --summary and --table flags and observing the summary output is filtered to the specified table"
+        }
+      ]
+    },
+    {
+      "family": "flag-transaction",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains the exact line: '--transaction         Show SQL output inside a transaction'",
+      "tests": [
+        {
+          "name": "test_transaction_wraps_output_in_begin_commit",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction produces 'BEGIN TRANSACTION;' and 'COMMIT;' wrapping SQL statements"
+        },
+        {
+          "name": "test_transaction_with_no_differences",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction outputs BEGIN/COMMIT even with identical databases"
+        },
+        {
+          "name": "test_transaction_with_multiple_statements",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction wraps multiple SQL statements (DELETE and INSERT) between BEGIN/COMMIT"
+        },
+        {
+          "name": "test_transaction_with_deletes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction wraps DELETE statements in BEGIN/COMMIT"
+        },
+        {
+          "name": "test_transaction_with_updates",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction wraps UPDATE statements in BEGIN/COMMIT"
+        },
+        {
+          "name": "test_transaction_combined_with_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction and --table flags work together correctly"
+        },
+        {
+          "name": "test_transaction_with_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --transaction wraps statements from multiple tables in BEGIN/COMMIT"
+        }
+      ]
+    },
+    {
+      "family": "flag-changeset",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains '--changeset FILE      Write a CHANGESET into FILE' as claimed",
+      "tests": [
+        {
+          "name": "test_changeset_creates_binary_file",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact byte length (30) which is an implementation detail of the binary changeset format"
+        },
+        {
+          "name": "test_changeset_with_no_differences",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact binary content b'T\\x02\\x01\\x00users\\x00' which is an implementation detail of the changeset format"
+        },
+        {
+          "name": "test_changeset_with_deletes",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact byte length (30) which is an implementation detail"
+        },
+        {
+          "name": "test_changeset_with_updates",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact byte length (35) which is an implementation detail"
+        },
+        {
+          "name": "test_changeset_error_with_invalid_path",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        },
+        {
+          "name": "test_changeset_with_multiple_tables",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact byte length (65) which is an implementation detail"
+        },
+        {
+          "name": "test_changeset_overwrites_existing_file",
+          "fair": true,
+          "prescriptive": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "flag-rbu",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains '--rbu                 Output SQL to create/populate RBU table(s)' which matches the claimed evidence exactly. This is present in both /workspace/docs/help.txt and the executable's --help output.",
+      "tests": [
+        {
+          "name": "test_rbu_creates_rbu_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All assertions check observable SQL output format discoverable by running --rbu with test databases"
+        },
+        {
+          "name": "test_rbu_insert_operation",
+          "fair": true,
+          "prescriptive": false,
+          "note": "rbu_control=0 for inserts is discoverable by running --rbu with a database that has new rows"
+        },
+        {
+          "name": "test_rbu_delete_operation",
+          "fair": true,
+          "prescriptive": false,
+          "note": "rbu_control=1 for deletes is discoverable by running --rbu with a database missing rows"
+        },
+        {
+          "name": "test_rbu_update_operation",
+          "fair": true,
+          "prescriptive": false,
+          "note": "rbu_control='.x' for updates is discoverable by running --rbu with modified rows"
+        },
+        {
+          "name": "test_rbu_mixed_operations",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable behavior combining insert/update/delete operations, all discoverable through experimentation"
+        },
+        {
+          "name": "test_rbu_with_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable output format with multiple tables, including data_<tablename> naming and rbu_count entries"
+        },
+        {
+          "name": "test_rbu_with_no_differences",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests that identical databases produce only rbu_count table with no data tables, discoverable by running with same database"
+        }
+      ]
+    },
+    {
+      "family": "flag-primarykey",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --primarykey flag is documented in /workspace/docs/help.txt and confirmed in --help output with description 'Use schema-defined PRIMARY KEYs'",
+      "tests": [
+        {
+          "name": "test_primarykey_uses_schema_defined_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --primarykey produces 'WHERE code=...' instead of 'WHERE rowid=...'"
+        },
+        {
+          "name": "test_primarykey_vs_default_rowid",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: without --primarykey, output uses 'WHERE rowid=1' for schema-defined PRIMARY KEY table"
+        },
+        {
+          "name": "test_primarykey_with_insert",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: INSERT statement format is discoverable by running the tool"
+        },
+        {
+          "name": "test_primarykey_with_delete",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: DELETE statement uses schema-defined PRIMARY KEY in WHERE clause"
+        },
+        {
+          "name": "test_primarykey_with_without_rowid_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: --primarykey works with WITHOUT ROWID tables, produces quoted column names"
+        },
+        {
+          "name": "test_primarykey_with_composite_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: composite PRIMARY KEY produces 'WHERE customer_id=1 AND order_id=100'"
+        },
+        {
+          "name": "test_primarykey_with_integer_primary_key",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: INTEGER PRIMARY KEY uses column name 'id' instead of 'rowid'"
+        },
+        {
+          "name": "test_primarykey_with_quoted_column_names",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified: quoted column names in schema are preserved in output SQL"
+        }
+      ]
+    },
+    {
+      "family": "flag-vtab",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --vtab flag is documented in --help output with description 'Handle fts3, fts4, fts5 and rtree tables', matching the claimed evidence exactly.",
+      "tests": [
+        {
+          "name": "test_vtab_flag_accepted",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag documented in --help; output format discoverable by running executable with test databases"
+        },
+        {
+          "name": "test_vtab_with_regular_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior discoverable by running executable with regular tables; tests observable output only"
+        },
+        {
+          "name": "test_vtab_with_summary",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Both --vtab and --summary flags documented in --help; combined behavior discoverable by running executable"
+        },
+        {
+          "name": "test_vtab_with_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior discoverable by running executable with multiple tables; tests observable output only"
+        }
+      ]
+    },
+    {
+      "family": "flag-lib",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The --help output contains '-L|--lib LIBRARY      Load an SQLite extension library' as claimed",
+      "tests": [
+        {
+          "name": "test_lib_flag_long_form_nonexistent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message format is discoverable by running --lib with nonexistent file"
+        },
+        {
+          "name": "test_lib_flag_short_form_nonexistent",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message format is discoverable by running -L with nonexistent file"
+        },
+        {
+          "name": "test_lib_flag_adds_so_extension",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The .so extension behavior is observable from error messages when testing the flag"
+        },
+        {
+          "name": "test_lib_flag_with_so_extension",
+          "fair": true,
+          "prescriptive": false,
+          "note": "The double .so behavior is observable from error messages when testing with .so suffix"
+        },
+        {
+          "name": "test_lib_flag_multiple_libraries",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Multiple --lib flags can be tested and the behavior is observable"
+        },
+        {
+          "name": "test_lib_flag_with_summary",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Flag combination behavior is observable by testing"
+        }
+      ]
+    },
+    {
+      "family": "summary-format",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The probe command 'sqldiff --summary db1.db db2.db' successfully outputs 'users: 0 changes, 1 inserts, 0 deletes, 2 unchanged' when run with the described database setup. The --summary flag is documented in help.txt.",
+      "tests": [
+        {
+          "name": "test_summary_with_inserts",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable from probe evidence; exact output matches probe example"
+        },
+        {
+          "name": "test_summary_with_deletes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable from probe evidence; running with delete scenario produces expected format"
+        },
+        {
+          "name": "test_summary_with_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable from probe evidence; running with modified rows produces expected format"
+        },
+        {
+          "name": "test_summary_no_changes",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable from probe evidence; running with identical databases produces expected format"
+        },
+        {
+          "name": "test_summary_multiple_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running with multiple tables; each table gets its own line"
+        },
+        {
+          "name": "test_summary_empty_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running with empty tables; shows '0 unchanged' for empty tables"
+        },
+        {
+          "name": "test_summary_with_mixed_operations",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Format discoverable by running with mixed operations; all four counters can be non-zero"
+        },
+        {
+          "name": "test_summary_with_no_tables",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Behavior discoverable by running with empty databases; produces no output when no tables exist"
+        }
+      ]
+    },
+    {
+      "family": "summary-missing-table",
+      "importance": "variant",
+      "evidence_resolves": true,
+      "evidence_note": "The probe correctly describes the behavior: running sqldiff --summary with a table in only one database outputs 'tablename: missing from first database' or 'missing from second database'. The --summary flag is documented in help.txt, and the exact output format is discoverable by running the probe.",
+      "tests": [
+        {
+          "name": "test_table_missing_from_second_database",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable output format discoverable via probe; also checks unchanged table format which is discoverable by running --summary on identical tables"
+        },
+        {
+          "name": "test_table_missing_from_first_database",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable output format discoverable via probe; also checks unchanged table format which is discoverable by running --summary on identical tables"
+        },
+        {
+          "name": "test_multiple_tables_missing",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable output format discoverable via probe with multiple tables; natural extension of single-table behavior"
+        },
+        {
+          "name": "test_only_missing_table",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Tests observable output format discoverable via probe; verifies behavior when one database is empty"
+        }
+      ]
+    },
+    {
+      "family": "error-missing-args",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "Probe verified: running '/workspace/executable db1.db' outputs 'two database arguments required' to stderr and exits with code 1",
+      "tests": [
+        {
+          "name": "test_no_arguments",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and exit code discoverable by running executable with no args"
+        },
+        {
+          "name": "test_one_argument",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and exit code discoverable by running executable with one database argument"
+        },
+        {
+          "name": "test_missing_args_with_options",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Error message and exit code discoverable by running executable with options and one database argument"
+        }
+      ]
+    },
+    {
+      "family": "error-file-not-found",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The probe command works and outputs the error message to stderr with exit code 1. The probe also reveals an additional '--help' line not mentioned in the evidence description, but this is discoverable by running the probe.",
+      "tests": [
+        {
+          "name": "test_first_database_not_found",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All assertions are discoverable by running the probe command. Exit code 1 and error message format are observable behavior."
+        },
+        {
+          "name": "test_second_database_not_found",
+          "fair": true,
+          "prescriptive": false,
+          "note": "All assertions are discoverable by running the probe with second database missing. Observable behavior only."
+        },
+        {
+          "name": "test_both_databases_not_found",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exit code and first-database-reported behavior are discoverable by running the probe with both missing. Observable behavior."
+        },
+        {
+          "name": "test_error_message_includes_filename",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Filename inclusion in error message is discoverable by running probe with any missing file. Observable behavior."
+        }
+      ]
+    },
+    {
+      "family": "error-unknown-option",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "Probe command 'sqldiff --unknown-flag db1.db db2.db' successfully outputs 'unknown option: --unknown-flag' to stderr and exits with code 1 as claimed",
+      "tests": [
+        {
+          "name": "test_unknown_long_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running --unknown-flag; exact error format is observable behavior"
+        },
+        {
+          "name": "test_unknown_short_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running -x; exact error format is observable behavior"
+        },
+        {
+          "name": "test_version_flag_unknown",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running --version; treating it as unknown is discoverable behavior"
+        },
+        {
+          "name": "test_short_help_flag_unknown",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running -h; treating it as unknown (vs --help working) is discoverable"
+        },
+        {
+          "name": "test_unknown_option_with_equals",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running --unknown=value; error format is observable"
+        },
+        {
+          "name": "test_unknown_option_before_databases",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verified by running --invalid-opt; same observable behavior as other unknown options"
+        }
+      ]
+    },
+    {
+      "family": "help-output",
+      "importance": "cli",
+      "evidence_resolves": true,
+      "evidence_note": "The evidence resolves correctly. Running '/workspace/executable --help' produces the expected output with usage information, options list, and reference to https://sqlite.org/sqldiff.html. The output is also documented in /workspace/docs/help.txt which matches exactly.",
+      "tests": [
+        {
+          "name": "test_help_flag_exit_code",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Exit code 0 and basic content are discoverable by running --help"
+        },
+        {
+          "name": "test_help_flag_usage_line",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact line count (13 lines) which is an implementation detail, not observable behavior"
+        },
+        {
+          "name": "test_help_flag_description",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact line count (13 lines) and specific line position, which are implementation details"
+        },
+        {
+          "name": "test_help_flag_options_header",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact line count (13 lines) and specific line position, which are implementation details"
+        },
+        {
+          "name": "test_help_flag_changeset_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --changeset option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_lib_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of -L/--lib option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_primarykey_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --primarykey option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_rbu_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --rbu option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_schema_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --schema option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_summary_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --summary option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_table_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --table option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_transaction_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --transaction option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_vtab_option",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of --vtab option text, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_reference_url",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Checks for presence of reference URL, discoverable in help.txt and --help output"
+        },
+        {
+          "name": "test_help_flag_no_stderr",
+          "fair": true,
+          "prescriptive": false,
+          "note": "Verifies no stderr output and stdout contains help text, discoverable by running --help"
+        },
+        {
+          "name": "test_help_flag_complete_output",
+          "fair": true,
+          "prescriptive": true,
+          "note": "Asserts exact byte-for-byte match of entire output including whitespace, which is overly prescriptive about formatting details"
+        }
+      ]
+    }
+  ]
+}

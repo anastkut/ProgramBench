@@ -1,0 +1,33 @@
+importance,family_id,family_description,gemini_gemini-3.5-flash-native.model,gemini_gemini-3.5-flash-native.runs_dir,gemini_gemini-3.5-flash-native.n_trials,gemini_gemini-3.5-flash-native.step_limit,gemini_gemini-3.5-flash-native.mean_pass_rate_pct,gemini_gemini-3.5-flash-native.worst_pass_rate_pct,gemini_gemini-3.5-flash-native.best_pass_rate_pct,gemini_gemini-3.5-flash-native.trial_spread_pp
+core,basic-delete-diff,Detect and output DELETE statements for rows present in DB1 but not in DB2,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,97.1,85.7,100.0,14.3
+core,basic-insert-diff,Detect and output INSERT statements for rows present in DB2 but not in DB1,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,73.3,0.0,100.0,100.0
+core,basic-update-diff,Detect and output UPDATE statements for rows with different values between databases,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,93.3,88.9,100.0,11.1
+core,blob-data-handling,Output BLOB data using x'hexadecimal' notation,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,54.3,28.6,100.0,71.4
+core,composite-primary-key,Handle tables with composite primary keys using all key columns in WHERE clauses,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,90.0,66.7,100.0,33.3
+core,empty-to-populated,Generate complete CREATE TABLE and INSERT statements when comparing empty database to populated one,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,80.0,0.0,100.0,100.0
+core,identical-databases,Output nothing (empty) when databases are identical,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+core,integer-primary-key,Handle INTEGER PRIMARY KEY columns correctly in WHERE clauses,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,94.3,85.7,100.0,14.3
+core,multiple-tables-diff,Process and output differences for all tables in both databases,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,96.7,83.3,100.0,16.7
+core,null-value-handling,Correctly handle NULL values in UPDATE and INSERT statements,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,91.4,71.4,100.0,28.6
+core,rowid-implicit-pk,Use rowid as primary key for tables without explicit PRIMARY KEY,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,73.3,0.0,100.0,100.0
+core,schema-alter-column,Detect schema differences and output ALTER TABLE ADD COLUMN statements,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,74.3,0.0,100.0,100.0
+core,schema-create-index,Output CREATE INDEX statements for indexes in DB2 not present in DB1,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+core,schema-create-table,Output CREATE TABLE statements for tables in DB2 not present in DB1,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,77.5,25.0,100.0,75.0
+core,schema-drop-table,Output DROP TABLE statements for tables in DB1 not present in DB2,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,97.5,87.5,100.0,12.5
+core,special-char-quoting,Properly quote special characters in string literals (single quotes doubled),gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,82.9,14.3,100.0,85.7
+core,without-rowid-tables,Handle WITHOUT ROWID tables using schema-defined primary key,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,96.7,83.3,100.0,16.7
+variant,flag-changeset,"With --changeset FILE flag, write binary changeset to specified file",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,88.6,85.7,100.0,14.3
+variant,flag-lib,"With -L or --lib LIBRARY flag, load an SQLite extension library",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,33.3,0.0,100.0,100.0
+variant,flag-primarykey,"With --primarykey flag, use schema-defined PRIMARY KEYs instead of true primary key",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,85.0,62.5,100.0,37.5
+variant,flag-rbu,"With --rbu flag, output SQL to create/populate RBU (Resumable Bulk Update) tables",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+variant,flag-schema-only,"With --schema flag, show only schema differences (no data changes)",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+variant,flag-summary,"With --summary flag, show summary statistics instead of SQL statements",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+variant,flag-table,"With --table TAB flag, show differences only for specified table",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,92.0,60.0,100.0,40.0
+variant,flag-transaction,"With --transaction flag, wrap output SQL in BEGIN TRANSACTION/COMMIT",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,88.6,42.9,100.0,57.1
+variant,flag-vtab,"With --vtab flag, handle fts3, fts4, fts5 and rtree virtual tables",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,85.0,25.0,100.0,75.0
+variant,summary-format,"Summary output shows table name with counts: changes, inserts, deletes, unchanged",gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+variant,summary-missing-table,Summary indicates when table is missing from first or second database,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0
+cli,error-file-not-found,Exit with code 1 and error message when database file does not exist,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,85.0,25.0,100.0,75.0
+cli,error-missing-args,Exit with code 1 and error message when fewer than two database arguments provided,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,80.0,0.0,100.0,100.0
+cli,error-unknown-option,Exit with code 1 and error message for unknown command-line options,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,80.0,0.0,100.0,100.0
+cli,help-output,Display usage information with --help flag,gemini/gemini-3.5-flash,gemini_gemini-3.5-flash-native,5,250,100.0,100.0,100.0,0.0

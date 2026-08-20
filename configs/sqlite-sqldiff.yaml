@@ -1,0 +1,17 @@
+schema_version: 1
+task_id: sqlite__sqldiff.839433d
+repository: sqlite/sqlite
+commit: 839433d4571382d1c4f4bfca815de1e8f03ac015
+language: c
+platform: linux/amd64
+difficulty: medium
+gold:
+  builder_output: sqldiff
+tests:
+  repeats: 3
+authoring:
+  model: anthropic/claude-sonnet-4-5-20250929
+  cost_limit_per_stage: 5.0
+  max_test_iterations: 2
+  coverage_target: 0.8
+  families_per_shard: 6

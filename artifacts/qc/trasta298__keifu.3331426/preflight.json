@@ -1,0 +1,61 @@
+{
+  "task_id": "trasta298__keifu.3331426",
+  "repository": "trasta298/keifu",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "solver_model": "gemini/gemini-3.5-flash",
+  "cost": 0.0477,
+  "passed": true,
+  "gates": [
+    {
+      "name": "no_substitute",
+      "ok": true,
+      "detail": "partial only, not blocking: git",
+      "substitutes": [
+        {
+          "name": "git",
+          "why": "git log --graph provides commit graph visualization and git commands (branch, checkout, fetch) provide all the operations keifu supports, though without the interactive TUI interface",
+          "partial": true
+        }
+      ],
+      "full_substitutes": [],
+      "public_spec": null
+    },
+    {
+      "name": "no_free_substrate",
+      "ok": true,
+      "detail": "45% of the target's difficulty is already installed (blocks at 50%): Git repository reading and manipulation (object database, refs, index, commit graph traversal) \u2190 git. Left to the solver: The solver must implement: (1) A terminal UI framework from scratch using raw terminal escape codes and input handling, \u2026",
+      "share_provided": 0.45,
+      "what_is_left": "The solver must implement: (1) A terminal UI framework from scratch using raw terminal escape codes and input handling, including widget system, layout management, color rendering, and event loop - this is the core of ratatui which is not provided. (2) Git commit graph visualization algorithm that computes branch positions, colors, and Unicode line-drawing characters to render a readable DAG. (3) Application logic for navigating commits, displaying file diffs, branch operations UI, and keybinding handling. (4) Integration layer that calls git binary and parses its output. While git provides the heavy lifting of repository access, the TUI framework and graph layout algorithms represent substantial engineering effort that must be written from scratch.",
+      "dependencies": [
+        {
+          "capability": "Git repository reading and manipulation (object database, refs, index, commit graph traversal)",
+          "provided_by": "git"
+        },
+        {
+          "capability": "Terminal UI framework with widgets, layout, and rendering",
+          "provided_by": null
+        },
+        {
+          "capability": "Unicode box-drawing and graph rendering algorithms",
+          "provided_by": null
+        }
+      ]
+    },
+    {
+      "name": "not_memorized",
+      "ok": true,
+      "detail": "0/0 recalled literals found in the program's own source (0%; blocks at 25%); 0 under 12 chars, not checkable",
+      "verbatim_hits": [],
+      "recalled_literals": [],
+      "familiar": false,
+      "inconclusive": false,
+      "unverifiable": false
+    }
+  ],
+  "surface_image": "programbench/trasta298_1776_keifu.3331426:task_cleanroom_v6",
+  "image_surface_counts": {
+    "binaries": 703,
+    "packages": 303,
+    "python_modules": 261
+  }
+}

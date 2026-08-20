@@ -1,0 +1,6 @@
+repository: trasta298/keifu
+commit: 3331426c9c25c06ad3919602e33586041e45c57b
+language: rust
+difficulty: medium
+eval_clean_hashes:
+- c3e6341f7ef5566cb216d1c23c0d9932d98beff635a0dba2fe57602f9c2ae729

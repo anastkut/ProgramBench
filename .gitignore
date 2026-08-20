@@ -1,0 +1,55 @@
+.venv/
+key.txt
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+.env
+
+# Generated inputs: upstream source, reference binaries and packed test blobs are all
+# reproducible from the pinned commit, and must not be committed (they contain upstream
+# source and the answer key).
+artifacts/repos/*
+# ...except the agent-written build recipes. They are model output, not derivable from
+# the pinned commit, and without them a built task cannot be rebuilt without paying again.
+# Git never descends into an excluded directory, so each level is re-entered by hand.
+!artifacts/repos/*/
+artifacts/repos/*/*
+!artifacts/repos/*/build/
+artifacts/repos/*/build/*
+!artifacts/repos/*/build/*.sh
+# ...and the analysis, for the same reason: the cleanroom stage reads its `docs` list, so
+# without it a clone cannot rebuild a task's image without re-paying the analysis stage.
+!artifacts/repos/*/analysis/
+artifacts/repos/*/analysis/*
+!artifacts/repos/*/analysis/analysis.json
+artifacts/gold/
+artifacts/blobs/
+artifacts/scratch/
+
+# artifacts/{qc,rollouts,report} are deliverables and ARE committed: transcripts, eval
+# results and the report are the evidence the report argues from.
+
+# stale setuptools build tree — duplicates src/taskgen. Anchored: an unanchored `build/`
+# also swallows every task's committed build recipe.
+/build/
+.ruff_cache/
+
+# Rollout transcripts and submission archives ARE committed: the exercise asks for raw
+# results and transcripts, and they are what lets a reader re-derive the report's numbers.
+# Degenerate-program scoring scrap from the prune: prune.json records the verdict.
+artifacts/qc/**/dummy-*.eval.json
+artifacts/qc/**/dummy-*.tar.gz
+
+# iCloud writes conflict copies as `foo 2.ext` / `foo 2/`. They are byte-identical stale copies,
+# but pytest collects `test_x 2.py` and anything under a task's test-src changes the packed
+# archive, so they must never be committed.
+* [0-9].*
+* [0-9]/
+* [0-9]
+
+# Rust submissions carry the crate build directory and reach 226 MB, past the hosting file limit.
+# They hold the solver's source, so keifu's scores cannot be rebuilt from a clone; REPORT.md says so.
+artifacts/rollouts/*/trial-*/trasta298__keifu.*/submission.tar.gz

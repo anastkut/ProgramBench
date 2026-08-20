@@ -1,0 +1,28 @@
+{
+  "task_id": "sqlite__sqldiff.839433d",
+  "branch": "0194fb610d4c",
+  "n_before": 215,
+  "n_pruned": 0,
+  "n_after": 215,
+  "worst_score_before_prune": 0.0,
+  "candidates": {
+    "noop": {
+      "score": 0.0,
+      "n_tests": 215,
+      "error_code": null,
+      "passed": []
+    },
+    "argument-echo": {
+      "score": 0.0,
+      "n_tests": 215,
+      "error_code": null,
+      "passed": []
+    },
+    "help-only": {
+      "score": 0.0,
+      "n_tests": 215,
+      "error_code": null,
+      "passed": []
+    }
+  }
+}

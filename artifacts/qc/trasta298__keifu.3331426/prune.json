@@ -1,0 +1,28 @@
+{
+  "task_id": "trasta298__keifu.3331426",
+  "branch": "28a62b9c1768",
+  "n_before": 253,
+  "n_pruned": 0,
+  "n_after": 253,
+  "worst_score_before_prune": 0.0,
+  "candidates": {
+    "noop": {
+      "score": 0.0,
+      "n_tests": 253,
+      "error_code": null,
+      "passed": []
+    },
+    "argument-echo": {
+      "score": 0.0,
+      "n_tests": 253,
+      "error_code": null,
+      "passed": []
+    },
+    "help-only": {
+      "score": 0.0,
+      "n_tests": 253,
+      "error_code": null,
+      "passed": []
+    }
+  }
+}

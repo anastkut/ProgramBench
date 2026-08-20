@@ -1,0 +1,32 @@
+importance,family_id,family_description,gemini_gemini-3-flash-preview-native.model,gemini_gemini-3-flash-preview-native.runs_dir,gemini_gemini-3-flash-preview-native.n_trials,gemini_gemini-3-flash-preview-native.step_limit,gemini_gemini-3-flash-preview-native.mean_pass_rate_pct,gemini_gemini-3-flash-preview-native.worst_pass_rate_pct,gemini_gemini-3-flash-preview-native.best_pass_rate_pct,gemini_gemini-3-flash-preview-native.trial_spread_pp
+core,binary-data,Compress and decompress binary data (non-text files),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,28.3,8.3,83.3,75.0
+core,compress-basic,Compress a file using default settings (level 1),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,71.2,56.2,81.2,25.0
+core,decompress-basic,Decompress a BriefLZ compressed file,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,32.0,0.0,60.0,60.0
+core,empty-file,Handle empty input files (0 bytes),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,66.7,66.7,66.7,0.0
+core,file-format-header,Write BriefLZ file format header with signature and metadata,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,66.7,66.7,66.7,0.0
+core,file-format-sizes,Store compressed and original sizes in file header,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,100.0,100.0,100.0,0.0
+core,file-format-version,Include format version in compressed file header,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,86.7,66.7,100.0,33.3
+core,highly-compressible,Achieve high compression ratios on repetitive data,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,17.1,0.0,42.9,42.9
+core,lossless-compression,Perform lossless compression preserving all data,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,22.2,0.0,88.9,88.9
+core,medium-files,Handle files of moderate size (several kilobytes),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,13.3,0.0,66.7,66.7
+core,multi-block-compression,Process large files in multiple blocks based on block size,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,3.3,0.0,16.7,16.7
+core,round-trip,Decompress produces exact original data,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,31.8,0.0,100.0,100.0
+core,single-byte,Compress and decompress single-byte files,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,60.0,14.3,85.7,71.4
+core,text-data,Compress and decompress text files with newlines,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,25.0,0.0,87.5,87.5
+variant,block-size-numeric,Set block size with numeric value in bytes,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,3.3,0.0,16.7,16.7
+variant,block-size-suffix-g,Set block size with g suffix (gigabytes),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,6.7,0.0,16.7,16.7
+variant,block-size-suffix-k,Set block size with k suffix (kilobytes),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,3.3,0.0,16.7,16.7
+variant,block-size-suffix-m,Set block size with m suffix (megabytes),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,10.0,0.0,33.3,33.3
+variant,checksum-compress,Include CRC32 checksums in compressed output,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,45.0,25.0,50.0,25.0
+variant,checksum-decompress,Verify CRC32 checksums when decompressing,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,17.1,0.0,57.1,57.1
+variant,combine-options,"Support combining multiple options (compression level, checksum, block size, verbose)",gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,28.3,0.0,41.7,41.7
+variant,compress-level-1,Compress with level 1 (faster compression),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,17.1,0.0,71.4,71.4
+variant,compress-level-9,Compress with level 9 (better compression),gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,25.7,0.0,57.1,57.1
+variant,compress-levels-2-8,Compress with intermediate levels 2-8,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,24.0,0.0,100.0,100.0
+variant,compress-optimal,Compress with optimal but very slow compression,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,30.0,0.0,62.5,62.5
+variant,safe-depack,Use safe depacker for decompression with bounds checking,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,20.0,0.0,37.5,37.5
+variant,verbose-mode,"Display compression statistics (input size, output size, ratio, time)",gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,0.0,0.0,0.0,0.0
+cli,error-missing-file,Report error when input file does not exist,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,0.0,0.0,0.0,0.0
+cli,error-too-few-args,Report error when insufficient arguments provided,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,0.0,0.0,0.0,0.0
+cli,help-message,Display usage help message,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,80.0,0.0,100.0,100.0
+cli,version-info,Display version and copyright information,gemini/gemini-3-flash-preview,gemini_gemini-3-flash-preview-native,5,250,80.0,0.0,100.0,100.0

@@ -1,0 +1,1775 @@
+{
+  "test_results": [
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_all_rows",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_from_middle",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_single_row",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_with_integer_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_delete_diff.test_delete_with_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_single_row",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_integers",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_insert_diff.test_insert_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_from_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_integer_value",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_single_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_to_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_basic_update_diff.test_update_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_empty",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_long_data",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_with_text_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_blob_with_zero_bytes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_insert_blob_hex_notation",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_blob_data_handling.test_update_blob_hex_notation",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_three_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_composite_pk_with_text_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_delete_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_insert_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_composite_primary_key.test_update_with_composite_pk",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_database_to_database_with_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_database_to_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_table_to_populated_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_multiple_rows",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_empty_to_populated.test_empty_to_populated_without_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_both_databases_not_found",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_error_message_includes_filename",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_first_database_not_found",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_file_not_found.test_second_database_not_found",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_missing_args_with_options",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_no_arguments",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_missing_args.test_one_argument",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_short_help_flag_unknown",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_long_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_option_before_databases",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_option_with_equals",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_unknown_short_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_error_unknown_option.test_version_flag_unknown",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_creates_binary_file",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_error_with_invalid_path",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_overwrites_existing_file",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_changeset.test_changeset_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_adds_so_extension",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_long_form_nonexistent",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_multiple_libraries",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_short_form_nonexistent",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_with_so_extension",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_lib.test_lib_flag_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_uses_schema_defined_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_vs_default_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_composite_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_delete",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_insert",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_integer_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_quoted_column_names",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_primarykey.test_primarykey_with_without_rowid_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_creates_rbu_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_delete_operation",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_insert_operation",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_update_operation",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_rbu.test_rbu_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_ignores_data_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_multiple_schema_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_alter_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_create_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_shows_drop_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_with_data_and_schema_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_schema_only.test_schema_flag_with_identical_schemas",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_delete",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_insert",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_summary.test_summary_with_update",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_combined_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_filters_different_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_filters_to_single_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_table.test_table_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_combined_with_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_multiple_statements",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_no_differences",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_with_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_transaction.test_transaction_wraps_output_in_begin_commit",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_flag_accepted",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_regular_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_flag_vtab.test_vtab_with_summary",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_changeset_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_complete_output",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_description",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_exit_code",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_lib_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_no_stderr",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_options_header",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_primarykey_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_rbu_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_reference_url",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_schema_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_summary_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_table_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_transaction_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_usage_line",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_help_output.test_help_flag_vtab_option",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_empty_output",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_null_values",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_databases_with_without_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_identical_databases.test_identical_empty_databases",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_delete",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_insert",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_update",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_null_update",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_quotes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_different_operations",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_mixed_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_dropped_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_new_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_multiple_tables_diff.test_multiple_tables_without_rowid_and_regular",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_insert_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_multiple_null_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_null_in_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_null_in_real_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_from_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_multiple_columns_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_null_value_handling.test_update_to_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_delete_uses_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_insert_includes_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_multiple_updates",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_with_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_rowid_with_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_rowid_implicit_pk.test_update_uses_rowid",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_blob_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_with_existing_data",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_column_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_integer_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_alter_column.test_alter_add_single_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_index_with_where_clause",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_multi_column_index",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_multiple_indexes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_single_column_index",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_index.test_create_unique_index",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_empty",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_first_database",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_multiple_columns",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_simple",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_with_data",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_create_table.test_create_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_all_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_and_create_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_empty",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_simple",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_with_blob",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_with_data",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_schema_drop_table.test_drop_table_without_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_backslash_in_string",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_double_quote_in_string",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_empty_string",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_multiple_single_quotes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_single_quote_doubled",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_unicode_characters",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_special_char_quoting.test_update_with_single_quote",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_empty_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_multiple_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_no_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_deletes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_inserts",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_mixed_operations",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_format.test_summary_with_no_tables",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_multiple_tables_missing",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_only_missing_table",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_table_missing_from_first_database",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_summary_missing_table.test_table_missing_from_second_database",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_composite_primary_key",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_delete",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_insert",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_multiple_changes",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_update_single_column",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    },
+    {
+      "name": "eval.tests.test_without_rowid_tables.test_without_rowid_update_with_null",
+      "branch": "0194fb610d4c",
+      "status": "not_run",
+      "extra": {
+        "error_code": "compile_failed"
+      }
+    }
+  ],
+  "error_code": "compile_failed",
+  "error_details": "/usr/bin/chmod: cannot access './compile.sh': No such file or directory",
+  "log": [
+    {
+      "step": "wipe_workspace",
+      "command": "rm -rf /workspace/* /workspace/.[!.]*",
+      "wall_time": 0.11977462517097592,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "remove_hashed_files",
+      "command": "find /workspace -type f -exec sha256sum {} + 2>/dev/null | grep -E \"^(a0a17fd7d3578e7439b156d9d64d867b98ebfa460ef20db0a9770bb12e9b72ee)  \" | cut -c67- | xargs -I% rm -fv %",
+      "wall_time": 0.11970299994572997,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clear_stale_executable",
+      "command": "rm -f ./executable",
+      "wall_time": 0.08651191694661975,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "seed_git",
+      "command": "if [ ! -d .git ]; then GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c init.defaultBranch=gold init -q && git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false add -A && GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false commit -q --allow-empty -m gold; fi",
+      "wall_time": 0.19922950002364814,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "compile",
+      "command": "chmod +x ./compile.sh && ./compile.sh",
+      "wall_time": 0.09250524989329278,
+      "output": "/usr/bin/chmod: cannot access './compile.sh': No such file or directory\n",
+      "returncode": 1,
+      "exception_info": ""
+    }
+  ],
+  "solution_branch": "submission",
+  "test_branches": [
+    "0194fb610d4c"
+  ],
+  "test_branch_errors": {},
+  "executable_hash": null,
+  "warnings": []
+}

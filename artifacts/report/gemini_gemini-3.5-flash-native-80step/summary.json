@@ -1,0 +1,911 @@
+{
+  "model": "gemini/gemini-3.5-flash",
+  "runs_dir": "gemini_gemini-3.5-flash-native-80step",
+  "report_dir": "artifacts/report/gemini_gemini-3.5-flash-native-80step",
+  "tasks": {
+    "sqlite__sqldiff.839433d": {
+      "n_tests": 215,
+      "n_families": 32,
+      "n_trials": 5,
+      "step_limits": [],
+      "mean_accuracy": 0.106,
+      "per_trial": {
+        "trial-1": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "failure": 0,
+          "not_run": 215,
+          "other": 0,
+          "exit_status": null,
+          "instance_cost_usd": null,
+          "api_calls": null,
+          "step_limit": null
+        },
+        "trial-2": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "failure": 0,
+          "not_run": 215,
+          "other": 0,
+          "exit_status": null,
+          "instance_cost_usd": null,
+          "api_calls": null,
+          "step_limit": null
+        },
+        "trial-3": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "failure": 215,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": null,
+          "instance_cost_usd": null,
+          "api_calls": null,
+          "step_limit": null
+        },
+        "trial-4": {
+          "accuracy": 0.5302,
+          "passed": 114,
+          "failure": 101,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": null,
+          "instance_cost_usd": null,
+          "api_calls": null,
+          "step_limit": null
+        },
+        "trial-5": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "failure": 0,
+          "not_run": 215,
+          "other": 0,
+          "exit_status": null,
+          "instance_cost_usd": null,
+          "api_calls": null,
+          "step_limit": null
+        }
+      },
+      "failed_by_every_trial": [
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_all_rows",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_from_middle",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_multiple_rows",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_multiple_tables",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_single_row",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_delete_diff.test_delete_with_integer_key",
+          "family": "basic-delete-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_multiple_columns",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_multiple_rows",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_single_row",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_with_blob",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_with_empty_string",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_with_integers",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_with_null",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_insert_diff.test_insert_with_quotes",
+          "family": "basic-insert-diff",
+          "evidence": [
+            "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_from_null",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_integer_value",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_multiple_columns",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_multiple_rows",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_single_column",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_to_empty_string",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_to_null",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_with_blob",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_basic_update_diff.test_update_with_quotes",
+          "family": "basic-update-diff",
+          "evidence": [
+            "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_blob_empty",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_blob_long_data",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_blob_update_to_null",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_blob_with_text_column",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_blob_with_zero_bytes",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_insert_blob_hex_notation",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_blob_data_handling.test_update_blob_hex_notation",
+          "family": "blob-data-handling",
+          "evidence": [
+            "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+          ]
+        },
+        {
+          "test": "eval.tests.test_empty_to_populated.test_empty_table_to_populated_table",
+          "family": "empty-to-populated",
+          "evidence": [
+            "probe: create empty db and populated db; run sqldiff; outputs CREATE TABLE followed by all INSERT statements"
+          ]
+        },
+        {
+          "test": "eval.tests.test_empty_to_populated.test_empty_to_populated_multiple_rows",
+          "family": "empty-to-populated",
+          "evidence": [
+            "probe: create empty db and populated db; run sqldiff; outputs CREATE TABLE followed by all INSERT statements"
+          ]
+        },
+        {
+          "test": "eval.tests.test_empty_to_populated.test_empty_to_populated_with_null",
+          "family": "empty-to-populated",
+          "evidence": [
+            "probe: create empty db and populated db; run sqldiff; outputs CREATE TABLE followed by all INSERT statements"
+          ]
+        },
+        {
+          "test": "eval.tests.test_identical_databases.test_identical_databases_empty_output",
+          "family": "identical-databases",
+          "evidence": [
+            "probe: run sqldiff db1.db db1.db; outputs nothing to stdout"
+          ]
+        },
+        {
+          "test": "eval.tests.test_identical_databases.test_identical_databases_with_multiple_tables",
+          "family": "identical-databases",
+          "evidence": [
+            "probe: run sqldiff db1.db db1.db; outputs nothing to stdout"
+          ]
+        },
+        {
+          "test": "eval.tests.test_identical_databases.test_identical_databases_with_null_values",
+          "family": "identical-databases",
+          "evidence": [
+            "probe: run sqldiff db1.db db1.db; outputs nothing to stdout"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_delete",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_insert",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_columns",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_updates",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_update",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_null_update",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_integer_primary_key.test_integer_primary_key_with_quotes",
+          "family": "integer-primary-key",
+          "evidence": [
+            "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multiple_tables_diff.test_multiple_tables_mixed_changes",
+          "family": "multiple-tables-diff",
+          "evidence": [
+            "probe: create databases with multiple tables having different changes; run sqldiff; outputs statements for all affected tables"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multiple_tables_diff.test_multiple_tables_with_changes",
+          "family": "multiple-tables-diff",
+          "evidence": [
+            "probe: create databases with multiple tables having different changes; run sqldiff; outputs statements for all affected tables"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multiple_tables_diff.test_multiple_tables_without_rowid_and_regular",
+          "family": "multiple-tables-diff",
+          "evidence": [
+            "probe: create databases with multiple tables having different changes; run sqldiff; outputs statements for all affected tables"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_insert_with_null",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_multiple_null_columns",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_null_in_integer_column",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_null_in_real_column",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_update_from_null",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_update_multiple_columns_with_null",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_null_value_handling.test_update_to_null",
+          "family": "null-value-handling",
+          "evidence": [
+            "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_alter_column.test_alter_add_blob_column",
+          "family": "schema-alter-column",
+          "evidence": [
+            "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_alter_column.test_alter_add_column_with_existing_data",
+          "family": "schema-alter-column",
+          "evidence": [
+            "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_alter_column.test_alter_add_integer_column",
+          "family": "schema-alter-column",
+          "evidence": [
+            "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_alter_column.test_alter_add_multiple_columns",
+          "family": "schema-alter-column",
+          "evidence": [
+            "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_alter_column.test_alter_add_single_column",
+          "family": "schema-alter-column",
+          "evidence": [
+            "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_index.test_create_index_with_where_clause",
+          "family": "schema-create-index",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_index.test_create_multi_column_index",
+          "family": "schema-create-index",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_index.test_create_multiple_indexes",
+          "family": "schema-create-index",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_index.test_create_single_column_index",
+          "family": "schema-create-index",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_index.test_create_unique_index",
+          "family": "schema-create-index",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+          ]
+        },
+        {
+          "test": "eval.tests.test_schema_create_table.test_create_table_without_primary_key",
+          "family": "schema-create-table",
+          "evidence": [
+            "probe: create db1 with users table; create db2 with users and posts tables; run sqldiff; outputs CREATE TABLE posts(...); followed by INSERT statements"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_backslash_in_string",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_double_quote_in_string",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_empty_string",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_multiple_single_quotes",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_single_quote_doubled",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_unicode_characters",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_special_char_quoting.test_update_with_single_quote",
+          "family": "special-char-quoting",
+          "evidence": [
+            "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_changeset.test_changeset_creates_binary_file",
+          "family": "flag-changeset",
+          "evidence": [
+            "--help: --changeset FILE      Write a CHANGESET into FILE"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_changeset.test_changeset_with_deletes",
+          "family": "flag-changeset",
+          "evidence": [
+            "--help: --changeset FILE      Write a CHANGESET into FILE"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_changeset.test_changeset_with_multiple_tables",
+          "family": "flag-changeset",
+          "evidence": [
+            "--help: --changeset FILE      Write a CHANGESET into FILE"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_changeset.test_changeset_with_no_differences",
+          "family": "flag-changeset",
+          "evidence": [
+            "--help: --changeset FILE      Write a CHANGESET into FILE"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_changeset.test_changeset_with_updates",
+          "family": "flag-changeset",
+          "evidence": [
+            "--help: --changeset FILE      Write a CHANGESET into FILE"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_adds_so_extension",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_long_form_nonexistent",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_multiple_libraries",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_short_form_nonexistent",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_with_so_extension",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_lib.test_lib_flag_with_summary",
+          "family": "flag-lib",
+          "evidence": [
+            "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_rbu.test_rbu_creates_rbu_tables",
+          "family": "flag-rbu",
+          "evidence": [
+            "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_rbu.test_rbu_delete_operation",
+          "family": "flag-rbu",
+          "evidence": [
+            "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_rbu.test_rbu_insert_operation",
+          "family": "flag-rbu",
+          "evidence": [
+            "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_rbu.test_rbu_mixed_operations",
+          "family": "flag-rbu",
+          "evidence": [
+            "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_rbu.test_rbu_update_operation",
+          "family": "flag-rbu",
+          "evidence": [
+            "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_schema_only.test_schema_flag_ignores_data_changes",
+          "family": "flag-schema-only",
+          "evidence": [
+            "--help: --schema              Show only differences in the schema"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_table.test_table_filters_different_table",
+          "family": "flag-table",
+          "evidence": [
+            "--help: --table TAB           Show only differences in table TAB"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_table.test_table_filters_to_single_table",
+          "family": "flag-table",
+          "evidence": [
+            "--help: --table TAB           Show only differences in table TAB"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_table.test_table_with_deletes",
+          "family": "flag-table",
+          "evidence": [
+            "--help: --table TAB           Show only differences in table TAB"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_table.test_table_with_updates",
+          "family": "flag-table",
+          "evidence": [
+            "--help: --table TAB           Show only differences in table TAB"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_combined_with_table",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_with_deletes",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_with_multiple_statements",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_with_multiple_tables",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_with_updates",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_transaction.test_transaction_wraps_output_in_begin_commit",
+          "family": "flag-transaction",
+          "evidence": [
+            "--help: --transaction         Show SQL output inside a transaction"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_vtab.test_vtab_flag_accepted",
+          "family": "flag-vtab",
+          "evidence": [
+            "--help: --vtab                Handle fts3, fts4, fts5 and rtree tables"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_vtab.test_vtab_with_multiple_tables",
+          "family": "flag-vtab",
+          "evidence": [
+            "--help: --vtab                Handle fts3, fts4, fts5 and rtree tables"
+          ]
+        },
+        {
+          "test": "eval.tests.test_flag_vtab.test_vtab_with_regular_tables",
+          "family": "flag-vtab",
+          "evidence": [
+            "--help: --vtab                Handle fts3, fts4, fts5 and rtree tables"
+          ]
+        }
+      ],
+      "never_executed_in_any_trial": [],
+      "families_scored": {
+        "basic-delete-diff": [
+          1,
+          7
+        ],
+        "basic-insert-diff": [
+          1,
+          9
+        ],
+        "basic-update-diff": [
+          0,
+          9
+        ],
+        "blob-data-handling": [
+          0,
+          7
+        ],
+        "composite-primary-key": [
+          6,
+          6
+        ],
+        "empty-to-populated": [
+          3,
+          6
+        ],
+        "identical-databases": [
+          2,
+          5
+        ],
+        "integer-primary-key": [
+          0,
+          7
+        ],
+        "multiple-tables-diff": [
+          3,
+          6
+        ],
+        "null-value-handling": [
+          0,
+          7
+        ],
+        "rowid-implicit-pk": [
+          6,
+          6
+        ],
+        "schema-alter-column": [
+          2,
+          7
+        ],
+        "schema-create-index": [
+          0,
+          5
+        ],
+        "schema-create-table": [
+          7,
+          8
+        ],
+        "schema-drop-table": [
+          8,
+          8
+        ],
+        "special-char-quoting": [
+          0,
+          7
+        ],
+        "without-rowid-tables": [
+          6,
+          6
+        ],
+        "flag-changeset": [
+          2,
+          7
+        ],
+        "flag-lib": [
+          0,
+          6
+        ],
+        "flag-primarykey": [
+          8,
+          8
+        ],
+        "flag-rbu": [
+          2,
+          7
+        ],
+        "flag-schema-only": [
+          6,
+          7
+        ],
+        "flag-summary": [
+          7,
+          7
+        ],
+        "flag-table": [
+          1,
+          5
+        ],
+        "flag-transaction": [
+          1,
+          7
+        ],
+        "flag-vtab": [
+          1,
+          4
+        ],
+        "summary-format": [
+          8,
+          8
+        ],
+        "summary-missing-table": [
+          4,
+          4
+        ],
+        "error-file-not-found": [
+          4,
+          4
+        ],
+        "error-missing-args": [
+          3,
+          3
+        ],
+        "error-unknown-option": [
+          6,
+          6
+        ],
+        "help-output": [
+          16,
+          16
+        ]
+      }
+    }
+  }
+}

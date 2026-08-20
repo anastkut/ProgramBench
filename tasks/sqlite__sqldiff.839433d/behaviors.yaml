@@ -1,0 +1,442 @@
+behaviors:
+- id: basic-insert-diff
+  description: Detect and output INSERT statements for rows present in DB2 but not
+    in DB1
+  importance: core
+  evidence:
+  - 'probe: create db1 with table users(id, name) containing (1,''Alice''), (2,''Bob'');
+    create db2 with same schema plus (3,''Charlie''); run sqldiff db1.db db2.db; outputs
+    INSERT INTO users(id,name) VALUES(3,''Charlie'');'
+  tests:
+  - eval.tests.test_basic_insert_diff.test_insert_multiple_columns
+  - eval.tests.test_basic_insert_diff.test_insert_multiple_rows
+  - eval.tests.test_basic_insert_diff.test_insert_single_row
+  - eval.tests.test_basic_insert_diff.test_insert_table_without_primary_key
+  - eval.tests.test_basic_insert_diff.test_insert_with_blob
+  - eval.tests.test_basic_insert_diff.test_insert_with_empty_string
+  - eval.tests.test_basic_insert_diff.test_insert_with_integers
+  - eval.tests.test_basic_insert_diff.test_insert_with_null
+  - eval.tests.test_basic_insert_diff.test_insert_with_quotes
+- id: basic-update-diff
+  description: Detect and output UPDATE statements for rows with different values
+    between databases
+  importance: core
+  evidence:
+  - 'probe: create db1 with users(1,''Alice''), (2,''Bob''); create db2 with users(1,''Alice
+    Modified''), (2,''Bob''); run sqldiff; outputs UPDATE users SET name=''Alice Modified''
+    WHERE id=1;'
+  tests:
+  - eval.tests.test_basic_update_diff.test_update_from_null
+  - eval.tests.test_basic_update_diff.test_update_integer_value
+  - eval.tests.test_basic_update_diff.test_update_multiple_columns
+  - eval.tests.test_basic_update_diff.test_update_multiple_rows
+  - eval.tests.test_basic_update_diff.test_update_single_column
+  - eval.tests.test_basic_update_diff.test_update_to_empty_string
+  - eval.tests.test_basic_update_diff.test_update_to_null
+  - eval.tests.test_basic_update_diff.test_update_with_blob
+  - eval.tests.test_basic_update_diff.test_update_with_quotes
+- id: basic-delete-diff
+  description: Detect and output DELETE statements for rows present in DB1 but not
+    in DB2
+  importance: core
+  evidence:
+  - 'probe: create db1 with users(1,''Alice''), (2,''Bob''); create db2 with users(1,''Alice'');
+    run sqldiff; outputs DELETE FROM users WHERE id=2;'
+  tests:
+  - eval.tests.test_basic_delete_diff.test_delete_all_rows
+  - eval.tests.test_basic_delete_diff.test_delete_from_middle
+  - eval.tests.test_basic_delete_diff.test_delete_multiple_rows
+  - eval.tests.test_basic_delete_diff.test_delete_multiple_tables
+  - eval.tests.test_basic_delete_diff.test_delete_single_row
+  - eval.tests.test_basic_delete_diff.test_delete_with_integer_key
+  - eval.tests.test_basic_delete_diff.test_delete_with_rowid
+- id: schema-alter-column
+  description: Detect schema differences and output ALTER TABLE ADD COLUMN statements
+  importance: core
+  evidence:
+  - 'probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT);
+    create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE
+    users ADD COLUMN email; plus UPDATE statements for existing rows'
+  tests:
+  - eval.tests.test_schema_alter_column.test_alter_add_blob_column
+  - eval.tests.test_schema_alter_column.test_alter_add_column_empty_table
+  - eval.tests.test_schema_alter_column.test_alter_add_column_with_existing_data
+  - eval.tests.test_schema_alter_column.test_alter_add_column_with_null
+  - eval.tests.test_schema_alter_column.test_alter_add_integer_column
+  - eval.tests.test_schema_alter_column.test_alter_add_multiple_columns
+  - eval.tests.test_schema_alter_column.test_alter_add_single_column
+- id: schema-create-table
+  description: Output CREATE TABLE statements for tables in DB2 not present in DB1
+  importance: core
+  evidence:
+  - 'probe: create db1 with users table; create db2 with users and posts tables; run
+    sqldiff; outputs CREATE TABLE posts(...); followed by INSERT statements'
+  tests:
+  - eval.tests.test_schema_create_table.test_create_multiple_tables
+  - eval.tests.test_schema_create_table.test_create_table_empty
+  - eval.tests.test_schema_create_table.test_create_table_first_database
+  - eval.tests.test_schema_create_table.test_create_table_multiple_columns
+  - eval.tests.test_schema_create_table.test_create_table_simple
+  - eval.tests.test_schema_create_table.test_create_table_with_blob
+  - eval.tests.test_schema_create_table.test_create_table_with_data
+  - eval.tests.test_schema_create_table.test_create_table_without_primary_key
+- id: schema-drop-table
+  description: Output DROP TABLE statements for tables in DB1 not present in DB2
+  importance: core
+  evidence:
+  - 'probe: create db1 with users and temp_data tables; create db2 with only users;
+    run sqldiff; outputs DROP TABLE temp_data;'
+  tests:
+  - eval.tests.test_schema_drop_table.test_drop_all_tables
+  - eval.tests.test_schema_drop_table.test_drop_and_create_tables
+  - eval.tests.test_schema_drop_table.test_drop_multiple_tables
+  - eval.tests.test_schema_drop_table.test_drop_table_empty
+  - eval.tests.test_schema_drop_table.test_drop_table_simple
+  - eval.tests.test_schema_drop_table.test_drop_table_with_blob
+  - eval.tests.test_schema_drop_table.test_drop_table_with_data
+  - eval.tests.test_schema_drop_table.test_drop_table_without_primary_key
+- id: schema-create-index
+  description: Output CREATE INDEX statements for indexes in DB2 not present in DB1
+  importance: core
+  evidence:
+  - 'probe: create db1 with users table; create db2 with users table and CREATE INDEX
+    idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);'
+  tests:
+  - eval.tests.test_schema_create_index.test_create_index_with_where_clause
+  - eval.tests.test_schema_create_index.test_create_multi_column_index
+  - eval.tests.test_schema_create_index.test_create_multiple_indexes
+  - eval.tests.test_schema_create_index.test_create_single_column_index
+  - eval.tests.test_schema_create_index.test_create_unique_index
+- id: composite-primary-key
+  description: Handle tables with composite primary keys using all key columns in
+    WHERE clauses
+  importance: core
+  evidence:
+  - 'probe: create WITHOUT ROWID table with PRIMARY KEY(customer_id, order_id); modify
+    data; run sqldiff; outputs WHERE customer_id=X AND order_id=Y'
+  tests:
+  - eval.tests.test_composite_primary_key.test_composite_pk_multiple_updates
+  - eval.tests.test_composite_primary_key.test_composite_pk_three_columns
+  - eval.tests.test_composite_primary_key.test_composite_pk_with_text_columns
+  - eval.tests.test_composite_primary_key.test_delete_with_composite_pk
+  - eval.tests.test_composite_primary_key.test_insert_with_composite_pk
+  - eval.tests.test_composite_primary_key.test_update_with_composite_pk
+- id: rowid-implicit-pk
+  description: Use rowid as primary key for tables without explicit PRIMARY KEY
+  importance: core
+  evidence:
+  - 'probe: create table logs(timestamp TEXT, message TEXT) with no PK; modify a row;
+    run sqldiff; outputs UPDATE logs SET ... WHERE rowid=N;'
+  tests:
+  - eval.tests.test_rowid_implicit_pk.test_delete_uses_rowid
+  - eval.tests.test_rowid_implicit_pk.test_insert_includes_rowid
+  - eval.tests.test_rowid_implicit_pk.test_rowid_multiple_updates
+  - eval.tests.test_rowid_implicit_pk.test_rowid_with_integer_column
+  - eval.tests.test_rowid_implicit_pk.test_rowid_with_multiple_columns
+  - eval.tests.test_rowid_implicit_pk.test_update_uses_rowid
+- id: null-value-handling
+  description: Correctly handle NULL values in UPDATE and INSERT statements
+  importance: core
+  evidence:
+  - 'probe: create db with users(2,''Bob''); modify to users(2,NULL); run sqldiff;
+    outputs UPDATE users SET name=NULL WHERE id=2;'
+  tests:
+  - eval.tests.test_null_value_handling.test_insert_with_null
+  - eval.tests.test_null_value_handling.test_multiple_null_columns
+  - eval.tests.test_null_value_handling.test_null_in_integer_column
+  - eval.tests.test_null_value_handling.test_null_in_real_column
+  - eval.tests.test_null_value_handling.test_update_from_null
+  - eval.tests.test_null_value_handling.test_update_multiple_columns_with_null
+  - eval.tests.test_null_value_handling.test_update_to_null
+- id: blob-data-handling
+  description: Output BLOB data using x'hexadecimal' notation
+  importance: core
+  evidence:
+  - 'probe: create table with BLOB column containing binary data; run sqldiff; outputs
+    INSERT INTO files(id,data) VALUES(2,x''fffefd'');'
+  tests:
+  - eval.tests.test_blob_data_handling.test_blob_empty
+  - eval.tests.test_blob_data_handling.test_blob_long_data
+  - eval.tests.test_blob_data_handling.test_blob_update_to_null
+  - eval.tests.test_blob_data_handling.test_blob_with_text_column
+  - eval.tests.test_blob_data_handling.test_blob_with_zero_bytes
+  - eval.tests.test_blob_data_handling.test_insert_blob_hex_notation
+  - eval.tests.test_blob_data_handling.test_update_blob_hex_notation
+- id: special-char-quoting
+  description: Properly quote special characters in string literals (single quotes
+    doubled)
+  importance: core
+  evidence:
+  - 'probe: create db with name="Bob''s"; run sqldiff; outputs ''Bob''''s'' with doubled
+    single quote'
+  tests:
+  - eval.tests.test_special_char_quoting.test_backslash_in_string
+  - eval.tests.test_special_char_quoting.test_double_quote_in_string
+  - eval.tests.test_special_char_quoting.test_empty_string
+  - eval.tests.test_special_char_quoting.test_multiple_single_quotes
+  - eval.tests.test_special_char_quoting.test_single_quote_doubled
+  - eval.tests.test_special_char_quoting.test_unicode_characters
+  - eval.tests.test_special_char_quoting.test_update_with_single_quote
+- id: without-rowid-tables
+  description: Handle WITHOUT ROWID tables using schema-defined primary key
+  importance: core
+  evidence:
+  - 'probe: create table items(code TEXT PRIMARY KEY, value INTEGER) WITHOUT ROWID;
+    modify data; run sqldiff; outputs UPDATE items SET value=150 WHERE code=''A'';'
+  tests:
+  - eval.tests.test_without_rowid_tables.test_without_rowid_composite_primary_key
+  - eval.tests.test_without_rowid_tables.test_without_rowid_delete
+  - eval.tests.test_without_rowid_tables.test_without_rowid_insert
+  - eval.tests.test_without_rowid_tables.test_without_rowid_multiple_changes
+  - eval.tests.test_without_rowid_tables.test_without_rowid_update_single_column
+  - eval.tests.test_without_rowid_tables.test_without_rowid_update_with_null
+- id: identical-databases
+  description: Output nothing (empty) when databases are identical
+  importance: core
+  evidence:
+  - 'probe: run sqldiff db1.db db1.db; outputs nothing to stdout'
+  tests:
+  - eval.tests.test_identical_databases.test_identical_databases_empty_output
+  - eval.tests.test_identical_databases.test_identical_databases_with_multiple_tables
+  - eval.tests.test_identical_databases.test_identical_databases_with_null_values
+  - eval.tests.test_identical_databases.test_identical_databases_with_without_rowid
+  - eval.tests.test_identical_databases.test_identical_empty_databases
+- id: empty-to-populated
+  description: Generate complete CREATE TABLE and INSERT statements when comparing
+    empty database to populated one
+  importance: core
+  evidence:
+  - 'probe: create empty db and populated db; run sqldiff; outputs CREATE TABLE followed
+    by all INSERT statements'
+  tests:
+  - eval.tests.test_empty_to_populated.test_empty_database_to_database_with_table
+  - eval.tests.test_empty_to_populated.test_empty_database_to_multiple_tables
+  - eval.tests.test_empty_to_populated.test_empty_table_to_populated_table
+  - eval.tests.test_empty_to_populated.test_empty_to_populated_multiple_rows
+  - eval.tests.test_empty_to_populated.test_empty_to_populated_with_null
+  - eval.tests.test_empty_to_populated.test_empty_to_populated_without_rowid
+- id: multiple-tables-diff
+  description: Process and output differences for all tables in both databases
+  importance: core
+  evidence:
+  - 'probe: create databases with multiple tables having different changes; run sqldiff;
+    outputs statements for all affected tables'
+  tests:
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_different_operations
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_mixed_changes
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_with_changes
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_with_dropped_table
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_with_new_table
+  - eval.tests.test_multiple_tables_diff.test_multiple_tables_without_rowid_and_regular
+- id: integer-primary-key
+  description: Handle INTEGER PRIMARY KEY columns correctly in WHERE clauses
+  importance: core
+  evidence:
+  - 'probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs
+    WHERE id=N using the primary key'
+  tests:
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_delete
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_insert
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_columns
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_multiple_updates
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_update
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_with_null_update
+  - eval.tests.test_integer_primary_key.test_integer_primary_key_with_quotes
+- id: flag-schema-only
+  description: With --schema flag, show only schema differences (no data changes)
+  importance: variant
+  evidence:
+  - '--help: --schema              Show only differences in the schema'
+  tests:
+  - eval.tests.test_flag_schema_only.test_schema_flag_ignores_data_changes
+  - eval.tests.test_flag_schema_only.test_schema_flag_multiple_schema_changes
+  - eval.tests.test_flag_schema_only.test_schema_flag_shows_alter_table
+  - eval.tests.test_flag_schema_only.test_schema_flag_shows_create_table
+  - eval.tests.test_flag_schema_only.test_schema_flag_shows_drop_table
+  - eval.tests.test_flag_schema_only.test_schema_flag_with_data_and_schema_changes
+  - eval.tests.test_flag_schema_only.test_schema_flag_with_identical_schemas
+- id: flag-summary
+  description: With --summary flag, show summary statistics instead of SQL statements
+  importance: variant
+  evidence:
+  - '--help: --summary             Show only a summary of the differences'
+  tests:
+  - eval.tests.test_flag_summary.test_summary_with_delete
+  - eval.tests.test_flag_summary.test_summary_with_empty_table
+  - eval.tests.test_flag_summary.test_summary_with_insert
+  - eval.tests.test_flag_summary.test_summary_with_mixed_operations
+  - eval.tests.test_flag_summary.test_summary_with_multiple_tables
+  - eval.tests.test_flag_summary.test_summary_with_no_differences
+  - eval.tests.test_flag_summary.test_summary_with_update
+- id: flag-table
+  description: With --table TAB flag, show differences only for specified table
+  importance: variant
+  evidence:
+  - '--help: --table TAB           Show only differences in table TAB'
+  tests:
+  - eval.tests.test_flag_table.test_table_combined_with_summary
+  - eval.tests.test_flag_table.test_table_filters_different_table
+  - eval.tests.test_flag_table.test_table_filters_to_single_table
+  - eval.tests.test_flag_table.test_table_with_deletes
+  - eval.tests.test_flag_table.test_table_with_updates
+- id: flag-transaction
+  description: With --transaction flag, wrap output SQL in BEGIN TRANSACTION/COMMIT
+  importance: variant
+  evidence:
+  - '--help: --transaction         Show SQL output inside a transaction'
+  tests:
+  - eval.tests.test_flag_transaction.test_transaction_combined_with_table
+  - eval.tests.test_flag_transaction.test_transaction_with_deletes
+  - eval.tests.test_flag_transaction.test_transaction_with_multiple_statements
+  - eval.tests.test_flag_transaction.test_transaction_with_multiple_tables
+  - eval.tests.test_flag_transaction.test_transaction_with_no_differences
+  - eval.tests.test_flag_transaction.test_transaction_with_updates
+  - eval.tests.test_flag_transaction.test_transaction_wraps_output_in_begin_commit
+- id: flag-changeset
+  description: With --changeset FILE flag, write binary changeset to specified file
+  importance: variant
+  evidence:
+  - '--help: --changeset FILE      Write a CHANGESET into FILE'
+  tests:
+  - eval.tests.test_flag_changeset.test_changeset_creates_binary_file
+  - eval.tests.test_flag_changeset.test_changeset_error_with_invalid_path
+  - eval.tests.test_flag_changeset.test_changeset_overwrites_existing_file
+  - eval.tests.test_flag_changeset.test_changeset_with_deletes
+  - eval.tests.test_flag_changeset.test_changeset_with_multiple_tables
+  - eval.tests.test_flag_changeset.test_changeset_with_no_differences
+  - eval.tests.test_flag_changeset.test_changeset_with_updates
+- id: flag-rbu
+  description: With --rbu flag, output SQL to create/populate RBU (Resumable Bulk
+    Update) tables
+  importance: variant
+  evidence:
+  - '--help: --rbu                 Output SQL to create/populate RBU table(s)'
+  tests:
+  - eval.tests.test_flag_rbu.test_rbu_creates_rbu_tables
+  - eval.tests.test_flag_rbu.test_rbu_delete_operation
+  - eval.tests.test_flag_rbu.test_rbu_insert_operation
+  - eval.tests.test_flag_rbu.test_rbu_mixed_operations
+  - eval.tests.test_flag_rbu.test_rbu_update_operation
+  - eval.tests.test_flag_rbu.test_rbu_with_multiple_tables
+  - eval.tests.test_flag_rbu.test_rbu_with_no_differences
+- id: flag-primarykey
+  description: With --primarykey flag, use schema-defined PRIMARY KEYs instead of
+    true primary key
+  importance: variant
+  evidence:
+  - '--help: --primarykey          Use schema-defined PRIMARY KEYs'
+  tests:
+  - eval.tests.test_flag_primarykey.test_primarykey_uses_schema_defined_key
+  - eval.tests.test_flag_primarykey.test_primarykey_vs_default_rowid
+  - eval.tests.test_flag_primarykey.test_primarykey_with_composite_key
+  - eval.tests.test_flag_primarykey.test_primarykey_with_delete
+  - eval.tests.test_flag_primarykey.test_primarykey_with_insert
+  - eval.tests.test_flag_primarykey.test_primarykey_with_integer_primary_key
+  - eval.tests.test_flag_primarykey.test_primarykey_with_quoted_column_names
+  - eval.tests.test_flag_primarykey.test_primarykey_with_without_rowid_table
+- id: flag-vtab
+  description: With --vtab flag, handle fts3, fts4, fts5 and rtree virtual tables
+  importance: variant
+  evidence:
+  - '--help: --vtab                Handle fts3, fts4, fts5 and rtree tables'
+  tests:
+  - eval.tests.test_flag_vtab.test_vtab_flag_accepted
+  - eval.tests.test_flag_vtab.test_vtab_with_multiple_tables
+  - eval.tests.test_flag_vtab.test_vtab_with_regular_tables
+  - eval.tests.test_flag_vtab.test_vtab_with_summary
+- id: flag-lib
+  description: With -L or --lib LIBRARY flag, load an SQLite extension library
+  importance: variant
+  evidence:
+  - '--help: -L|--lib LIBRARY      Load an SQLite extension library'
+  tests:
+  - eval.tests.test_flag_lib.test_lib_flag_adds_so_extension
+  - eval.tests.test_flag_lib.test_lib_flag_long_form_nonexistent
+  - eval.tests.test_flag_lib.test_lib_flag_multiple_libraries
+  - eval.tests.test_flag_lib.test_lib_flag_short_form_nonexistent
+  - eval.tests.test_flag_lib.test_lib_flag_with_so_extension
+  - eval.tests.test_flag_lib.test_lib_flag_with_summary
+- id: summary-format
+  description: 'Summary output shows table name with counts: changes, inserts, deletes,
+    unchanged'
+  importance: variant
+  evidence:
+  - 'probe: run sqldiff --summary db1.db db2.db; outputs ''users: 0 changes, 1 inserts,
+    0 deletes, 2 unchanged'''
+  tests:
+  - eval.tests.test_summary_format.test_summary_empty_table
+  - eval.tests.test_summary_format.test_summary_multiple_tables
+  - eval.tests.test_summary_format.test_summary_no_changes
+  - eval.tests.test_summary_format.test_summary_with_changes
+  - eval.tests.test_summary_format.test_summary_with_deletes
+  - eval.tests.test_summary_format.test_summary_with_inserts
+  - eval.tests.test_summary_format.test_summary_with_mixed_operations
+  - eval.tests.test_summary_format.test_summary_with_no_tables
+- id: summary-missing-table
+  description: Summary indicates when table is missing from first or second database
+  importance: variant
+  evidence:
+  - 'probe: run sqldiff --summary with table in only one db; outputs ''posts: missing
+    from first database'' or ''missing from second database'''
+  tests:
+  - eval.tests.test_summary_missing_table.test_multiple_tables_missing
+  - eval.tests.test_summary_missing_table.test_only_missing_table
+  - eval.tests.test_summary_missing_table.test_table_missing_from_first_database
+  - eval.tests.test_summary_missing_table.test_table_missing_from_second_database
+- id: error-missing-args
+  description: Exit with code 1 and error message when fewer than two database arguments
+    provided
+  importance: cli
+  evidence:
+  - 'probe: run sqldiff db1.db; outputs ''two database arguments required'' to stderr
+    and exits 1'
+  tests:
+  - eval.tests.test_error_missing_args.test_missing_args_with_options
+  - eval.tests.test_error_missing_args.test_no_arguments
+  - eval.tests.test_error_missing_args.test_one_argument
+- id: error-file-not-found
+  description: Exit with code 1 and error message when database file does not exist
+  importance: cli
+  evidence:
+  - 'probe: run sqldiff nonexistent.db db1.db; outputs ''cannot open database file
+    "nonexistent.db"'' to stderr and exits 1'
+  tests:
+  - eval.tests.test_error_file_not_found.test_both_databases_not_found
+  - eval.tests.test_error_file_not_found.test_error_message_includes_filename
+  - eval.tests.test_error_file_not_found.test_first_database_not_found
+  - eval.tests.test_error_file_not_found.test_second_database_not_found
+- id: error-unknown-option
+  description: Exit with code 1 and error message for unknown command-line options
+  importance: cli
+  evidence:
+  - 'probe: run sqldiff --unknown-flag db1.db db2.db; outputs ''unknown option: --unknown-flag''
+    to stderr and exits 1'
+  tests:
+  - eval.tests.test_error_unknown_option.test_short_help_flag_unknown
+  - eval.tests.test_error_unknown_option.test_unknown_long_option
+  - eval.tests.test_error_unknown_option.test_unknown_option_before_databases
+  - eval.tests.test_error_unknown_option.test_unknown_option_with_equals
+  - eval.tests.test_error_unknown_option.test_unknown_short_option
+  - eval.tests.test_error_unknown_option.test_version_flag_unknown
+- id: help-output
+  description: Display usage information with --help flag
+  importance: cli
+  evidence:
+  - 'probe: run sqldiff --help; outputs usage, options list, and reference to https://sqlite.org/sqldiff.html'
+  tests:
+  - eval.tests.test_help_output.test_help_flag_changeset_option
+  - eval.tests.test_help_output.test_help_flag_complete_output
+  - eval.tests.test_help_output.test_help_flag_description
+  - eval.tests.test_help_output.test_help_flag_exit_code
+  - eval.tests.test_help_output.test_help_flag_lib_option
+  - eval.tests.test_help_output.test_help_flag_no_stderr
+  - eval.tests.test_help_output.test_help_flag_options_header
+  - eval.tests.test_help_output.test_help_flag_primarykey_option
+  - eval.tests.test_help_output.test_help_flag_rbu_option
+  - eval.tests.test_help_output.test_help_flag_reference_url
+  - eval.tests.test_help_output.test_help_flag_schema_option
+  - eval.tests.test_help_output.test_help_flag_summary_option
+  - eval.tests.test_help_output.test_help_flag_table_option
+  - eval.tests.test_help_output.test_help_flag_transaction_option
+  - eval.tests.test_help_output.test_help_flag_usage_line
+  - eval.tests.test_help_output.test_help_flag_vtab_option

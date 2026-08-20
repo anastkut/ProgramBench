@@ -1,0 +1,817 @@
+{
+  "model": "gemini/gemini-3.5-flash",
+  "runs_dir": "gemini_gemini-3.5-flash-blzpack",
+  "report_dir": "artifacts/report/gemini_gemini-3.5-flash-blzpack",
+  "columns": [
+    {
+      "label": "Gemini 3.5 Flash",
+      "model": "gemini/gemini-3.5-flash",
+      "runs_dir": "gemini_gemini-3.5-flash-blzpack",
+      "n_trials": 5,
+      "excluded_trials": {},
+      "step_limit": 250,
+      "mean_accuracy": 0.7868,
+      "spread_unavailable": false,
+      "families": {
+        "binary-data": {
+          "mean_pass_rate": 0.8167,
+          "worst_pass_rate_pct": 41.7,
+          "best_pass_rate_pct": 91.7,
+          "trial_spread": 0.5
+        },
+        "compress-basic": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "decompress-basic": {
+          "mean_pass_rate": 0.92,
+          "worst_pass_rate_pct": 70.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.3
+        },
+        "empty-file": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "file-format-header": {
+          "mean_pass_rate": 0.9333,
+          "worst_pass_rate_pct": 83.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1667
+        },
+        "file-format-sizes": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "file-format-version": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "highly-compressible": {
+          "mean_pass_rate": 0.8571,
+          "worst_pass_rate_pct": 85.7,
+          "best_pass_rate_pct": 85.7,
+          "trial_spread": 0.0
+        },
+        "lossless-compression": {
+          "mean_pass_rate": 0.8222,
+          "worst_pass_rate_pct": 22.2,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.7778
+        },
+        "medium-files": {
+          "mean_pass_rate": 0.8667,
+          "worst_pass_rate_pct": 33.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.6667
+        },
+        "multi-block-compression": {
+          "mean_pass_rate": 0.7333,
+          "worst_pass_rate_pct": 33.3,
+          "best_pass_rate_pct": 83.3,
+          "trial_spread": 0.5
+        },
+        "round-trip": {
+          "mean_pass_rate": 0.8588,
+          "worst_pass_rate_pct": 29.4,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.7059
+        },
+        "single-byte": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "text-data": {
+          "mean_pass_rate": 0.725,
+          "worst_pass_rate_pct": 12.5,
+          "best_pass_rate_pct": 87.5,
+          "trial_spread": 0.75
+        },
+        "block-size-numeric": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 83.3,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-g": {
+          "mean_pass_rate": 0.1667,
+          "worst_pass_rate_pct": 16.7,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.0
+        },
+        "block-size-suffix-k": {
+          "mean_pass_rate": 0.1667,
+          "worst_pass_rate_pct": 16.7,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.0
+        },
+        "block-size-suffix-m": {
+          "mean_pass_rate": 0.1667,
+          "worst_pass_rate_pct": 16.7,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.0
+        },
+        "checksum-compress": {
+          "mean_pass_rate": 0.75,
+          "worst_pass_rate_pct": 75.0,
+          "best_pass_rate_pct": 75.0,
+          "trial_spread": 0.0
+        },
+        "checksum-decompress": {
+          "mean_pass_rate": 0.6571,
+          "worst_pass_rate_pct": 28.6,
+          "best_pass_rate_pct": 85.7,
+          "trial_spread": 0.5714
+        },
+        "combine-options": {
+          "mean_pass_rate": 0.7,
+          "worst_pass_rate_pct": 50.0,
+          "best_pass_rate_pct": 83.3,
+          "trial_spread": 0.3333
+        },
+        "compress-level-1": {
+          "mean_pass_rate": 0.8286,
+          "worst_pass_rate_pct": 14.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.8571
+        },
+        "compress-level-9": {
+          "mean_pass_rate": 0.6,
+          "worst_pass_rate_pct": 28.6,
+          "best_pass_rate_pct": 71.4,
+          "trial_spread": 0.4286
+        },
+        "compress-levels-2-8": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "compress-optimal": {
+          "mean_pass_rate": 0.65,
+          "worst_pass_rate_pct": 37.5,
+          "best_pass_rate_pct": 75.0,
+          "trial_spread": 0.375
+        },
+        "safe-depack": {
+          "mean_pass_rate": 0.925,
+          "worst_pass_rate_pct": 75.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.25
+        },
+        "verbose-mode": {
+          "mean_pass_rate": 0.5,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 62.5,
+          "trial_spread": 0.375
+        },
+        "error-missing-file": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "error-too-few-args": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "help-message": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "version-info": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        }
+      }
+    },
+    {
+      "label": "Gemini 3 Flash Preview",
+      "model": "gemini/gemini-3-flash-preview",
+      "runs_dir": "gemini_gemini-3-flash-preview-native",
+      "n_trials": 5,
+      "excluded_trials": {},
+      "step_limit": 250,
+      "mean_accuracy": 0.3123,
+      "spread_unavailable": false,
+      "families": {
+        "binary-data": {
+          "mean_pass_rate": 0.2833,
+          "worst_pass_rate_pct": 8.3,
+          "best_pass_rate_pct": 83.3,
+          "trial_spread": 0.75
+        },
+        "compress-basic": {
+          "mean_pass_rate": 0.7125,
+          "worst_pass_rate_pct": 56.2,
+          "best_pass_rate_pct": 81.2,
+          "trial_spread": 0.25
+        },
+        "decompress-basic": {
+          "mean_pass_rate": 0.32,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 60.0,
+          "trial_spread": 0.6
+        },
+        "empty-file": {
+          "mean_pass_rate": 0.6667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.0
+        },
+        "file-format-header": {
+          "mean_pass_rate": 0.6667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.0
+        },
+        "file-format-sizes": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "file-format-version": {
+          "mean_pass_rate": 0.8667,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.3333
+        },
+        "highly-compressible": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 42.9,
+          "trial_spread": 0.4286
+        },
+        "lossless-compression": {
+          "mean_pass_rate": 0.2222,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 88.9,
+          "trial_spread": 0.8889
+        },
+        "medium-files": {
+          "mean_pass_rate": 0.1333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 66.7,
+          "trial_spread": 0.6667
+        },
+        "multi-block-compression": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "round-trip": {
+          "mean_pass_rate": 0.3176,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "single-byte": {
+          "mean_pass_rate": 0.6,
+          "worst_pass_rate_pct": 14.3,
+          "best_pass_rate_pct": 85.7,
+          "trial_spread": 0.7143
+        },
+        "text-data": {
+          "mean_pass_rate": 0.25,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 87.5,
+          "trial_spread": 0.875
+        },
+        "block-size-numeric": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-g": {
+          "mean_pass_rate": 0.0667,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-k": {
+          "mean_pass_rate": 0.0333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 16.7,
+          "trial_spread": 0.1667
+        },
+        "block-size-suffix-m": {
+          "mean_pass_rate": 0.1,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 33.3,
+          "trial_spread": 0.3333
+        },
+        "checksum-compress": {
+          "mean_pass_rate": 0.45,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 50.0,
+          "trial_spread": 0.25
+        },
+        "checksum-decompress": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 57.1,
+          "trial_spread": 0.5714
+        },
+        "combine-options": {
+          "mean_pass_rate": 0.2833,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 41.7,
+          "trial_spread": 0.4167
+        },
+        "compress-level-1": {
+          "mean_pass_rate": 0.1714,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 71.4,
+          "trial_spread": 0.7143
+        },
+        "compress-level-9": {
+          "mean_pass_rate": 0.2571,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 57.1,
+          "trial_spread": 0.5714
+        },
+        "compress-levels-2-8": {
+          "mean_pass_rate": 0.24,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "compress-optimal": {
+          "mean_pass_rate": 0.3,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 62.5,
+          "trial_spread": 0.625
+        },
+        "safe-depack": {
+          "mean_pass_rate": 0.2,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 37.5,
+          "trial_spread": 0.375
+        },
+        "verbose-mode": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "error-missing-file": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "error-too-few-args": {
+          "mean_pass_rate": 0.0,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 0.0,
+          "trial_spread": 0.0
+        },
+        "help-message": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "version-info": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        }
+      }
+    }
+  ],
+  "tasks": {
+    "jibsen__blzpack.ad89acf": {
+      "n_tests": 228,
+      "n_families": 31,
+      "n_trials": 5,
+      "step_limits": [
+        250
+      ],
+      "mean_accuracy": 0.7868,
+      "per_trial": {
+        "trial-1": {
+          "accuracy": 0.864,
+          "passed": 197,
+          "failure": 31,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 11.639463000000006,
+          "api_calls": 114,
+          "step_limit": 250
+        },
+        "trial-2": {
+          "accuracy": 0.7851,
+          "passed": 179,
+          "failure": 49,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 37.06650900000001,
+          "api_calls": 172,
+          "step_limit": 250
+        },
+        "trial-3": {
+          "accuracy": 0.864,
+          "passed": 197,
+          "failure": 31,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 11.739843000000004,
+          "api_calls": 111,
+          "step_limit": 250
+        },
+        "trial-4": {
+          "accuracy": 0.8596,
+          "passed": 196,
+          "failure": 32,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 16.689690000000002,
+          "api_calls": 100,
+          "step_limit": 250
+        },
+        "trial-5": {
+          "accuracy": 0.5614,
+          "passed": 128,
+          "failure": 100,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 29.84905649999999,
+          "api_calls": 155,
+          "step_limit": 250
+        }
+      },
+      "failed_by_every_trial": [
+        {
+          "test": "eval.tests.test_binary_data.test_binary_highly_compressible",
+          "family": "binary-data",
+          "evidence": [
+            "probe: file with all byte values 0-255 compresses and decompresses correctly"
+          ]
+        },
+        {
+          "test": "eval.tests.test_highly_compressible.test_compress_repeated_character",
+          "family": "highly-compressible",
+          "evidence": [
+            "probe: 1000 repeated 'A' characters compress to 31 bytes (3% ratio)"
+          ]
+        },
+        {
+          "test": "eval.tests.test_multi_block_compression.test_compress_with_small_block_size",
+          "family": "multi-block-compression",
+          "evidence": [
+            "probe: with -b 512k and 2MB file, verbose shows progress spinner for multiple blocks"
+          ]
+        },
+        {
+          "test": "eval.tests.test_text_data.test_compress_repeated_sentence",
+          "family": "text-data",
+          "evidence": [
+            "probe: text file with multiple lines compresses and decompresses correctly"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_numeric.test_block_size_numeric_1024",
+          "family": "block-size-numeric",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_1g_lowercase",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_1g_uppercase",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_long_form",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_silent_mode",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_g.test_block_size_g_with_level",
+          "family": "block-size-suffix-g",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_1k_lowercase",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_1k_uppercase",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_2k",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_k_long_form",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_k.test_block_size_k_with_level",
+          "family": "block-size-suffix-k",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_1m_lowercase",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_1m_uppercase",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_m_long_form",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_m_silent_mode",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_block_size_suffix_m.test_block_size_m_with_level",
+          "family": "block-size-suffix-m",
+          "evidence": [
+            "--help line: '-b, --block-size=SIZE  block size with opt. k/m/g suffix'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_compress.test_checksum_compress_combined_options",
+          "family": "checksum-compress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_checksum_decompress.test_checksum_decompress_verbose",
+          "family": "checksum-decompress",
+          "evidence": [
+            "--help line: '-c, --checksum         use checksums if present'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_combine_all_options",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_combine_options.test_optimal_compression",
+          "family": "combine-options",
+          "evidence": [
+            "probe: blzpack -9 -c -b 2k -v works correctly with all options active"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_9.test_compress_level_9_highly_compressible",
+          "family": "compress-level-9",
+          "evidence": [
+            "--help line: '-9                     compress better'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_level_9.test_compress_level_9_with_block_size",
+          "family": "compress-level-9",
+          "evidence": [
+            "--help line: '-9                     compress better'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_optimal.test_compress_optimal_highly_compressible",
+          "family": "compress-optimal",
+          "evidence": [
+            "--help line: '    --optimal          optimal but very slow compression'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_compress_optimal.test_compress_optimal_with_block_size",
+          "family": "compress-optimal",
+          "evidence": [
+            "--help line: '    --optimal          optimal but very slow compression'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_large_file",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_with_block_size",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        },
+        {
+          "test": "eval.tests.test_verbose_mode.test_verbose_with_level_9",
+          "family": "verbose-mode",
+          "evidence": [
+            "--help line: '-v, --verbose          verbose mode'"
+          ]
+        }
+      ],
+      "never_executed_in_any_trial": [],
+      "families_scored": {
+        "binary-data": [
+          11,
+          12
+        ],
+        "compress-basic": [
+          16,
+          16
+        ],
+        "decompress-basic": [
+          10,
+          10
+        ],
+        "empty-file": [
+          6,
+          6
+        ],
+        "file-format-header": [
+          6,
+          6
+        ],
+        "file-format-sizes": [
+          5,
+          5
+        ],
+        "file-format-version": [
+          6,
+          6
+        ],
+        "highly-compressible": [
+          6,
+          7
+        ],
+        "lossless-compression": [
+          9,
+          9
+        ],
+        "medium-files": [
+          6,
+          6
+        ],
+        "multi-block-compression": [
+          5,
+          6
+        ],
+        "round-trip": [
+          17,
+          17
+        ],
+        "single-byte": [
+          7,
+          7
+        ],
+        "text-data": [
+          7,
+          8
+        ],
+        "block-size-numeric": [
+          5,
+          6
+        ],
+        "block-size-suffix-g": [
+          1,
+          6
+        ],
+        "block-size-suffix-k": [
+          1,
+          6
+        ],
+        "block-size-suffix-m": [
+          1,
+          6
+        ],
+        "checksum-compress": [
+          3,
+          4
+        ],
+        "checksum-decompress": [
+          6,
+          7
+        ],
+        "combine-options": [
+          10,
+          12
+        ],
+        "compress-level-1": [
+          7,
+          7
+        ],
+        "compress-level-9": [
+          5,
+          7
+        ],
+        "compress-levels-2-8": [
+          5,
+          5
+        ],
+        "compress-optimal": [
+          6,
+          8
+        ],
+        "safe-depack": [
+          8,
+          8
+        ],
+        "verbose-mode": [
+          5,
+          8
+        ],
+        "error-missing-file": [
+          2,
+          2
+        ],
+        "error-too-few-args": [
+          11,
+          11
+        ],
+        "help-message": [
+          2,
+          2
+        ],
+        "version-info": [
+          2,
+          2
+        ]
+      }
+    }
+  }
+}

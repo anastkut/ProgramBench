@@ -1,0 +1,39 @@
+[project]
+name = "programbench-taskgen"
+version = "0.1.0"
+description = "Agent-driven pipeline that turns an open-source repo into a ProgramBench task"
+requires-python = ">=3.11"
+dependencies = [
+    "programbench @ git+https://github.com/facebookresearch/ProgramBench@963063c9271cc40fa179977356782ea4582e0b0c",
+    "mini-swe-agent @ git+https://github.com/SWE-agent/mini-swe-agent@a83fcae82d2a08f0ee0c688f9d137b3566c097f8",
+    "google-genai>=2.15,<3",
+    "matplotlib>=3.8",
+    "numpy>=1.25",
+    "pyyaml>=6",
+    "rich>=13",
+    "typer>=0.15",
+]
+
+[project.scripts]
+taskgen = "taskgen.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.15"]
+
+[tool.ruff]
+# The codebase is written to 120 columns; without this, `ruff format` rewraps to its 88 default.
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+taskgen = ["branch_runner/*", "cleanroom_template/*"]

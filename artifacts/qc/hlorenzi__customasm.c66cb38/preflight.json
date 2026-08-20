@@ -1,0 +1,86 @@
+{
+  "task_id": "hlorenzi__customasm.c66cb38",
+  "repository": "hlorenzi/customasm",
+  "model": "anthropic/claude-sonnet-4-5-20250929",
+  "solver_model": "gemini/gemini-3.5-flash",
+  "cost": 0.0569,
+  "passed": false,
+  "gates": [
+    {
+      "name": "no_substitute",
+      "ok": true,
+      "detail": "partial only, not blocking: as, python3",
+      "substitutes": [
+        {
+          "name": "as",
+          "why": "GNU assembler that assembles source code into machine code. While it uses a fixed instruction set (x86_64, ARM, etc.) rather than custom instruction sets, it implements the core assembler functionality of translating assembly mnemonics to binary output.",
+          "partial": true
+        },
+        {
+          "name": "python3",
+          "why": "A general-purpose programming language that could be used to write a custom assembler script. Python can parse text files, match patterns, and generate binary output, making it capable of implementing custom instruction set assembly logic.",
+          "partial": true
+        }
+      ],
+      "full_substitutes": [],
+      "public_spec": null
+    },
+    {
+      "name": "no_free_substrate",
+      "ok": true,
+      "detail": "5% of the target's difficulty is already installed (blocks at 50%): Regex engine for pattern matching in instruction definitions and assembly source parsing \u2190 re (Python standard library regex module). Left to the solver: The core assembler functionality: parsing the custom instruction set definition language (#ruledef blocks with bit patte\u2026",
+      "share_provided": 0.05,
+      "what_is_left": "The core assembler functionality: parsing the custom instruction set definition language (#ruledef blocks with bit patterns and parameter types), parsing assembly source with custom syntax, implementing an expression evaluator for assembly-time constants, building a symbol table with forward reference resolution, implementing the instruction matching and encoding engine that maps assembly mnemonics to binary patterns with variable fields, implementing multi-pass assembly to resolve all symbols and addresses, generating binary output in various formats, and providing error reporting with source locations. The regex engine helps with basic tokenization but the entire semantic analysis, instruction encoding logic, and assembly algorithm must be built from scratch.",
+      "dependencies": [
+        {
+          "capability": "Regex engine for pattern matching in instruction definitions and assembly source parsing",
+          "provided_by": "re (Python standard library regex module)"
+        },
+        {
+          "capability": "Expression parser and evaluator for assembly-time constant expressions (arithmetic, bitwise operations, etc.)",
+          "provided_by": null
+        },
+        {
+          "capability": "Custom instruction set definition language parser (parsing the #ruledef syntax)",
+          "provided_by": null
+        },
+        {
+          "capability": "Assembly language parser (parsing source files with labels, directives, instructions)",
+          "provided_by": null
+        },
+        {
+          "capability": "Binary output format generation (raw binary, hex formats, etc.)",
+          "provided_by": null
+        },
+        {
+          "capability": "Instruction encoding engine (matching assembly instructions to bit patterns with variable fields)",
+          "provided_by": null
+        },
+        {
+          "capability": "Symbol table and label resolution with forward references",
+          "provided_by": null
+        },
+        {
+          "capability": "Multi-pass assembly algorithm to resolve symbols",
+          "provided_by": null
+        }
+      ]
+    },
+    {
+      "name": "not_memorized",
+      "ok": false,
+      "detail": "gemini/gemini-3.5-flash reports knowing this program but recalled no literal long enough to check (min 12 chars) \u2014 nothing was measured; re-run, or pick another repo if it repeats",
+      "verbatim_hits": [],
+      "recalled_literals": [],
+      "familiar": true,
+      "inconclusive": false,
+      "unverifiable": true
+    }
+  ],
+  "surface_image": "programbench/jibsen_1776_blzpack.ad89acf:task_cleanroom_v6",
+  "image_surface_counts": {
+    "binaries": 643,
+    "packages": 215,
+    "python_modules": 256
+  }
+}

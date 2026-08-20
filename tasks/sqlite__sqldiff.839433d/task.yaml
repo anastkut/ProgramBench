@@ -1,0 +1,6 @@
+repository: sqlite/sqlite
+commit: 839433d4571382d1c4f4bfca815de1e8f03ac015
+language: c
+difficulty: medium
+eval_clean_hashes:
+- a0a17fd7d3578e7439b156d9d64d867b98ebfa460ef20db0a9770bb12e9b72ee

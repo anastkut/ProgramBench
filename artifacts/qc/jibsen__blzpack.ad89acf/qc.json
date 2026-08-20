@@ -1,0 +1,39 @@
+{
+  "task_id": "jibsen__blzpack.ad89acf",
+  "branch": "b1b1e7e4ea90",
+  "n_tests": 228,
+  "n_retired": 0,
+  "passed": true,
+  "gates": [
+    {
+      "name": "assertion quality",
+      "ok": true,
+      "detail": "228 tests reviewed, no findings",
+      "findings": []
+    },
+    {
+      "name": "coverage balance (advisory)",
+      "ok": true,
+      "detail": "53%/39%/7% core/variant/cli vs 60/25/15; skewed: variant 39% vs 25%; 1/31 families under half their share",
+      "tier_shares": {
+        "core": 0.531,
+        "variant": 0.395,
+        "cli": 0.075
+      },
+      "skewed_tiers": [
+        "variant 39% vs 25%"
+      ],
+      "starved": [
+        "file-format-sizes: 5 tests, tier target ~11"
+      ]
+    },
+    {
+      "name": "cleanroom leakage",
+      "ok": true,
+      "detail": "16/16 image checks pass, gold hash registered in eval_clean_hashes; scan matches the live image",
+      "failed_checks": [],
+      "missing_checks": [],
+      "stale_scan": ""
+    }
+  ]
+}

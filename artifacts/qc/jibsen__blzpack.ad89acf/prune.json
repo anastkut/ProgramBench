@@ -1,0 +1,28 @@
+{
+  "task_id": "jibsen__blzpack.ad89acf",
+  "branch": "b1b1e7e4ea90",
+  "n_before": 228,
+  "n_pruned": 0,
+  "n_after": 228,
+  "worst_score_before_prune": 0.0,
+  "candidates": {
+    "noop": {
+      "score": 0.0,
+      "n_tests": 228,
+      "error_code": null,
+      "passed": []
+    },
+    "argument-echo": {
+      "score": 0.0,
+      "n_tests": 228,
+      "error_code": null,
+      "passed": []
+    },
+    "help-only": {
+      "score": 0.0,
+      "n_tests": 228,
+      "error_code": null,
+      "passed": []
+    }
+  }
+}

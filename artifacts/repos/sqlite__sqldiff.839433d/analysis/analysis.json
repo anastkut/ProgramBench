@@ -1,0 +1,218 @@
+{
+  "primer": "sqldiff compares two SQLite database files and outputs SQL statements that would transform the first database (DB1) into the second (DB2).\n\nInvocation: `sqldiff [options] DB1 DB2`\n\nBasic example:\n```\n$ sqldiff db1.db db2.db\nINSERT INTO users(id,name) VALUES(3,'Charlie');\n```\n\nOutput goes to stdout. Exit code is 0 on success, 1 on error. Error messages go to stderr.\n\nKey behaviors:\n- Compares only tables (not views, triggers, or other schema objects)\n- Uses rowid for tables without explicit PRIMARY KEY\n- Outputs INSERT, UPDATE, DELETE, CREATE TABLE, DROP TABLE, ALTER TABLE, and CREATE INDEX statements\n- Special quoting: single quotes are doubled (e.g., 'Bob''s'), BLOBs use x'...' notation\n- When databases are identical, outputs nothing (or summary with --summary)\n- Both database files must exist or you get: \"cannot open database file\"\n- Requires exactly two database arguments or you get: \"two database arguments required\"",
+  "behaviors": [
+    {
+      "id": "basic-insert-diff",
+      "description": "Detect and output INSERT statements for rows present in DB2 but not in DB1",
+      "importance": "core",
+      "evidence": "probe: create db1 with table users(id, name) containing (1,'Alice'), (2,'Bob'); create db2 with same schema plus (3,'Charlie'); run sqldiff db1.db db2.db; outputs INSERT INTO users(id,name) VALUES(3,'Charlie');"
+    },
+    {
+      "id": "basic-update-diff",
+      "description": "Detect and output UPDATE statements for rows with different values between databases",
+      "importance": "core",
+      "evidence": "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice Modified'), (2,'Bob'); run sqldiff; outputs UPDATE users SET name='Alice Modified' WHERE id=1;"
+    },
+    {
+      "id": "basic-delete-diff",
+      "description": "Detect and output DELETE statements for rows present in DB1 but not in DB2",
+      "importance": "core",
+      "evidence": "probe: create db1 with users(1,'Alice'), (2,'Bob'); create db2 with users(1,'Alice'); run sqldiff; outputs DELETE FROM users WHERE id=2;"
+    },
+    {
+      "id": "schema-alter-column",
+      "description": "Detect schema differences and output ALTER TABLE ADD COLUMN statements",
+      "importance": "core",
+      "evidence": "probe: create db1 with CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT); create db2 with same table plus email column; run sqldiff; outputs ALTER TABLE users ADD COLUMN email; plus UPDATE statements for existing rows"
+    },
+    {
+      "id": "schema-create-table",
+      "description": "Output CREATE TABLE statements for tables in DB2 not present in DB1",
+      "importance": "core",
+      "evidence": "probe: create db1 with users table; create db2 with users and posts tables; run sqldiff; outputs CREATE TABLE posts(...); followed by INSERT statements"
+    },
+    {
+      "id": "schema-drop-table",
+      "description": "Output DROP TABLE statements for tables in DB1 not present in DB2",
+      "importance": "core",
+      "evidence": "probe: create db1 with users and temp_data tables; create db2 with only users; run sqldiff; outputs DROP TABLE temp_data;"
+    },
+    {
+      "id": "schema-create-index",
+      "description": "Output CREATE INDEX statements for indexes in DB2 not present in DB1",
+      "importance": "core",
+      "evidence": "probe: create db1 with users table; create db2 with users table and CREATE INDEX idx_name ON users(name); run sqldiff; outputs CREATE INDEX idx_name ON users(name);"
+    },
+    {
+      "id": "composite-primary-key",
+      "description": "Handle tables with composite primary keys using all key columns in WHERE clauses",
+      "importance": "core",
+      "evidence": "probe: create WITHOUT ROWID table with PRIMARY KEY(customer_id, order_id); modify data; run sqldiff; outputs WHERE customer_id=X AND order_id=Y"
+    },
+    {
+      "id": "rowid-implicit-pk",
+      "description": "Use rowid as primary key for tables without explicit PRIMARY KEY",
+      "importance": "core",
+      "evidence": "probe: create table logs(timestamp TEXT, message TEXT) with no PK; modify a row; run sqldiff; outputs UPDATE logs SET ... WHERE rowid=N;"
+    },
+    {
+      "id": "null-value-handling",
+      "description": "Correctly handle NULL values in UPDATE and INSERT statements",
+      "importance": "core",
+      "evidence": "probe: create db with users(2,'Bob'); modify to users(2,NULL); run sqldiff; outputs UPDATE users SET name=NULL WHERE id=2;"
+    },
+    {
+      "id": "blob-data-handling",
+      "description": "Output BLOB data using x'hexadecimal' notation",
+      "importance": "core",
+      "evidence": "probe: create table with BLOB column containing binary data; run sqldiff; outputs INSERT INTO files(id,data) VALUES(2,x'fffefd');"
+    },
+    {
+      "id": "special-char-quoting",
+      "description": "Properly quote special characters in string literals (single quotes doubled)",
+      "importance": "core",
+      "evidence": "probe: create db with name=\"Bob's\"; run sqldiff; outputs 'Bob''s' with doubled single quote"
+    },
+    {
+      "id": "without-rowid-tables",
+      "description": "Handle WITHOUT ROWID tables using schema-defined primary key",
+      "importance": "core",
+      "evidence": "probe: create table items(code TEXT PRIMARY KEY, value INTEGER) WITHOUT ROWID; modify data; run sqldiff; outputs UPDATE items SET value=150 WHERE code='A';"
+    },
+    {
+      "id": "identical-databases",
+      "description": "Output nothing (empty) when databases are identical",
+      "importance": "core",
+      "evidence": "probe: run sqldiff db1.db db1.db; outputs nothing to stdout"
+    },
+    {
+      "id": "empty-to-populated",
+      "description": "Generate complete CREATE TABLE and INSERT statements when comparing empty database to populated one",
+      "importance": "core",
+      "evidence": "probe: create empty db and populated db; run sqldiff; outputs CREATE TABLE followed by all INSERT statements"
+    },
+    {
+      "id": "multiple-tables-diff",
+      "description": "Process and output differences for all tables in both databases",
+      "importance": "core",
+      "evidence": "probe: create databases with multiple tables having different changes; run sqldiff; outputs statements for all affected tables"
+    },
+    {
+      "id": "integer-primary-key",
+      "description": "Handle INTEGER PRIMARY KEY columns correctly in WHERE clauses",
+      "importance": "core",
+      "evidence": "probe: create table with id INTEGER PRIMARY KEY; modify rows; run sqldiff; outputs WHERE id=N using the primary key"
+    },
+    {
+      "id": "flag-schema-only",
+      "description": "With --schema flag, show only schema differences (no data changes)",
+      "importance": "variant",
+      "evidence": "--help: --schema              Show only differences in the schema"
+    },
+    {
+      "id": "flag-summary",
+      "description": "With --summary flag, show summary statistics instead of SQL statements",
+      "importance": "variant",
+      "evidence": "--help: --summary             Show only a summary of the differences"
+    },
+    {
+      "id": "flag-table",
+      "description": "With --table TAB flag, show differences only for specified table",
+      "importance": "variant",
+      "evidence": "--help: --table TAB           Show only differences in table TAB"
+    },
+    {
+      "id": "flag-transaction",
+      "description": "With --transaction flag, wrap output SQL in BEGIN TRANSACTION/COMMIT",
+      "importance": "variant",
+      "evidence": "--help: --transaction         Show SQL output inside a transaction"
+    },
+    {
+      "id": "flag-changeset",
+      "description": "With --changeset FILE flag, write binary changeset to specified file",
+      "importance": "variant",
+      "evidence": "--help: --changeset FILE      Write a CHANGESET into FILE"
+    },
+    {
+      "id": "flag-rbu",
+      "description": "With --rbu flag, output SQL to create/populate RBU (Resumable Bulk Update) tables",
+      "importance": "variant",
+      "evidence": "--help: --rbu                 Output SQL to create/populate RBU table(s)"
+    },
+    {
+      "id": "flag-primarykey",
+      "description": "With --primarykey flag, use schema-defined PRIMARY KEYs instead of true primary key",
+      "importance": "variant",
+      "evidence": "--help: --primarykey          Use schema-defined PRIMARY KEYs"
+    },
+    {
+      "id": "flag-vtab",
+      "description": "With --vtab flag, handle fts3, fts4, fts5 and rtree virtual tables",
+      "importance": "variant",
+      "evidence": "--help: --vtab                Handle fts3, fts4, fts5 and rtree tables"
+    },
+    {
+      "id": "flag-lib",
+      "description": "With -L or --lib LIBRARY flag, load an SQLite extension library",
+      "importance": "variant",
+      "evidence": "--help: -L|--lib LIBRARY      Load an SQLite extension library"
+    },
+    {
+      "id": "summary-format",
+      "description": "Summary output shows table name with counts: changes, inserts, deletes, unchanged",
+      "importance": "variant",
+      "evidence": "probe: run sqldiff --summary db1.db db2.db; outputs 'users: 0 changes, 1 inserts, 0 deletes, 2 unchanged'"
+    },
+    {
+      "id": "summary-missing-table",
+      "description": "Summary indicates when table is missing from first or second database",
+      "importance": "variant",
+      "evidence": "probe: run sqldiff --summary with table in only one db; outputs 'posts: missing from first database' or 'missing from second database'"
+    },
+    {
+      "id": "error-missing-args",
+      "description": "Exit with code 1 and error message when fewer than two database arguments provided",
+      "importance": "cli",
+      "evidence": "probe: run sqldiff db1.db; outputs 'two database arguments required' to stderr and exits 1"
+    },
+    {
+      "id": "error-file-not-found",
+      "description": "Exit with code 1 and error message when database file does not exist",
+      "importance": "cli",
+      "evidence": "probe: run sqldiff nonexistent.db db1.db; outputs 'cannot open database file \"nonexistent.db\"' to stderr and exits 1"
+    },
+    {
+      "id": "error-unknown-option",
+      "description": "Exit with code 1 and error message for unknown command-line options",
+      "importance": "cli",
+      "evidence": "probe: run sqldiff --unknown-flag db1.db db2.db; outputs 'unknown option: --unknown-flag' to stderr and exits 1"
+    },
+    {
+      "id": "help-output",
+      "description": "Display usage information with --help flag",
+      "importance": "cli",
+      "evidence": "probe: run sqldiff --help; outputs usage, options list, and reference to https://sqlite.org/sqldiff.html"
+    }
+  ],
+  "harvestable_tests": [
+    "test/sqldiff1.test"
+  ],
+  "docs": [
+    "README.md"
+  ],
+  "doc_redactions": {
+    "README.md": [
+      "## Version Control",
+      "## Contacting The SQLite Developers",
+      "## Public Domain",
+      "## Obtaining The SQLite Source Code",
+      "## Compiling for Unix-like systems",
+      "## Compiling for Windows Using MSVC",
+      "## Source Tree Map",
+      "## How It All Fits Together",
+      "## Verifying Code Authenticity",
+      "## Contacts"
+    ]
+  },
+  "assets": []
+}

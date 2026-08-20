@@ -1,0 +1,16 @@
+task_id: jibsen__blzpack.ad89acf
+repository: jibsen/brieflz
+language: c
+difficulty: medium
+commit: ad89acf4186adca8ad8c27c4ab376a49ae233cd0
+platform: linux/amd64
+gold:
+  builder_output: blzpack
+tests:
+  repeats: 3
+authoring:
+  model: anthropic/claude-sonnet-4-5-20250929
+  cost_limit_per_stage: 2.0
+  max_test_iterations: 6
+  coverage_target: 0.8
+  families_per_shard: 6

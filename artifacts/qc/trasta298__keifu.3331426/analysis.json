@@ -1,0 +1,18 @@
+{
+  "task_id": "trasta298__keifu.3331426",
+  "attempts": 2,
+  "cost": 0.9059,
+  "fatal": [],
+  "accepted_with_warnings": [
+    "no example captures an output file; only streams would be recorded (warning)"
+  ],
+  "per_attempt_problems": [
+    [
+      "no example captures an output file; only streams would be recorded (warning)",
+      "evidence for ['graph-branch-merge', 'graph-chained-merges', 'graph-hotfix-pattern', 'graph-linear', 'graph-many-lanes', 'graph-multiple-merges', 'graph-octopus-merge', 'graph-parallel-branches'] cites tests/graph_test.rs, a document the solver never receives; add it to `docs`, or cite one of ['README.md', 'docs/configuration.md', 'help.txt'], the program's output, or a probe (warning)"
+    ],
+    [
+      "no example captures an output file; only streams would be recorded (warning)"
+    ]
+  ]
+}

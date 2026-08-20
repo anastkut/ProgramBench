@@ -1,0 +1,89 @@
+{
+  "task_id": "jibsen__blzpack.ad89acf",
+  "image": "programbench/jibsen_1776_blzpack.ad89acf:task_cleanroom_v6",
+  "image_id": "sha256:bf3f3bfa7d2f18b05244af04c06740255f7e89123047bbcd7ac2dfbb26406c4e",
+  "missing_checks": [],
+  "passed": true,
+  "checks": [
+    {
+      "name": "no git history",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "no upstream source tree",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "no second copy of blzpack",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "gold executable in place",
+      "ok": true,
+      "detail": "511287e8e0695d94328f86df0e5bf01a12c358964d7e79330540b6c3f4153c67"
+    },
+    {
+      "name": "executable root-owned, execute-only",
+      "ok": true,
+      "detail": "root:root 711"
+    },
+    {
+      "name": "agent cannot read executable",
+      "ok": true,
+      "detail": "exit 1: /usr/bin/cat: /workspace/executable: Permission denied"
+    },
+    {
+      "name": "agent can execute executable",
+      "ok": true,
+      "detail": "exit 0: blzpack 1.3.0"
+    },
+    {
+      "name": "docs readable by agent",
+      "ok": true,
+      "detail": "README.md help.txt"
+    },
+    {
+      "name": "agent can compile c",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "agent can write to /workspace",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no hidden tests in image",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "pytest stack present",
+      "ok": true,
+      "detail": "9.0.3"
+    },
+    {
+      "name": "agent user exists",
+      "ok": true,
+      "detail": "agent:1001"
+    },
+    {
+      "name": "no docker socket",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "no coverage instrumentation",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "every allowlisted doc shipped",
+      "ok": true,
+      "detail": "listed ['README.md'], shipped ['README.md']"
+    }
+  ]
+}

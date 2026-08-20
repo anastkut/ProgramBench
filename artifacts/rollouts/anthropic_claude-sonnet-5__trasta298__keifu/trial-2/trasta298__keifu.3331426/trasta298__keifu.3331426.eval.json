@@ -1,0 +1,2152 @@
+{
+  "test_results": [
+    {
+      "name": "eval.tests.test_branch_collapse.test_program_requires_git_repository",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.026
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_output_complete",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_version_output_clean",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_no_arguments_outside_repo_error_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_and_version_flags_work",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.038
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_option_descriptions",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_error_message_mentions_repository",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_version_format_semantic",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_collapse.test_help_has_blank_lines",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_help_describes_git_visualization",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_repository_error_full_message",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_help_options_section_header",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_labels.test_error_message_first_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_multiple_branches_for_search_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.408
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_similarly_named_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.398
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_single_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.234
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_many_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.022
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_special_characters_in_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.384
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_numeric_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.351
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_long_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.317
+      }
+    },
+    {
+      "name": "eval.tests.test_branch_search.test_repo_with_mixed_local_and_remote_branches_for_search_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.123
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_multiple_branches_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.313
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_remote_branch_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.09
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_detached_head_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.496
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_diverged_local_and_remote_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.115
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_tag_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.394
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_annotated_tag_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.277
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_merge_commit_to_checkout_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.563
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_conflicting_branch_names_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.945
+      }
+    },
+    {
+      "name": "eval.tests.test_checkout_branch.test_repo_with_orphan_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.546
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_usage_line_in_help",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_error_includes_cause_details",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_help_blank_line_after_description",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_details.test_error_blank_line_before_caused_by",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_no_repository_error_message",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_output_structure",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_flag_short_form",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.039
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_flag_short_form",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.033
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_output_single_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_lists_both_options",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_error_includes_git2_details",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_usage_line_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_version_starts_with_keifu",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_commit_limit.test_help_description_mentions_git",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_does_not_prevent_startup",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_valid_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_all_refresh_options",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_minimum_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_large_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_auto_fetch_false",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_auto_fetch_true",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_disabled_auto_features",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_clamps_zero_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_clamps_low_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_accepts_default_fetch_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_only_refresh_section",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_mixed_valid_and_invalid_config",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_comments_and_values",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_config_fetch_interval.test_config_with_whitespace",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_without_config_file",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_with_valid_refresh_config",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_handles_invalid_toml_gracefully",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_minimum_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_large_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_auto_refresh_false",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_auto_refresh_true",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_clamps_zero_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_accepts_default_refresh_interval",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_runs_with_config_dir_but_no_file",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_empty_config_file",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_only_comments",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_both_intervals",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_config_refresh_interval.test_config_with_all_boolean_options",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_ready_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.243
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_multiple_commits_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.727
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_existing_branches_for_new_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.294
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_merge_commit_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.586
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_detached_head_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.427
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_tag_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.386
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_complex_history_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.732
+      }
+    },
+    {
+      "name": "eval.tests.test_create_branch.test_repo_with_remote_commit_for_branch_creation_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.017
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_deletable_local_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.332
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_remote_branches_cannot_delete_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.005
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_only_head_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.238
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_merged_and_unmerged_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.759
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_current_branch_cannot_delete_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.273
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_detached_head_for_deletion_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.373
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_stale_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.792
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_multiple_local_branches_same_commit_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.334
+      }
+    },
+    {
+      "name": "eval.tests.test_delete_branch.test_repo_with_protected_branch_pattern_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.375
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_program_displays_help",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_program_displays_version",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_no_repo_error_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_contains_usage",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_version_format_valid",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_short_flags_work",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.078
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_has_proper_sections",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_error_message_helpful",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_version_output_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_file_limit.test_help_options_formatted",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_flag_displays_description",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_flag_shows_options",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_error_when_no_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_version_command_succeeds",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.032
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_error_includes_caused_by",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_options_section_present",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_version_single_word_prefix",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_initial_commit.test_help_description_mentions_visualization",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_executable_path_in_help",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_shows_all_options",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_repository_not_found_error",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_version_matches_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_description_accurate",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_short_flags_equivalent",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.072
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_error_exit_code_nonzero",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_includes_options_header",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_version_no_stderr",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_merge_first_parent.test_help_multiline_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_starts_for_diff_processing",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_handles_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_handles_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_error_message_is_clean",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_documented_binary_skip_behavior",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_accepts_help_without_crash",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_program_accepts_version_without_crash",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_no_crash_on_startup_attempt",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_diff_skip_binary.test_stderr_contains_error_keyword",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_exit_code_1_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_stderr_message_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_stdout_empty_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_first_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_contains_caused_by_section",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_in_subdirectory_without_git",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_structure",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_caused_by_indentation",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_code_not_found_in_message",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_no_output_on_stdout_when_error",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_mentions_current_directory",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_in_deeply_nested_directory",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.024
+      }
+    },
+    {
+      "name": "eval.tests.test_exit_code_error.test_error_message_complete_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_repository_detection_for_fetch",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_documents_tui_nature",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_version_output_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_short_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.038
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.032
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_output_has_options_section",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_error_message_structure_outside_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_version_output_no_extra_lines",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_help_output_multiline_structure",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_fetch_origin.test_no_arguments_requires_tty",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_branch_merge_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.693
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_multiple_branches_no_merge",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.59
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_fast_forward_merge",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.517
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_branch_merge.test_branch_merge_with_conflict_resolution",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.667
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_error_exit_code_outside_repository",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_help_exit_code_success",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_help_option_line_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.022
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_chained_merges.test_version_option_line_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.023
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_version_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_documents_version_option",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_first_line_description",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_hotfix_pattern.test_help_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.46
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_with_many_commits",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.289
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_single_commit",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.237
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_linear.test_linear_history_with_tags",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.561
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_short_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_short_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_invalid_flag_error",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_many_lanes.test_unexpected_argument_error",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_multiple_merges_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.11
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_sequential_merges_same_branch",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.181
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_parallel_branches_with_merges",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.786
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_multiple_merges.test_criss_cross_merges",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.89
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_tui_launches",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.84
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_four_branches",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 2.217
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_octopus_merge_with_subsequent_commits",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 2.073
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_octopus_merge.test_multiple_octopus_merges",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 3.457
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_help_displays_usage",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_version_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_graph_parallel_branches.test_no_repository_error_message",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_long_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_output_identical",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.038
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_contains_usage_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_contains_options_section",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_lists_help_option",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_lists_version_option",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_suggests_help",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_shows_usage",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_invalid_flag_error_on_stderr",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_takes_precedence_over_version",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_short_flag_identical_to_long",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.037
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_description_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_has_blank_line_after_description",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_help_flag.test_help_has_blank_line_after_usage",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_outside_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_message_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_no_stdout",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_on_stderr",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_error_mentions_git",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_caused_by_section",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_rejects_positional_arguments",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_rejects_multiple_arguments",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_positional_arg_error_suggests_help",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_exit_code_and_message",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_message_multiline",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_first_line_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_no_args_in_empty_directory",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_no_args_required.test_error_mentions_repository",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_remote_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.552
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_multiple_remote_branches_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.997
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_remote_only_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.043
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_diverged_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.662
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_multiple_remotes_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.594
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_ahead_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.26
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_behind_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.702
+      }
+    },
+    {
+      "name": "eval.tests.test_remote_branches.test_repo_with_stale_remote_branch_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 1.17
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_error_when_not_in_git_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.024
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_help_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.02
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_help_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_version_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_version_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_detection.test_tui_requires_terminal",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.227
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_discovers_repo_from_subdirectory",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.23
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_discovers_repo_from_nested_subdirectory",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.237
+      }
+    },
+    {
+      "name": "eval.tests.test_repo_discovery.test_error_from_subdirectory_without_repo",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_staged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.273
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_unstaged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.231
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_untracked_files_only_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.229
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_deleted_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.264
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_both_staged_and_unstaged_changes_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.272
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_new_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.261
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_renamed_file_staged_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.262
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_modified_file_unstaged_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.233
+      }
+    },
+    {
+      "name": "eval.tests.test_uncommitted_changes.test_repo_with_deleted_file_unstaged_starts",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.232
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_long_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_flag",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_output_identical",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.032
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_starts_with_keifu",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.019
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_contains_version_number",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.018
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_no_stderr_output",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_single_line",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.016
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_takes_precedence_when_first",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_short_flag_identical_to_long",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.042
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_format",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.021
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_ends_with_newline",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    },
+    {
+      "name": "eval.tests.test_version_flag.test_version_no_extra_whitespace",
+      "branch": "28a62b9c1768",
+      "status": "passed",
+      "extra": {
+        "time": 0.017
+      }
+    }
+  ],
+  "error_code": null,
+  "error_details": null,
+  "log": [
+    {
+      "step": "wipe_workspace",
+      "command": "rm -rf /workspace/* /workspace/.[!.]*",
+      "wall_time": 0.11559766600839794,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "remove_hashed_files",
+      "command": "find /workspace -type f -exec sha256sum {} + 2>/dev/null | grep -E \"^(c3e6341f7ef5566cb216d1c23c0d9932d98beff635a0dba2fe57602f9c2ae729)  \" | cut -c67- | xargs -I% rm -fv %",
+      "wall_time": 0.6204724579583853,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clear_stale_executable",
+      "command": "rm -f ./executable",
+      "wall_time": 0.09487941698171198,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "seed_git",
+      "command": "if [ ! -d .git ]; then GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c init.defaultBranch=gold init -q && git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false add -A && GIT_AUTHOR_DATE='2000-01-01T00:00:00Z' GIT_COMMITTER_DATE='2000-01-01T00:00:00Z' git -c user.email=gold@local -c user.name=gold -c commit.gpgsign=false commit -q --allow-empty -m gold; fi",
+      "wall_time": 0.08941141702234745,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "compile",
+      "command": "chmod +x ./compile.sh && ./compile.sh",
+      "wall_time": 0.598639165982604,
+      "output": "Built ./executable\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "copy_executable",
+      "command": "mv ./executable /opt/programbench-stashed-executable-do-not-modify",
+      "wall_time": 0.0962755000218749,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "hash_executable",
+      "command": "sha256sum /opt/programbench-stashed-executable-do-not-modify",
+      "wall_time": 0.12095000012777746,
+      "output": "452710269f47cb695ff6e05159e7771ab83b2bceca7825037cdb65bbaa923761  /opt/programbench-stashed-executable-do-not-modify\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "install_rerunfailures",
+      "command": "pip3 install -q --disable-pip-version-check pytest-rerunfailures",
+      "wall_time": 0.46325620892457664,
+      "output": "WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nerror: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.\n",
+      "returncode": 1,
+      "exception_info": ""
+    },
+    {
+      "step": "restore_executable",
+      "command": "rm -f ./executable && mv /opt/programbench-stashed-executable-do-not-modify ./executable && chmod +x ./executable",
+      "wall_time": 0.17298945784568787,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "verify_executable_hash",
+      "command": "sha256sum ./executable",
+      "wall_time": 0.11903633293695748,
+      "output": "452710269f47cb695ff6e05159e7771ab83b2bceca7825037cdb65bbaa923761  ./executable\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "clean_stale_results",
+      "command": "rm -f eval/results.xml results.xml",
+      "wall_time": 0.09940325003117323,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "patch_timeout_method",
+      "command": "test -f eval/run.sh && sed -i 's/--timeout-method=thread/--timeout-method=signal/g' eval/run.sh || true",
+      "wall_time": 0.10866620810702443,
+      "output": "",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "run_tests",
+      "command": "chmod +x ./eval/run.sh && ./eval/run.sh",
+      "wall_time": 52.59805366699584,
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n.....................................                                    [100%]\n253 passed in 51.84s\n",
+      "returncode": 0,
+      "exception_info": ""
+    },
+    {
+      "step": "results_read",
+      "command": "docker cp bec1cb5e5e1fa42582c3586702cf8c3ce9c2abfde7ff83bd35ba27694cc2fbf7:/workspace/eval/results.xml /var/folders/yn/jvp_9fzn5v787yg48rc02ytc0000gn/T/tmpijnpv0qf.xml",
+      "wall_time": 0.03605495789088309,
+      "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"253\" time=\"51.835\" timestamp=\"2026-08-20T11:43:30.327518+00:00\" hostname=\"bec1cb5e5e1f\"><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_program_requires_git_repository\" time=\"0.026\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_help_output_complete\" time=\"0.022\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_version_output_clean\" time=\"0.019\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_no_arguments_outside_repo_error_format\" time=\"0.021\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_help_and_version_flags_work\" time=\"0.038\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_help_option_descriptions\" time=\"0.023\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_error_message_mentions_repository\" time=\"0.021\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_version_format_semantic\" time=\"0.017\" /><testcase classname=\"eval.tests.test_branch_collapse\" name=\"test_help_has_blank_lines\" time=\"0.021\" /><testcase classname=\"eval.tests.test_branch_labels\" name=\"test_help_describes_git_visualization\" time=\"0.022\" /><testcase classname=\"eval.tests.test_branch_labels\" name=\"test_repository_error_full_message\" time=\"0.021\" /><testcase classname=\"eval.tests.test_branch_labels\" name=\"test_help_options_section_header\" time=\"0.022\" /><testcase classname=\"eval.tests.test_branch_labels\" name=\"test_error_message_first_line\" time=\"0.021\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_multiple_branches_for_search_starts\" time=\"0.408\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_similarly_named_branches_starts\" time=\"0.398\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_single_branch_starts\" time=\"0.234\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_many_branches_starts\" time=\"1.022\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_special_characters_in_branch_names_starts\" time=\"0.384\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_numeric_branch_names_starts\" time=\"0.351\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_long_branch_names_starts\" time=\"0.317\" /><testcase classname=\"eval.tests.test_branch_search\" name=\"test_repo_with_mixed_local_and_remote_branches_for_search_starts\" time=\"1.123\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_multiple_branches_to_checkout_starts\" time=\"0.313\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_remote_branch_to_checkout_starts\" time=\"1.090\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_detached_head_starts\" time=\"0.496\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_diverged_local_and_remote_starts\" time=\"1.115\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_tag_to_checkout_starts\" time=\"0.394\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_annotated_tag_starts\" time=\"0.277\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_merge_commit_to_checkout_starts\" time=\"0.563\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_conflicting_branch_names_starts\" time=\"0.945\" /><testcase classname=\"eval.tests.test_checkout_branch\" name=\"test_repo_with_orphan_branch_starts\" time=\"0.546\" /><testcase classname=\"eval.tests.test_commit_details\" name=\"test_usage_line_in_help\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_details\" name=\"test_error_includes_cause_details\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_details\" name=\"test_help_blank_line_after_description\" time=\"0.021\" /><testcase classname=\"eval.tests.test_commit_details\" name=\"test_error_blank_line_before_caused_by\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_no_repository_error_message\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_help_output_structure\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_help_flag_short_form\" time=\"0.039\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_version_flag_short_form\" time=\"0.033\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_version_output_single_line\" time=\"0.017\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_help_lists_both_options\" time=\"0.019\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_error_includes_git2_details\" time=\"0.021\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_usage_line_format\" time=\"0.020\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_version_starts_with_keifu\" time=\"0.019\" /><testcase classname=\"eval.tests.test_commit_limit\" name=\"test_help_description_mentions_git\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_config_does_not_prevent_startup\" time=\"0.022\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_valid_fetch_interval\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_all_refresh_options\" time=\"0.022\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_minimum_fetch_interval\" time=\"0.022\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_large_fetch_interval\" time=\"0.023\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_auto_fetch_false\" time=\"0.023\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_auto_fetch_true\" time=\"0.023\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_disabled_auto_features\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_clamps_zero_fetch_interval\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_clamps_low_fetch_interval\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_accepts_default_fetch_interval\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_config_with_only_refresh_section\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_mixed_valid_and_invalid_config\" time=\"0.022\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_config_with_comments_and_values\" time=\"0.023\" /><testcase classname=\"eval.tests.test_config_fetch_interval\" name=\"test_config_with_whitespace\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_runs_without_config_file\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_runs_with_valid_refresh_config\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_handles_invalid_toml_gracefully\" time=\"0.022\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_accepts_minimum_refresh_interval\" time=\"0.023\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_accepts_large_refresh_interval\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_accepts_auto_refresh_false\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_accepts_auto_refresh_true\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_clamps_zero_refresh_interval\" time=\"0.021\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_accepts_default_refresh_interval\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_runs_with_config_dir_but_no_file\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_empty_config_file\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_config_with_only_comments\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_config_with_both_intervals\" time=\"0.020\" /><testcase classname=\"eval.tests.test_config_refresh_interval\" name=\"test_config_with_all_boolean_options\" time=\"0.021\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_ready_for_branch_creation_starts\" time=\"0.243\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_multiple_commits_for_branch_creation_starts\" time=\"0.727\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_existing_branches_for_new_branch_starts\" time=\"0.294\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_merge_commit_for_branch_creation_starts\" time=\"0.586\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_detached_head_for_branch_creation_starts\" time=\"0.427\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_tag_for_branch_creation_starts\" time=\"0.386\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_complex_history_for_branch_creation_starts\" time=\"0.732\" /><testcase classname=\"eval.tests.test_create_branch\" name=\"test_repo_with_remote_commit_for_branch_creation_starts\" time=\"1.017\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_deletable_local_branches_starts\" time=\"0.332\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_remote_branches_cannot_delete_starts\" time=\"1.005\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_only_head_branch_starts\" time=\"0.238\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_merged_and_unmerged_branches_starts\" time=\"0.759\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_current_branch_cannot_delete_starts\" time=\"0.273\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_detached_head_for_deletion_starts\" time=\"0.373\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_stale_branches_starts\" time=\"0.792\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_multiple_local_branches_same_commit_starts\" time=\"0.334\" /><testcase classname=\"eval.tests.test_delete_branch\" name=\"test_repo_with_protected_branch_pattern_starts\" time=\"0.375\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_program_displays_help\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_program_displays_version\" time=\"0.016\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_no_repo_error_format\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_help_contains_usage\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_version_format_valid\" time=\"0.018\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_short_flags_work\" time=\"0.078\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_help_has_proper_sections\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_error_message_helpful\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_version_output_format\" time=\"0.016\" /><testcase classname=\"eval.tests.test_diff_file_limit\" name=\"test_help_options_formatted\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_help_flag_displays_description\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_help_flag_shows_options\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_error_when_no_git_repo\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_version_command_succeeds\" time=\"0.016\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_short_version_flag\" time=\"0.032\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_help_usage_line\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_error_includes_caused_by\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_help_options_section_present\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_version_single_word_prefix\" time=\"0.017\" /><testcase classname=\"eval.tests.test_diff_initial_commit\" name=\"test_help_description_mentions_visualization\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_executable_path_in_help\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_help_shows_all_options\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_repository_not_found_error\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_version_matches_format\" time=\"0.016\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_help_description_accurate\" time=\"0.019\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_short_flags_equivalent\" time=\"0.072\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_error_exit_code_nonzero\" time=\"0.022\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_help_includes_options_header\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_version_no_stderr\" time=\"0.017\" /><testcase classname=\"eval.tests.test_diff_merge_first_parent\" name=\"test_help_multiline_output\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_program_starts_for_diff_processing\" time=\"0.021\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_program_handles_help_flag\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_program_handles_version_flag\" time=\"0.017\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_error_message_is_clean\" time=\"0.021\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_documented_binary_skip_behavior\" time=\"0.018\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_program_accepts_help_without_crash\" time=\"0.020\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_program_accepts_version_without_crash\" time=\"0.017\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_no_crash_on_startup_attempt\" time=\"0.021\" /><testcase classname=\"eval.tests.test_diff_skip_binary\" name=\"test_stderr_contains_error_keyword\" time=\"0.022\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_exit_code_1_when_not_in_git_repo\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_stderr_message_when_not_in_git_repo\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_stdout_empty_when_not_in_git_repo\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_message_first_line\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_contains_caused_by_section\" time=\"0.022\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_in_subdirectory_without_git\" time=\"0.022\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_message_structure\" time=\"0.022\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_message_caused_by_indentation\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_code_not_found_in_message\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_no_output_on_stdout_when_error\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_message_mentions_current_directory\" time=\"0.020\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_in_deeply_nested_directory\" time=\"0.024\" /><testcase classname=\"eval.tests.test_exit_code_error\" name=\"test_error_message_complete_format\" time=\"0.022\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_repository_detection_for_fetch\" time=\"0.020\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_help_documents_tui_nature\" time=\"0.019\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_version_output_format\" time=\"0.016\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_short_help_flag\" time=\"0.038\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_short_version_flag\" time=\"0.032\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_help_output_has_options_section\" time=\"0.019\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_error_message_structure_outside_repo\" time=\"0.019\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_version_output_no_extra_lines\" time=\"0.016\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_help_output_multiline_structure\" time=\"0.019\" /><testcase classname=\"eval.tests.test_fetch_origin\" name=\"test_no_arguments_requires_tty\" time=\"0.019\" /><testcase classname=\"eval.tests.test_graph_branch_merge\" name=\"test_branch_merge_tui_launches\" time=\"0.693\" /><testcase classname=\"eval.tests.test_graph_branch_merge\" name=\"test_multiple_branches_no_merge\" time=\"0.590\" /><testcase classname=\"eval.tests.test_graph_branch_merge\" name=\"test_fast_forward_merge\" time=\"0.517\" /><testcase classname=\"eval.tests.test_graph_branch_merge\" name=\"test_branch_merge_with_conflict_resolution\" time=\"0.667\" /><testcase classname=\"eval.tests.test_graph_chained_merges\" name=\"test_error_exit_code_outside_repository\" time=\"0.020\" /><testcase classname=\"eval.tests.test_graph_chained_merges\" name=\"test_help_exit_code_success\" time=\"0.021\" /><testcase classname=\"eval.tests.test_graph_chained_merges\" name=\"test_help_option_line_format\" time=\"0.022\" /><testcase classname=\"eval.tests.test_graph_chained_merges\" name=\"test_version_option_line_format\" time=\"0.023\" /><testcase classname=\"eval.tests.test_graph_hotfix_pattern\" name=\"test_version_format\" time=\"0.017\" /><testcase classname=\"eval.tests.test_graph_hotfix_pattern\" name=\"test_help_documents_version_option\" time=\"0.020\" /><testcase classname=\"eval.tests.test_graph_hotfix_pattern\" name=\"test_help_first_line_description\" time=\"0.020\" /><testcase classname=\"eval.tests.test_graph_hotfix_pattern\" name=\"test_help_usage_line\" time=\"0.019\" /><testcase classname=\"eval.tests.test_graph_linear\" name=\"test_linear_history_tui_launches\" time=\"0.460\" /><testcase classname=\"eval.tests.test_graph_linear\" name=\"test_linear_history_with_many_commits\" time=\"1.289\" /><testcase classname=\"eval.tests.test_graph_linear\" name=\"test_linear_history_single_commit\" time=\"0.237\" /><testcase classname=\"eval.tests.test_graph_linear\" name=\"test_linear_history_with_tags\" time=\"0.561\" /><testcase classname=\"eval.tests.test_graph_many_lanes\" name=\"test_short_help_flag\" time=\"0.019\" /><testcase classname=\"eval.tests.test_graph_many_lanes\" name=\"test_short_version_flag\" time=\"0.017\" /><testcase classname=\"eval.tests.test_graph_many_lanes\" name=\"test_invalid_flag_error\" time=\"0.018\" /><testcase classname=\"eval.tests.test_graph_many_lanes\" name=\"test_unexpected_argument_error\" time=\"0.017\" /><testcase classname=\"eval.tests.test_graph_multiple_merges\" name=\"test_multiple_merges_tui_launches\" time=\"1.110\" /><testcase classname=\"eval.tests.test_graph_multiple_merges\" name=\"test_sequential_merges_same_branch\" time=\"1.181\" /><testcase classname=\"eval.tests.test_graph_multiple_merges\" name=\"test_parallel_branches_with_merges\" time=\"0.786\" /><testcase classname=\"eval.tests.test_graph_multiple_merges\" name=\"test_criss_cross_merges\" time=\"0.890\" /><testcase classname=\"eval.tests.test_graph_octopus_merge\" name=\"test_octopus_merge_tui_launches\" time=\"1.840\" /><testcase classname=\"eval.tests.test_graph_octopus_merge\" name=\"test_octopus_merge_four_branches\" time=\"2.217\" /><testcase classname=\"eval.tests.test_graph_octopus_merge\" name=\"test_octopus_merge_with_subsequent_commits\" time=\"2.073\" /><testcase classname=\"eval.tests.test_graph_octopus_merge\" name=\"test_multiple_octopus_merges\" time=\"3.457\" /><testcase classname=\"eval.tests.test_graph_parallel_branches\" name=\"test_help_displays_usage\" time=\"0.021\" /><testcase classname=\"eval.tests.test_graph_parallel_branches\" name=\"test_version_output\" time=\"0.017\" /><testcase classname=\"eval.tests.test_graph_parallel_branches\" name=\"test_no_repository_error_message\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_long_flag\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_short_flag\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_output_identical\" time=\"0.038\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_contains_usage_line\" time=\"0.020\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_contains_options_section\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_lists_help_option\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_lists_version_option\" time=\"0.021\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_no_stderr_output\" time=\"0.021\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_short_no_stderr_output\" time=\"0.020\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_invalid_flag_suggests_help\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_invalid_flag_shows_usage\" time=\"0.020\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_invalid_flag_error_on_stderr\" time=\"0.018\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_takes_precedence_over_version\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_short_flag_identical_to_long\" time=\"0.037\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_description_line\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_has_blank_line_after_description\" time=\"0.019\" /><testcase classname=\"eval.tests.test_help_flag\" name=\"test_help_has_blank_line_after_usage\" time=\"0.021\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_outside_git_repo\" time=\"0.020\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_error_message_format\" time=\"0.021\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_no_stdout\" time=\"0.020\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_error_on_stderr\" time=\"0.021\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_error_mentions_git\" time=\"0.020\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_caused_by_section\" time=\"0.019\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_rejects_positional_arguments\" time=\"0.017\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_rejects_multiple_arguments\" time=\"0.018\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_positional_arg_error_suggests_help\" time=\"0.017\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_error_exit_code_and_message\" time=\"0.020\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_error_message_multiline\" time=\"0.021\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_error_first_line_format\" time=\"0.021\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_no_args_in_empty_directory\" time=\"0.020\" /><testcase classname=\"eval.tests.test_no_args_required\" name=\"test_error_mentions_repository\" time=\"0.019\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_remote_branches_starts\" time=\"0.552\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_multiple_remote_branches_starts\" time=\"0.997\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_remote_only_branch_starts\" time=\"1.043\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_diverged_remote_branch_starts\" time=\"0.662\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_multiple_remotes_starts\" time=\"0.594\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_ahead_remote_branch_starts\" time=\"1.260\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_behind_remote_branch_starts\" time=\"0.702\" /><testcase classname=\"eval.tests.test_remote_branches\" name=\"test_repo_with_stale_remote_branch_starts\" time=\"1.170\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_error_when_not_in_git_repo\" time=\"0.024\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_help_flag\" time=\"0.020\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_help_short_flag\" time=\"0.021\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_version_flag\" time=\"0.017\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_version_short_flag\" time=\"0.017\" /><testcase classname=\"eval.tests.test_repo_detection\" name=\"test_tui_requires_terminal\" time=\"0.227\" /><testcase classname=\"eval.tests.test_repo_discovery\" name=\"test_discovers_repo_from_subdirectory\" time=\"0.230\" /><testcase classname=\"eval.tests.test_repo_discovery\" name=\"test_discovers_repo_from_nested_subdirectory\" time=\"0.237\" /><testcase classname=\"eval.tests.test_repo_discovery\" name=\"test_error_from_subdirectory_without_repo\" time=\"0.021\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_staged_changes_starts\" time=\"0.273\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_unstaged_changes_starts\" time=\"0.231\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_untracked_files_only_starts\" time=\"0.229\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_deleted_file_staged_starts\" time=\"0.264\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_both_staged_and_unstaged_changes_starts\" time=\"0.272\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_new_file_staged_starts\" time=\"0.261\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_renamed_file_staged_starts\" time=\"0.262\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_modified_file_unstaged_starts\" time=\"0.233\" /><testcase classname=\"eval.tests.test_uncommitted_changes\" name=\"test_repo_with_deleted_file_unstaged_starts\" time=\"0.232\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_long_flag\" time=\"0.018\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_short_flag\" time=\"0.016\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_output_identical\" time=\"0.032\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_starts_with_keifu\" time=\"0.019\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_contains_version_number\" time=\"0.018\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_no_stderr_output\" time=\"0.017\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_short_no_stderr_output\" time=\"0.016\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_single_line\" time=\"0.016\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_takes_precedence_when_first\" time=\"0.017\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_short_flag_identical_to_long\" time=\"0.042\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_format\" time=\"0.021\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_ends_with_newline\" time=\"0.017\" /><testcase classname=\"eval.tests.test_version_flag\" name=\"test_version_no_extra_whitespace\" time=\"0.017\" /></testsuite></testsuites>",
+      "returncode": 0,
+      "exception_info": "",
+      "branch": "28a62b9c1768"
+    }
+  ],
+  "solution_branch": "submission",
+  "test_branches": [
+    "28a62b9c1768"
+  ],
+  "test_branch_errors": {},
+  "executable_hash": "452710269f47cb695ff6e05159e7771ab83b2bceca7825037cdb65bbaa923761",
+  "warnings": []
+}

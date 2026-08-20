@@ -1,0 +1,411 @@
+{
+  "model": "gemini/gemini-3.5-flash",
+  "runs_dir": "gemini_gemini-3.5-flash-native",
+  "report_dir": "artifacts/report/gemini_gemini-3.5-flash-native",
+  "columns": [
+    {
+      "label": "Gemini 3.5 Flash",
+      "model": "gemini/gemini-3.5-flash",
+      "runs_dir": "gemini_gemini-3.5-flash-native",
+      "n_trials": 5,
+      "excluded_trials": {},
+      "step_limit": 250,
+      "mean_accuracy": 0.8772,
+      "spread_unavailable": false,
+      "families": {
+        "basic-delete-diff": {
+          "mean_pass_rate": 0.9714,
+          "worst_pass_rate_pct": 85.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1429
+        },
+        "basic-insert-diff": {
+          "mean_pass_rate": 0.7333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "basic-update-diff": {
+          "mean_pass_rate": 0.9333,
+          "worst_pass_rate_pct": 88.9,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1111
+        },
+        "blob-data-handling": {
+          "mean_pass_rate": 0.5429,
+          "worst_pass_rate_pct": 28.6,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.7143
+        },
+        "composite-primary-key": {
+          "mean_pass_rate": 0.9,
+          "worst_pass_rate_pct": 66.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.3333
+        },
+        "empty-to-populated": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "identical-databases": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "integer-primary-key": {
+          "mean_pass_rate": 0.9429,
+          "worst_pass_rate_pct": 85.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1429
+        },
+        "multiple-tables-diff": {
+          "mean_pass_rate": 0.9667,
+          "worst_pass_rate_pct": 83.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1667
+        },
+        "null-value-handling": {
+          "mean_pass_rate": 0.9143,
+          "worst_pass_rate_pct": 71.4,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.2857
+        },
+        "rowid-implicit-pk": {
+          "mean_pass_rate": 0.7333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "schema-alter-column": {
+          "mean_pass_rate": 0.7429,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "schema-create-index": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "schema-create-table": {
+          "mean_pass_rate": 0.775,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.75
+        },
+        "schema-drop-table": {
+          "mean_pass_rate": 0.975,
+          "worst_pass_rate_pct": 87.5,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.125
+        },
+        "special-char-quoting": {
+          "mean_pass_rate": 0.8286,
+          "worst_pass_rate_pct": 14.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.8571
+        },
+        "without-rowid-tables": {
+          "mean_pass_rate": 0.9667,
+          "worst_pass_rate_pct": 83.3,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1667
+        },
+        "flag-changeset": {
+          "mean_pass_rate": 0.8857,
+          "worst_pass_rate_pct": 85.7,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.1429
+        },
+        "flag-lib": {
+          "mean_pass_rate": 0.3333,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "flag-primarykey": {
+          "mean_pass_rate": 0.85,
+          "worst_pass_rate_pct": 62.5,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.375
+        },
+        "flag-rbu": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "flag-schema-only": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "flag-summary": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "flag-table": {
+          "mean_pass_rate": 0.92,
+          "worst_pass_rate_pct": 60.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.4
+        },
+        "flag-transaction": {
+          "mean_pass_rate": 0.8857,
+          "worst_pass_rate_pct": 42.9,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.5714
+        },
+        "flag-vtab": {
+          "mean_pass_rate": 0.85,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.75
+        },
+        "summary-format": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "summary-missing-table": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        },
+        "error-file-not-found": {
+          "mean_pass_rate": 0.85,
+          "worst_pass_rate_pct": 25.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.75
+        },
+        "error-missing-args": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "error-unknown-option": {
+          "mean_pass_rate": 0.8,
+          "worst_pass_rate_pct": 0.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 1.0
+        },
+        "help-output": {
+          "mean_pass_rate": 1.0,
+          "worst_pass_rate_pct": 100.0,
+          "best_pass_rate_pct": 100.0,
+          "trial_spread": 0.0
+        }
+      }
+    }
+  ],
+  "tasks": {
+    "sqlite__sqldiff.839433d": {
+      "n_tests": 215,
+      "n_families": 32,
+      "n_trials": 5,
+      "step_limits": [
+        250
+      ],
+      "mean_accuracy": 0.8772,
+      "per_trial": {
+        "trial-1": {
+          "accuracy": 0.907,
+          "passed": 195,
+          "failure": 20,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 12.837862499999996,
+          "api_calls": 152,
+          "step_limit": 250
+        },
+        "trial-2": {
+          "accuracy": 0.7163,
+          "passed": 154,
+          "failure": 61,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 8.564337000000002,
+          "api_calls": 129,
+          "step_limit": 250
+        },
+        "trial-3": {
+          "accuracy": 0.9488,
+          "passed": 204,
+          "failure": 11,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 17.132410500000006,
+          "api_calls": 149,
+          "step_limit": 250
+        },
+        "trial-4": {
+          "accuracy": 0.9535,
+          "passed": 205,
+          "failure": 10,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 10.398427500000002,
+          "api_calls": 154,
+          "step_limit": 250
+        },
+        "trial-5": {
+          "accuracy": 0.8605,
+          "passed": 185,
+          "failure": 30,
+          "not_run": 0,
+          "other": 0,
+          "exit_status": "Submitted",
+          "instance_cost_usd": 12.560280000000002,
+          "api_calls": 147,
+          "step_limit": 250
+        }
+      },
+      "failed_by_every_trial": [],
+      "never_executed_in_any_trial": [],
+      "families_scored": {
+        "basic-delete-diff": [
+          7,
+          7
+        ],
+        "basic-insert-diff": [
+          9,
+          9
+        ],
+        "basic-update-diff": [
+          9,
+          9
+        ],
+        "blob-data-handling": [
+          7,
+          7
+        ],
+        "composite-primary-key": [
+          6,
+          6
+        ],
+        "empty-to-populated": [
+          6,
+          6
+        ],
+        "identical-databases": [
+          5,
+          5
+        ],
+        "integer-primary-key": [
+          7,
+          7
+        ],
+        "multiple-tables-diff": [
+          6,
+          6
+        ],
+        "null-value-handling": [
+          7,
+          7
+        ],
+        "rowid-implicit-pk": [
+          6,
+          6
+        ],
+        "schema-alter-column": [
+          7,
+          7
+        ],
+        "schema-create-index": [
+          5,
+          5
+        ],
+        "schema-create-table": [
+          8,
+          8
+        ],
+        "schema-drop-table": [
+          8,
+          8
+        ],
+        "special-char-quoting": [
+          7,
+          7
+        ],
+        "without-rowid-tables": [
+          6,
+          6
+        ],
+        "flag-changeset": [
+          7,
+          7
+        ],
+        "flag-lib": [
+          6,
+          6
+        ],
+        "flag-primarykey": [
+          8,
+          8
+        ],
+        "flag-rbu": [
+          7,
+          7
+        ],
+        "flag-schema-only": [
+          7,
+          7
+        ],
+        "flag-summary": [
+          7,
+          7
+        ],
+        "flag-table": [
+          5,
+          5
+        ],
+        "flag-transaction": [
+          7,
+          7
+        ],
+        "flag-vtab": [
+          4,
+          4
+        ],
+        "summary-format": [
+          8,
+          8
+        ],
+        "summary-missing-table": [
+          4,
+          4
+        ],
+        "error-file-not-found": [
+          4,
+          4
+        ],
+        "error-missing-args": [
+          3,
+          3
+        ],
+        "error-unknown-option": [
+          6,
+          6
+        ],
+        "help-output": [
+          16,
+          16
+        ]
+      }
+    }
+  }
+}

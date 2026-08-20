@@ -1,0 +1,49 @@
+{
+  "task_id": "trasta298__keifu.3331426",
+  "branch": "28a62b9c1768",
+  "n_tests": 253,
+  "n_retired": 0,
+  "passed": true,
+  "gates": [
+    {
+      "name": "assertion quality",
+      "ok": true,
+      "detail": "253 tests reviewed, no findings",
+      "findings": []
+    },
+    {
+      "name": "coverage balance (advisory)",
+      "ok": true,
+      "detail": "43%/34%/23% core/variant/cli vs 60/25/15; skewed: core 43% vs 60%; 11/31 families under half their share",
+      "tier_shares": {
+        "core": 0.431,
+        "variant": 0.344,
+        "cli": 0.225
+      },
+      "skewed_tiers": [
+        "core 43% vs 60%"
+      ],
+      "starved": [
+        "repo-discovery: 3 tests, tier target ~11",
+        "graph-linear: 4 tests, tier target ~11",
+        "graph-branch-merge: 4 tests, tier target ~11",
+        "graph-multiple-merges: 4 tests, tier target ~11",
+        "graph-octopus-merge: 4 tests, tier target ~11",
+        "graph-parallel-branches: 3 tests, tier target ~11",
+        "graph-many-lanes: 4 tests, tier target ~11",
+        "graph-chained-merges: 4 tests, tier target ~11",
+        "graph-hotfix-pattern: 4 tests, tier target ~11",
+        "branch-labels: 4 tests, tier target ~11",
+        "commit-details: 4 tests, tier target ~11"
+      ]
+    },
+    {
+      "name": "cleanroom leakage",
+      "ok": true,
+      "detail": "16/16 image checks pass, gold hash registered in eval_clean_hashes; scan matches the live image",
+      "failed_checks": [],
+      "missing_checks": [],
+      "stale_scan": ""
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+repository: jibsen/brieflz
+commit: ad89acf4186adca8ad8c27c4ab376a49ae233cd0
+language: c
+difficulty: medium
+eval_clean_hashes:
+- 511287e8e0695d94328f86df0e5bf01a12c358964d7e79330540b6c3f4153c67
